@@ -1,30 +1,54 @@
 # HeiTuz
 
-이미지 제작 데스크톱 앱이다. Electron 셸(`desktop/`)이 로컬 Express 서버(`server.ts`)를 띄우고, 서버가 React/Vite UI(`ui/`)와 SQLite 저장소를 제공한다. MIT 라이선스 오픈소스 이미지 스튜디오를 포크해 독립 제품으로 개발 중이다. 출처, 기준 커밋, 라이선스 원문은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있다. 라이선스는 [LICENSE](LICENSE)를 따른다.
+English · [한국어](README.ko.md)
 
+HeiTuz is an image studio for desktop and mobile. You build image and video workflows on a node canvas, run them against several model providers (Grok Imagine, GPT Image, fal), and keep the results in a local library. Coding agents drive the same engine through a CLI and an MCP server, so Grok CLI, Codex and Claude Code can plan and run workflows on your behalf.
 
-## 실행
+![The workflow canvas: a text prompt feeding Grok Imagine Image 2.0 nodes, with generation options on the right](site/app-workflow.png)
 
-Node 22 이상이 필요하다. 모든 명령은 격리 래퍼로 돌린다(아래 "격리 실행").
+## What is in this repository
+
+| Part | Status | Where |
+| --- | --- | --- |
+| Desktop app | Working. An Electron shell starts a local Express server, which serves a React/Vite UI and a SQLite store | `desktop/`, `server.ts`, `routes/`, `lib/`, `ui/` |
+| CLI and MCP server | Working. `heituz` covers sign-in, generation, workflows, the library and presets; `heituz mcp` exposes it to agents | `bin/` |
+| Mobile app | In development. On-device portrait editing (face, body, skin, color) with on-device landmark detection | `mobile/`, `native/retouch-core/` (Rust) |
+| Cloud service | In development. Accounts, credits and store catalog for the hosted features | `cloud/` |
+
+HeiTuz started as a fork of an MIT-licensed open-source image studio and is now developed as its own product. Sources, the baseline and licence texts are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The code is published for reference under [LICENSE](LICENSE).
+
+### How it uses Grok
+
+- **Generation.** Grok Imagine image and video models are first-class nodes on the canvas (see the screenshot), next to GPT Image and fal models.
+- **Sign-in.** `heituz grok login` signs in with your xAI account through the OAuth device flow, so generation runs on your own Grok subscription.
+- **Agents.** `grok mcp add heituz ...` registers HeiTuz with Grok CLI. The app can also register itself through Grok CLI's own `mcp add/remove/list` commands, without writing Grok's config files. A Grok Bot connector uses the same MCP server from a headless Linux box.
+
+### About this public snapshot
+
+This repository is a snapshot of a private working repository. Internal planning documents, audit logs and deployment scripts are left out, and a few values are replaced with placeholders: the OAuth client IDs (`REPLACE_WITH_YOUR_..._CLIENT_ID`) and the hosted service URLs (`*.203.0.113.10.sslip.io`, a documentation address). The app builds and its tests pass, but sign-in and the hosted features need your own values.
+
+## Running it
+
+Node 22 or later. Run every command through the isolation wrapper (see "Isolated runs" below).
 
 ```sh
 scripts/isolated.sh npm ci
 scripts/isolated.sh npm run ui:install
 scripts/isolated.sh npm run ui:build
-scripts/isolated.sh npm start            # 서버 + 웹 UI, 기본 포트 47333
+scripts/isolated.sh npm start            # server + web UI, default port 47333
 ```
 
-데스크톱 앱(개발 실행):
+Desktop app (development run):
 
 ```sh
 cd desktop && npm ci && npm run prepare:app && npm start
 ```
 
-CLI 이름은 `heituz`다(`bin/imggen2.ts`, 빌드 후 `bin/imggen2.js`).
+The CLI is called `heituz` (`bin/imggen2.ts`, built to `bin/imggen2.js`).
 
-## 에이전트(Codex·Claude Code·Grok CLI)에서 쓰기
+## Using it from agents (Codex, Claude Code, Grok CLI)
 
-에이전트에는 `heituz mcp`를 stdio MCP 서버로 등록한다. `<path>`는 현재 설치본의 CLI를 실행하는 절대 경로다. Linux 헤드리스 박스에서는 고정 래퍼 (예: `~/bin/heituz`)가 해당 설치의 Node와 `bin/imggen2.js`를 `exec`하게 한다. Grok Bot 커넥터도 이 래퍼를 command로, `["mcp"]`를 args로 사용한다. 래퍼는 인자와 종료 코드를 그대로 전달하고 stdout에는 MCP 메시지만 출력해야 한다.
+Register `heituz mcp` with your agent as a stdio MCP server. `<path>` is the absolute path that runs the CLI of the current install. On a headless Linux box, a fixed wrapper (for example `~/bin/heituz`) `exec`s that install's Node with `bin/imggen2.js`; the Grok Bot connector uses the same wrapper as its command with `["mcp"]` as args. The wrapper must pass arguments and the exit code through unchanged and print nothing but MCP messages on stdout.
 
 ```sh
 claude mcp add heituz -s user -- <path> mcp
@@ -32,20 +56,20 @@ codex mcp add heituz -- <path> mcp
 grok mcp add heituz -s user -- <path> mcp
 ```
 
-앱의 에이전트 연결 API는 설치된 Grok CLI를 같은 검색 경로에서 찾아 공식 add/remove/list 명령으로 등록·해제·조회한다. Grok 설정 파일을 직접 쓰지 않는다. 등록 command는 HeiTuz 설정 폴더의 `bin/heituz`다(macOS 기본 `~/Library/Application Support/HeiTuz/bin/heituz`, Linux 기본 `~/.heituz/bin/heituz`). 이 소유자 전용 래퍼는 현재 설치본의 번들 CLI와 Electron 실행 환경을 유지하므로 같은 위치에 앱을 업데이트해도 등록 경로가 유지된다. 앱을 옮겼다면 다시 연결해 래퍼를 갱신한다. 연결 시 지정된 `IMGGEN2_CONFIG_DIR`, `IMGGEN2_SERVER`, `IMGGEN2_LAN_TOKEN`만 래퍼에 보존하며, 토큰이 들어갈 수 있어 파일 권한은 700이다. `grok mcp list`로 등록을 조회하고 `grok mcp remove heituz -s user`로 해제한다. `heituz doctor --json`은 Grok 미설치 여부와 로컬 등록 경로를 함께 진단한다.
+The app's "connect an agent" API finds the installed Grok CLI on the same search path and registers, removes and lists HeiTuz with Grok's official `add`/`remove`/`list` commands; it never writes Grok's settings file. The registered command is `bin/heituz` in the HeiTuz config folder (macOS: `~/Library/Application Support/HeiTuz/bin/heituz`, Linux: `~/.heituz/bin/heituz`). This owner-only wrapper keeps the bundled CLI and Electron runtime of the current install, so updating the app in place keeps the registration valid; if you move the app, connect again to refresh the wrapper. Only `IMGGEN2_CONFIG_DIR`, `IMGGEN2_SERVER` and `IMGGEN2_LAN_TOKEN` are kept in the wrapper, and because it can hold a token its permissions are 700. Check the registration with `grok mcp list` and remove it with `grok mcp remove heituz -s user`. `heituz doctor --json` reports whether Grok CLI is installed and where the local registration points.
 
-소스 설치에서 래퍼 없이 등록한다면 `<path>` 자리에 `/absolute/path/to/node /absolute/path/to/heituz-desktop/bin/imggen2.js`를 넣는다. macOS Electron 실행 파일을 쓰는 경우에는 `ELECTRON_RUN_AS_NODE=1`도 MCP 실행 환경에 지정해야 한다. Codex는 등록 후 `~/.codex/config.toml`(또는 `$CODEX_HOME/config.toml`)의 기존 섹션에 다음 값을 둔다.
+To register a source checkout without the wrapper, put `/absolute/path/to/node /absolute/path/to/heituz-app/bin/imggen2.js` in place of `<path>`. If you use the macOS Electron binary, also set `ELECTRON_RUN_AS_NODE=1` in the MCP environment. For Codex, after registering, add this to the existing section of `~/.codex/config.toml` (or `$CODEX_HOME/config.toml`):
 
 ```toml
 [mcp_servers.heituz]
 tool_timeout_sec = 600
 ```
 
-기존 command와 args는 유지한다. 원격 서버에 붙는 Linux 래퍼는 `IMGGEN2_SERVER`와 필요한 `IMGGEN2_LAN_TOKEN`을 프로세스 환경에서 전달한다. 예를 들어 `grok mcp add heituz -s user -- ~/bin/heituz mcp`로 등록한다. 경로·서버 URL은 실행 머신 기준이고 서버 저장 파일 경로와 에이전트 로컬 파일 경로는 다를 수 있다. 서버 파일을 직접 읽거나 URL을 받을 수 없는 Bot은 MCP 원본 결과 전달의 base64 모드를 사용해 MIME·파일명과 함께 수신한 바이트를 로컬 파일로 복원한다. 축소 JPEG preview는 원본 PNG·알파·전체 해상도를 대신하지 않는다.
+Keep the existing command and args. A Linux wrapper that talks to a remote server passes `IMGGEN2_SERVER` and, if needed, `IMGGEN2_LAN_TOKEN` from its process environment, for example `grok mcp add heituz -s user -- ~/bin/heituz mcp`. Paths and server URLs are relative to the machine running the agent, and the server's file paths may differ from the agent's. A bot that can neither read the server's files nor fetch a URL can use the base64 mode of MCP original-result delivery to rebuild the received bytes as a local file with its MIME type and file name. The downscaled JPEG preview does not stand in for the original PNG, its alpha channel or its full resolution.
 
-첫 작업은 `heituz status --json`, `heituz models --json`, `heituz defaults --json`으로 로그인·지원 모델·기본값을 확인하는 것이다. 비대화형 에이전트의 `setup`은 exit 2로 거절된다. 로그인은 사용자가 `heituz login`(헤드리스는 `--device`) 또는 `heituz grok login`으로 하고, UI 설정은 `heituz open`으로 연다.
+Start with `heituz status --json`, `heituz models --json` and `heituz defaults --json` to check sign-in, the supported models and the defaults. `setup` refuses non-interactive agents with exit code 2. The user signs in with `heituz login` (`--device` when headless) or `heituz grok login`, and `heituz open` opens the settings UI.
 
-다음은 프롬프트를 이미지 노드에 연결한 `workflow.json`이다. 논리 정본은 `imggen2.workflow/1`이며 좌표는 `ui`에 둔다. 사용 가능한 타입·포트·파라미터는 `heituz graph catalog --json`으로 조회한다.
+Here is a `workflow.json` that connects a prompt to an image node. The logical schema is `imggen2.workflow/1`; canvas coordinates live under `ui`. `heituz graph catalog --json` lists the available node types, ports and parameters.
 
 ```json
 {
@@ -53,7 +77,7 @@ tool_timeout_sec = 600
   "nodes": [
     {
       "id": "prompt", "type": "text.input", "typeVersion": 1,
-      "params": { "prompt": "흰 배경 위의 파란 도자기 컵 제품 사진" },
+      "params": { "prompt": "Product photo of a blue ceramic cup on a white background" },
       "ui": { "x": 0, "y": 0 }
     },
     {
@@ -72,53 +96,56 @@ tool_timeout_sec = 600
 
 ```sh
 heituz graph validate workflow.json --json
-heituz graph save workflow.json --title "컵 제품 사진" --json
-# save가 반환한 sessionId를 사용한다.
+heituz graph save workflow.json --title "Cup product photo" --json
+# Use the sessionId that save returns.
 heituz graph plan --session <sessionId> --json
-# plan의 sessionId, graphVersion, targets(쉼표로 연결), requestId, planHash를 그대로 전달한다.
+# Pass plan's sessionId, graphVersion, targets (comma-separated), requestId and planHash through unchanged.
 heituz workflow run --session <sessionId> --graph-version <graphVersion> \
   --target <targets> --request-id <requestId> --plan-hash <planHash> --json
 heituz workflow status <requestId> --json
 ```
 
-`validate`는 오프라인이며 `save`와 `plan`은 실행 중인 앱 서버가 필요하다. `plan`은 dry run이므로 생성하지 않는다. `workflow run`은 실제 생성을 시작하므로 사용자의 실행 승인을 받은 뒤 호출한다. 크레딧 단계는 계획에 맞는 `--spend-cap <n>`도 필요하다. Grok 영상은 `workflow video`로 단계별 실행하며 fal 영상은 그래프 구성·저장까지만 지원한다.
+`validate` works offline; `save` and `plan` need a running app server. `plan` is a dry run and generates nothing. `workflow run` starts real generation, so call it only after the user approves the run. Credit-billed steps also need a `--spend-cap <n>` that matches the plan. Grok video runs step by step with `workflow video`; fal video supports building and saving the graph only.
 
-라이브러리 조회는 `assets list|folders|tags`, 프리셋 조회는 `presets list`를 사용한다. 각 명령의 `--help`로 옵션을 확인하고, 옵션처럼 생긴 프롬프트는 `heituz gen -- --version`처럼 `--` 뒤에 둔다.
+Use `assets list|folders|tags` for the library and `presets list` for presets. Every command has `--help`; put a prompt that looks like an option after `--`, as in `heituz gen -- --version`.
 
-## 검증
+## Checks
 
 ```sh
 scripts/isolated.sh npm run typecheck
 scripts/isolated.sh npm run typecheck:tests
 scripts/isolated.sh npm run lint
-scripts/isolated.sh npm test             # node:test 전체
+scripts/isolated.sh npm test             # the whole node:test suite
 scripts/isolated.sh npm run ui:build
 ```
 
-전체 테스트는 실패 0이 기준이다.
+The target for the full test suite is zero failures.
 
-### 격리 실행
+### Isolated runs
 
-`scripts/isolated.sh`는 임시 HOME과 빈 환경(`env -i`)으로 명령을 돌린다. 개발 머신의 로그인, API 키, 다른 앱의 데이터 폴더와 `IMGGEN2_*` 덮어쓰기 값이 테스트로 새지 않게 하려는 장치다. 테스트와 npm 명령은 항상 이걸로 감싼다.
+`scripts/isolated.sh` runs a command with a throwaway HOME and an empty environment (`env -i`), so the development machine's sign-ins, API keys, other apps' data folders and `IMGGEN2_*` overrides cannot leak into tests. Always wrap tests and npm commands with it.
 
-## 구조
+## Layout
 
-| 경로 | 내용 |
+| Path | Contents |
 | --- | --- |
-| `server.ts`, `config.ts`, `routes/`, `lib/` | 로컬 Express 서버, 설정, API 라우트, 도메인 로직 |
-| `bin/` | CLI(`heituz`) |
-| `ui/` | React/Vite UI(Zustand) |
-| `desktop/` | Electron 셸, electron-builder 설정 |
-| `tests/` | node:test 계약·회귀 테스트(`ui/e2e`는 Playwright) |
-| `skill/` | 에이전트용 HeiTuz 스킬. 별도 공개 subtree라 이 저장소 작업에서 건드리지 않는다 |
+| `server.ts`, `config.ts`, `routes/`, `lib/` | Local Express server, configuration, API routes, domain logic |
+| `bin/` | CLI (`heituz`) and MCP server |
+| `ui/` | React/Vite UI (Zustand) |
+| `desktop/` | Electron shell and electron-builder configuration |
+| `mobile/` | Mobile app (in development) |
+| `native/retouch-core/` | Rust retouching core |
+| `cloud/` | Hosted service (in development) |
+| `tests/` | node:test contract and regression tests (`ui/e2e` is Playwright) |
+| `skill/` | HeiTuz skill for agents. It is a separately published subtree; leave it alone when working in this repository |
 
-## 데이터 위치와 포트
+## Data locations and port
 
-- 설정·DB: macOS는 `~/Library/Application Support/HeiTuz`, 그 밖의 OS는 `~/.heituz`. 이미지 라이브러리는 `~/Documents/HeiTuz/Library`.
-- 서버 기본 포트는 47333이다. `/api/health`가 `app: "imggen2"`로 자신을 밝히고, 데스크톱과 CLI는 이 표지가 없는 서버에는 붙지 않는다.
-- 환경변수는 `IMGGEN2_*`, 요청 헤더는 `x-imggen2-*`만 읽는다. 옛 이름은 읽지 않는다.
-- 자동 업데이트는 꺼져 있다. 자사 배포 채널이 생기기 전까지 확인·다운로드 호출이 일어나지 않는다.
+- Settings and database: `~/Library/Application Support/HeiTuz` on macOS, `~/.heituz` elsewhere. The image library is `~/Documents/HeiTuz/Library`.
+- The server's default port is 47333. `/api/health` identifies itself with `app: "imggen2"`, and the desktop app and CLI refuse to attach to a server without that marker.
+- Only `IMGGEN2_*` environment variables and `x-imggen2-*` request headers are read. Older names are not.
+- Automatic updates are off. No update check or download happens until HeiTuz has its own release channel.
 
-## 비용 경계
+## Cost boundaries
 
-기본 개발 흐름은 비용이 들지 않는다. 테스트는 fixture와 가짜 provider만 쓴다. 실제 생성(구독 사용량, KIE 크레딧, API 과금), 로그인, 외부 네트워크 호출은 사용자가 요청했을 때만 하고, 요청마다 범위와 상한을 먼저 밝힌다.
+The default development loop costs nothing: tests use fixtures and fake providers only. Real generation (subscription usage, KIE credits, API billing), sign-in and outside network calls happen only when the user asks, and each request states its scope and spending cap first.
