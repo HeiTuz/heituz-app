@@ -1,0 +1,373 @@
+[
+  {
+    "file": "ui/src/styles/composer-panes.css",
+    "atRule": null,
+    "selector": ".composer__prompt-panes--dual .composer__prompt-pane",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/composer-panes.css",
+    "atRule": null,
+    "selector": ".negative-prompt--classic",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/classic-workspace.css",
+    "atRule": null,
+    "selector": ".composer--bottom",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/composer-flow.css",
+    "atRule": null,
+    "selector": ".composer__prompt-chip-move,\n.composer__prompt-chip-remove",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-mention.css",
+    "atRule": null,
+    "selector": ".element-mention-chip",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-mention.css",
+    "atRule": null,
+    "selector": ".element-mention-chip__thumbnail",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-mention.css",
+    "atRule": null,
+    "selector": ".element-mention-chip__warning",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-mention.css",
+    "atRule": null,
+    "selector": ".element-mention-menu",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-mention.css",
+    "atRule": null,
+    "selector": ".element-mention-menu__option",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-mention.css",
+    "atRule": null,
+    "selector": ".element-mention-menu__thumbnail, .element-mention-chip__thumbnail",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-mention.css",
+    "atRule": "media (max-width: 640px)",
+    "selector": ".element-mention-menu.is-mobile",
+    "expected": "var(--r-xl) var(--r-xl) 0 0",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer__direct-badge",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer__mode-badge",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer__prompt-chip",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer__prompt-chip-plus",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer__prompt-chip-remove",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer__prompt-mirror .dead-tag",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer__tool",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer__tray-remove",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer__tray-slot--add",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer__tray-thumbnail",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer__url-ref-badge",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".composer__url-ref-dot",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".history-strip::-webkit-scrollbar-thumb",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".history-thumb",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/progress-composer.css",
+    "atRule": null,
+    "selector": ".history-thumb--skeleton",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder-messages.css",
+    "atRule": null,
+    "selector": ".prompt-builder__attach,\n.prompt-builder__clear,\n.prompt-builder__send",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder-messages.css",
+    "atRule": null,
+    "selector": ".prompt-builder__attachment button",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder-messages.css",
+    "atRule": null,
+    "selector": ".prompt-builder__composer textarea",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder-messages.css",
+    "atRule": null,
+    "selector": ".prompt-builder__message",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder-messages.css",
+    "atRule": null,
+    "selector": ".prompt-builder__message-attachment > span,\n.prompt-builder__attachment > span",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder-messages.css",
+    "atRule": null,
+    "selector": ".prompt-builder__message-attachment img,\n.prompt-builder__attachment img",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder-messages.css",
+    "atRule": null,
+    "selector": ".prompt-builder__message-attachment,\n.prompt-builder__attachment",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder-messages.css",
+    "atRule": null,
+    "selector": ".prompt-builder__structured-actions button",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder-messages.css",
+    "atRule": null,
+    "selector": ".prompt-builder__structured-card",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder-messages.css",
+    "atRule": null,
+    "selector": ".prompt-builder__structured-card-header span",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder-messages.css",
+    "atRule": null,
+    "selector": ".prompt-builder__structured-summary,\n.prompt-builder__structured-notes",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder.css",
+    "atRule": null,
+    "selector": ".prompt-builder",
+    "expected": "var(--r-2xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder.css",
+    "atRule": null,
+    "selector": ".prompt-builder__empty,\n.prompt-builder__thinking",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder.css",
+    "atRule": null,
+    "selector": ".prompt-builder__scope",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder.css",
+    "atRule": null,
+    "selector": ".prompt-builder__scope-card",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder.css",
+    "atRule": null,
+    "selector": ".prompt-builder__scope-remove",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder.css",
+    "atRule": null,
+    "selector": ".prompt-builder__scope-thumb",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder.css",
+    "atRule": null,
+    "selector": ".prompt-builder__thinking-dots span",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-builder.css",
+    "atRule": null,
+    "selector": ".right-panel .prompt-builder--sidebar",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/composer-panes.css",
+    "atRule": null,
+    "selector": ".negative-prompt__textarea",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/dirty-badge.css",
+    "atRule": null,
+    "selector": ".dirty-badge",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/preset-feed.css",
+    "atRule": null,
+    "selector": ".home-presets__more,\n.preset-screen__back,\n.preset-button,\n.preset-screen__search,\n.preset-screen__select",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/preset-feed.css",
+    "atRule": null,
+    "selector": ".preset-chip",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/preset-feed.css",
+    "atRule": null,
+    "selector": ".preset-detail__images li",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/preset-feed.css",
+    "atRule": null,
+    "selector": ".preset-detail__prompt",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/preset-feed.css",
+    "atRule": null,
+    "selector": ".preset-detail__source",
+    "expected": "var(--r-lg)",
+    "important": false
+  }
+]

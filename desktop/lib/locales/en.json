@@ -1,0 +1,34 @@
+{
+  "takeover": {"launchers":{"foreground":"A terminal ('heituz serve')","background":"The background CLI ('heituz start')","service":"The login service ('heituz service')","desktop":"Another copy of the HeiTuz app","other":"Another HeiTuz install"},"running":"{launcher} is running HeiTuz{version} at {url} (pid {pid}).","useDetail":"Use the bundled server: stop it and start the server inside this app.","keepDetail":"Keep using it: connect to it as it is. You can switch later from the tray menu.","managed":"It belongs to the login service, so it starts again at your next login unless you run 'heituz service uninstall'.","use":"Use the bundled server","keep":"Keep using it","message":"Another HeiTuz server is already running","remember":"Remember my choice"},
+  "startupHints": {"cli":"Quit and open HeiTuz again. If it keeps happening, open the server log from the tray or this window.","identify":"Check what answers on the server port with 'heituz status --runtime' in a terminal, then start the server again.","foreign":"Another program uses this port. Choose another port in Settings, or quit that program.","service":"Check the login service with 'heituz service status' in a terminal, then start the server again.","serviceWait":"Wait a moment and start the server again, or stop the service with 'heituz service stop'."},
+  "useBundledBusy": {"message":"The other server is still generating","detail":"{count} generation(s) are running on it. Switch to the bundled server after they finish.","unknownDetail":"HeiTuz could not check whether that server is generating, so it was left running. Try again in a moment.","ok":"OK","startupNote":"HeiTuz connected to that server for now instead of replacing it."},
+  "edit": {
+    "edit": "Edit",
+    "undo": "Undo",
+    "redo": "Redo",
+    "cut": "Cut",
+    "copy": "Copy",
+    "paste": "Paste",
+    "pasteAndMatchStyle": "Paste and Match Style",
+    "delete": "Delete",
+    "selectAll": "Select All",
+    "copy-image": "Copy Image",
+    "save-image": "Save Image As…",
+    "copy-image-address": "Copy Image Address",
+    "open-link": "Open Link in Browser",
+    "copy-link": "Copy Link",
+    "inspect": "Inspect Element"
+  },
+  "boot": {
+    "starting": "Starting the local server…",
+    "running": "Opening your workspace…",
+    "documentLoadFailed": "The workspace could not be loaded",
+    "retryDocument": "Retry loading workspace",
+    "stopped": "The local server stopped",
+    "error": "The local server did not start",
+    "external": "Using the server already running at {url}",
+    "port": "port {port}",
+    "foot": "HeiTuz {version} · Runs on this computer"
+  },
+  "video": "Video"
+}

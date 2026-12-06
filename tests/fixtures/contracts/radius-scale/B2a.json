@@ -1,0 +1,184 @@
+[
+  {
+    "file": "ui/src/styles/inflight-tray.css",
+    "atRule": null,
+    "selector": ".in-flight-placeholder",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/inflight-tray.css",
+    "atRule": null,
+    "selector": ".in-flight-progress",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/inflight-tray.css",
+    "atRule": null,
+    "selector": ".in-flight-rich-item",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/inflight-tray.css",
+    "atRule": null,
+    "selector": ".in-flight-rich-item + .in-flight-rich-item",
+    "expected": "0 0 var(--r-md) var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/inflight-tray.css",
+    "atRule": null,
+    "selector": ".inflight-badge",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/inflight-tray.css",
+    "atRule": null,
+    "selector": ".inflight-badge__spinner",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/inflight-tray.css",
+    "atRule": null,
+    "selector": ".inflight-popup__close",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".custom-size-input",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".metadata-modal__raw",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".metadata-modal__raw pre",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".metadata-modal__row",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".metadata-modal__row button,\n.metadata-modal__raw button",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".metadata-modal__summary span",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".metadata-restore__preview img",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".modal",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".modal__btn",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".status-dot",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".toast",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".toast--card .toast__cta",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".toast__dismiss",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".trash-undo-toast",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/toast-modal.css",
+    "atRule": null,
+    "selector": ".trash-undo-toast button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/hold.css",
+    "atRule": null,
+    "selector": ".hold-row__action",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/hold.css",
+    "atRule": null,
+    "selector": ".hold-center__close",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/hold.css",
+    "atRule": null,
+    "selector": ".run-steps__review > .review-row",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/render-boundary.css",
+    "atRule": null,
+    "selector": ".render-boundary",
+    "expected": "var(--r-md)",
+    "important": false
+  }
+]

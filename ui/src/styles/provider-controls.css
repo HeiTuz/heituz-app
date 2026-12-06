@@ -1,0 +1,191 @@
+/* 060 — Variant D provider dropdown (replaces the 3-column grid). */
+.provider-status-select {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.provider-status-select .ctl-select__trigger {
+  width: 100%;
+  min-height: var(--touch-min);
+}
+
+.provider-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.provider-status-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+
+.provider-status-line__value {
+  color: var(--text);
+}
+
+.provider-auth-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  justify-self: start;
+  padding: 6px var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.provider-auth-chip__state {
+  color: var(--text-dim);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.status-dot--ok {
+  background: var(--state-success);
+  box-shadow: 0 0 6px var(--state-success);
+}
+
+.status-dot--bad {
+  background: var(--state-error);
+  box-shadow: 0 0 6px var(--state-error);
+}
+
+/* Warn tone shared by auth states (moved from the retired status strip,
+   060 audit A4). */
+.status-dot--warn {
+  background: var(--state-warning);
+  box-shadow: 0 0 6px var(--state-warning);
+}
+
+.provider-helper {
+  margin: -4px 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.provider-compat-note {
+  display: grid;
+  gap: var(--sp-1);
+  padding: 10px var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.provider-compat-note strong {
+  color: var(--text);
+  font-size: var(--fs-small);
+}
+
+.provider-compat-details {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  padding: 0;
+}
+
+.provider-compat-details summary {
+  padding: var(--sp-2) var(--sp-3);
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  list-style: none;
+}
+
+.provider-compat-details summary::before {
+  content: "▸ ";
+}
+
+.provider-compat-details[open] summary::before {
+  content: "▾ ";
+}
+
+.provider-compat-details p {
+  padding: 0 var(--sp-3) var(--sp-2);
+  margin: 0;
+}
+
+.gemini-resolution-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-1);
+}
+
+.gemini-resolution-grid .option-btn {
+  min-height: 46px;
+  padding: 6px var(--sp-1);
+}
+
+.gemini-resolution-grid small {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  line-height: 1.2;
+}
+
+/* NovelAI lane: a settings panel of ten controls needs one rhythm, not ten
+   bespoke rows. Label / control on a shared grid, sliders with a live readout. */
+.nai-controls__row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.nai-controls__row--slider {
+  grid-template-columns: 96px 1fr 38px;
+}
+
+.nai-controls__row--slider input[type="range"] {
+  width: 100%;
+}
+
+.nai-controls__row--slider output {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--text);
+}
+
+.nai-controls__row--toggle {
+  grid-template-columns: auto 1fr;
+  cursor: pointer;
+}
+
+/* A field row with its (i) beside it: the row keeps the width and the gap below, the button sits at its end. */
+.nai-controls__help-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+.nai-controls__help-row > .nai-controls__row {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-bottom: 0;
+}

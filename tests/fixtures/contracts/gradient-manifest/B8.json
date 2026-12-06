@@ -1,0 +1,20 @@
+[
+  {
+    "file": "styles/canvas-annotations.css",
+    "count": 4,
+    "category": "functional",
+    "note": "alpha frame 4-layer"
+  },
+  {
+    "file": "styles/canvas-mode.css",
+    "count": 1,
+    "category": "functional",
+    "note": "canvas dot grid"
+  },
+  {
+    "file": "styles/canvas-retouch-groups.css",
+    "count": 3,
+    "category": "functional",
+    "note": "edge fade masks of the scrolling retouch group tabs"
+  }
+]

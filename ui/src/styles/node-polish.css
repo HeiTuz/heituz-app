@@ -1,0 +1,319 @@
+
+.image-node header { font-size: var(--fs-body); font-weight: 600; line-height: var(--lh-tight); }
+.image-node textarea, .image-node input, .image-node select, .image-node button { font-size: var(--fs-small); line-height: var(--lh-tight); }
+
+/* A selected error node keeps the error bar beside the selection ring. */
+.image-node--selected.image-node--error {
+  box-shadow: inset 2px 0 0 var(--state-error), 0 0 0 2px var(--hairline), 0 8px 24px var(--shadow-strong);
+}
+
+/* ── Node mode 0.05 polish ── */
+.image-node--selected {
+  border-color: var(--accent-bright) !important;
+  box-shadow: 0 0 0 2px var(--hairline), 0 8px 24px var(--shadow-strong);
+}
+.image-node__handle {
+  position: absolute;
+  width: 12px !important;
+  height: 12px !important;
+  background: var(--text-dim) !important;
+  border: 2px solid var(--surface-2) !important;
+  transition: background 0.12s ease, box-shadow 0.12s ease, height 0.12s ease, width 0.12s ease;
+}
+.image-node__handle::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: var(--r-pill);
+}
+.image-node__handle--source {
+  background: var(--accent-bright) !important;
+  z-index: 2;
+}
+.image-node__handle--target {
+  background: var(--text-dim) !important;
+  opacity: 0;
+  pointer-events: none;
+}
+.image-node__handle--top {
+  top: 0 !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+.image-node__handle--right {
+  top: 50% !important;
+  right: 0 !important;
+  transform: translate(50%, -50%) !important;
+}
+.image-node__handle--bottom {
+  bottom: 0 !important;
+  left: 50% !important;
+  transform: translate(-50%, 50%) !important;
+}
+.image-node__handle--left {
+  top: 50% !important;
+  left: 0 !important;
+  transform: translate(-50%, -50%) !important;
+}
+.image-node:hover .image-node__handle,
+.image-node__handle:hover,
+.image-node__handle:focus-visible,
+.image-node__handle.connectingfrom,
+.image-node__handle.connectingto {
+  width: 14px !important;
+  height: 14px !important;
+  background: var(--accent-bright) !important;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-bright) 18%, transparent);
+}
+
+.node-canvas__hint .info-tip { pointer-events: auto; }
+/* The (i) of the canvas hint sits on the dark chip: its button is the astryx one (`.ui-info-tip > button`), not the old `.info-tip__button`. */
+.node-canvas__hint .info-tip .ui-info-tip > button { color: var(--on-scrim); }
+.node-command-palette > .info-tip { position: absolute; right: 14px; top: 14px; }
+.node-command-palette__search { padding-right: 44px; }
+.node-canvas__hint {
+  position: absolute;
+  bottom: 12px;
+  right: 100px;
+  font-family: var(--font);
+  font-size: var(--fs-caption);
+  color: var(--on-scrim);
+  background: var(--chip-scrim);
+  padding: var(--sp-1) 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid color-mix(in srgb, var(--on-scrim) 16%, transparent);
+  box-shadow: 0 8px 24px var(--shadow-soft);
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+.react-flow__controls {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  fill: var(--text) !important;
+}
+.react-flow__controls-button:hover {
+  background: var(--surface) !important;
+}
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+
+/* Edges */
+.react-flow__edge-path {
+  stroke: var(--text-dim) !important;
+  stroke-width: 1.5 !important;
+}
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: var(--accent-bright) !important;
+  stroke-width: 2 !important;
+}
+/* Keyboard focus on the canvas: xyflow removes the outline of its nodes and the app's rule above pins the edge stroke, so neither showed focus.
+   A node gets the ink ring; an edge gets the ink stroke one step heavier than a selected one (the weight tells focus from selection). */
+.node-canvas .react-flow__node.selectable:focus-visible {
+  outline: 2px solid var(--focus-ring-strong);
+  outline-offset: 2px;
+}
+.node-canvas .react-flow__edge.selectable:focus-visible .react-flow__edge-path {
+  stroke: var(--text) !important;
+  stroke-width: 3 !important;
+}
+
+/* Connection line while dragging */
+.react-flow__connectionline {
+  stroke: var(--accent-bright) !important;
+  stroke-width: 2 !important;
+  stroke-dasharray: 4 4;
+}
+
+/* Session Picker (0.06) */
+.session-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: 10px 0 6px;
+}
+.session-picker-row {
+  display: flex;
+  gap: var(--sp-1);
+  align-items: stretch;
+}
+.session-current {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 7px 10px;
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+.session-current:hover { border-color: var(--border-strong); }
+.session-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.session-caret { color: var(--text-dim); margin-left: 6px; display: inline-flex; }
+.session-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 0 10px;
+  font: inherit;
+  font-size: var(--fs-body);
+  cursor: pointer;
+  min-width: 28px;
+}
+.session-btn:hover:not(:disabled) { border-color: var(--border-strong); }
+.session-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.session-list {
+  list-style: none;
+  padding: var(--sp-1);
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  max-height: 220px;
+  overflow-y: auto;
+}
+.session-list li {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  border-radius: var(--r-xs);
+}
+.session-list li:hover { background: var(--control-bg); }
+.session-list li.is-active { background: var(--accent-soft); }
+.session-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  padding: 6px var(--sp-2);
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+.session-item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.session-item-count {
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+  margin-left: var(--sp-2);
+  font-family: var(--mono, monospace);
+}
+.session-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--text-dim);
+  border: 0;
+  padding: 0 var(--sp-2);
+  font-size: var(--fs-body-lg);
+  cursor: pointer;
+}
+.session-del:hover { color: var(--state-error-text); }
+.session-del { min-width: 24px; min-height: 24px; }
+@media (max-width: 680px) {
+  .session-item, .session-del { min-height: var(--touch-min); }
+  .session-del { min-width: var(--touch-min); }
+}
+/* An error is read in full: touch has no tooltip for the rest of the sentence (the label rule is in ui-node.css). */
+.image-node--error .image-node__status { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+.session-empty {
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  padding: var(--sp-2);
+  text-align: center;
+}
+
+/* Loading overlay during session switch */
+.node-canvas__loading {
+  position: absolute;
+  inset: 0;
+  background: var(--chip-scrim);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-scrim);
+  font-size: var(--fs-body);
+  font-family: var(--font);
+  pointer-events: auto;
+}
+
+/* 0.09.8 — ErrorCard (persistent, centered, actionable) */
+.error-card-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 220;
+  padding: var(--sp-6);
+}
+.error-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--state-error);
+  border-radius: var(--r-lg);
+  max-width: 440px;
+  width: 100%;
+  padding: var(--sp-5) 22px;
+  display: flex;
+  gap: var(--sp-4);
+  box-shadow: 0 18px 50px var(--shadow-strong);
+}
+.error-card__icon {
+  color: var(--state-error-text);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.error-card__details {
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.error-card__details pre {
+  margin: 6px 0 0;
+  padding: var(--sp-2) 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 120px;
+  overflow-y: auto;
+}
+

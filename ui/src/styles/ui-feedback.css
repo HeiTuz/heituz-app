@@ -1,0 +1,82 @@
+/* Status primitives (components/ui/feedback). A status is told by four things and never by colour alone: the tone's icon, its visible word,
+   the line it draws (below) and its weight. Colour is only ever a --state-* token, so the grey phase changes values, not rules.
+   Class selectors only, app tokens only, no radius (a radius row would need a shard row in tests/fixtures/contracts/radius-scale). */
+
+.ui-status-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--sp-2);
+  align-items: start;
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--text-dim);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.ui-status-note__icon { margin-top: 2px; flex: none; }
+.ui-status-note__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-2); }
+.ui-status-note__label { font-size: var(--fs-small); font-weight: 600; letter-spacing: normal; }
+.ui-status-note__title { font-weight: 600; color: inherit; }
+.ui-status-note__count { font-family: var(--mono); font-size: var(--fs-small); }
+.ui-status-note__text { margin-top: var(--sp-1); }
+.home-presets__loading[data-tone="info"] .ui-status-note__text,
+.styles-studio__feed-state[data-tone="info"] .ui-status-note__text { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* Error: a 2px solid bar on the leading edge, 600 weight, ink text. */
+.ui-status-note[data-tone="error"] { border-inline-start: 2px solid var(--text); color: var(--text); font-weight: 600; }
+.ui-status-note[data-tone="error"] .ui-status-note__icon { color: var(--state-error-text); }
+/* A blocking error is an inverted band: ink background, page-coloured text. */
+.ui-status-note[data-tone="error"][data-blocking="true"] { border-inline-start-color: var(--bg); background: var(--text); color: var(--bg); }
+.ui-status-note[data-tone="error"][data-blocking="true"] .ui-status-note__icon { color: var(--bg); }
+
+/* Warning and stalled: a dotted 1px line in the contrast edge token --control-edge (state-tokens.css; plan v1 1.1). */
+.ui-status-note[data-tone="warning"],
+.ui-status-note[data-tone="stalled"] { border: 1px dotted var(--control-edge); color: var(--text); }
+.ui-status-note[data-tone="warning"] .ui-status-note__icon { color: var(--state-warning-text); }
+.ui-status-note[data-tone="stalled"] .ui-status-note__icon { color: var(--text-dim); }
+
+/* Done: a solid 1px line in the border grey. */
+.ui-status-note[data-tone="done"] { border: 1px solid var(--border); }
+.ui-status-note[data-tone="done"] .ui-status-note__icon { color: var(--state-success-text); }
+
+/* Info and progress: no line, dimmed ink. */
+.ui-status-note[data-tone="info"] .ui-status-note__icon { color: var(--state-info-text); }
+.ui-status-note[data-tone="progress"] .ui-status-note__icon { color: var(--text-dim); }
+
+/* The small form: icon and word on one line, with the same line grammar as a hairline under it (a bar before it for an error). */
+.ui-status-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  line-height: var(--lh-tight);
+}
+.ui-status-mark__icon { flex: none; }
+.ui-status-mark__label { font-weight: 600; }
+.ui-status-mark[data-tone="error"] { padding-inline-start: var(--sp-1); border-inline-start: 2px solid var(--text); color: var(--text); }
+.ui-status-mark[data-tone="error"] .ui-status-mark__icon { color: var(--state-error-text); }
+.ui-status-mark[data-tone="warning"],
+.ui-status-mark[data-tone="stalled"] { border-bottom: 1px dotted var(--control-edge); }
+.ui-status-mark[data-tone="warning"] .ui-status-mark__icon { color: var(--state-warning-text); }
+.ui-status-mark[data-tone="done"] { border-bottom: 1px solid var(--border); }
+.ui-status-mark[data-tone="done"] .ui-status-mark__icon { color: var(--state-success-text); }
+.ui-status-mark[data-tone="info"] .ui-status-mark__icon { color: var(--state-info-text); }
+
+/* The banner form: the same grammar around astryx's Banner. A blocking error inverts the whole band, header and text. */
+.ui-notice[data-tone="error"] { border-inline-start: 2px solid var(--text); }
+.ui-notice[data-tone="warning"] { border: 1px dotted var(--control-edge); }
+.ui-notice[data-tone="done"] { border: 1px solid var(--border); }
+.ui-notice[data-blocking="true"] { border-inline-start-color: var(--bg); background: var(--text); color: var(--bg); }
+/* Inside the band the containers lose the tint astryx gives the tone and the title, text, icon and close glyph take the page colour (astryx
+   sets a colour of its own on them). Only elements inside the band's own content: a blanket rule over every descendant would also empty a
+   button's fill and leave the main action looking like plain text, so buttons are drawn below by the variant astryx puts on them
+   (data-variant), in the inverse palette: the main action is a filled chip, the others keep an outline. */
+.ui-notice[data-blocking="true"] div,
+.ui-notice[data-blocking="true"] span,
+.ui-notice[data-blocking="true"] svg { background: transparent; color: var(--bg); }
+.ui-notice[data-blocking="true"] button { background: transparent; color: var(--bg); box-shadow: inset 0 0 0 1px var(--bg); }
+.ui-notice[data-blocking="true"] button[data-variant="ghost"] { box-shadow: none; }
+.ui-notice[data-blocking="true"] button[data-variant="primary"] { background: var(--bg); color: var(--text); box-shadow: none; }
+.ui-notice[data-blocking="true"] button[data-variant="primary"] span,
+.ui-notice[data-blocking="true"] button[data-variant="primary"] svg { color: var(--text); }
+.ui-notice[data-blocking="true"] button:hover { opacity: 0.85; }

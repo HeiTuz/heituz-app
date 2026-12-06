@@ -1,0 +1,205 @@
+[
+  {
+    "file": "ui/src/styles/agent-panels-composer.css",
+    "atRule": null,
+    "selector": ".agent-composer textarea",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-panels-composer.css",
+    "atRule": null,
+    "selector": ".agent-composer__actions .agent-composer__send",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-panels-composer.css",
+    "atRule": null,
+    "selector": ".agent-composer__actions button",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-stage.css",
+    "atRule": null,
+    "selector": ".agent-stage__filmstrip .agent-result-thumb",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-first-run.css",
+    "atRule": null,
+    "selector": ".agent-first-run__examples button",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-first-run.css",
+    "atRule": null,
+    "selector": ".agent-first-run__examples em",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace-panels.css",
+    "atRule": null,
+    "selector": ".agent-message",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace-panels.css",
+    "atRule": null,
+    "selector": ".agent-message__tool-count",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace-panels.css",
+    "atRule": null,
+    "selector": ".agent-message__tool-toggle",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace-panels.css",
+    "atRule": null,
+    "selector": ".agent-message-list__jump",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace-panels.css",
+    "atRule": null,
+    "selector": ".agent-result-thumb",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace-panels.css",
+    "atRule": null,
+    "selector": ".agent-result-thumb--compact",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace-panels.css",
+    "atRule": null,
+    "selector": ".agent-run__step-marker",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace.css",
+    "atRule": null,
+    "selector": ".agent-session-row",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace.css",
+    "atRule": null,
+    "selector": ".agent-session-row__thumb",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace.css",
+    "atRule": null,
+    "selector": ".agent-sessions__search",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace.css",
+    "atRule": null,
+    "selector": ".agent-workspace__boot-error",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace.css",
+    "atRule": null,
+    "selector": ".agent-workspace__boot-error button",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-settings.css",
+    "atRule": null,
+    "selector": ".agent-composer--locked button",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-stage.css",
+    "atRule": null,
+    "selector": ".agent-video-preview",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-stage.css",
+    "atRule": null,
+    "selector": ".agent-video-preview__error button,\n.agent-video-preview__toolbar a",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-viewer.css",
+    "atRule": null,
+    "selector": ".agent-stage__page",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-tool-calls.css",
+    "atRule": null,
+    "selector": ".agent-tool-call-row__toggle",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-tool-calls.css",
+    "atRule": null,
+    "selector": ".agent-tool-call-row__meta",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace.css",
+    "atRule": null,
+    "selector": ".agent-session-row__actions button,\n.agent-composer__actions button",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-workspace.css",
+    "atRule": null,
+    "selector": ".agent-session-row__menu",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-panels-composer.css",
+    "atRule": null,
+    "selector": ".agent-chat-header button",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-cards.css",
+    "atRule": null,
+    "selector": ".agent-progress-card,\n.agent-failure-card",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/agent-cards.css",
+    "atRule": null,
+    "selector": ".agent-result-card .agent-result-thumb",
+    "expected": "var(--r-md)",
+    "important": false
+  }
+]

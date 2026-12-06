@@ -1,0 +1,149 @@
+[
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".action-btn",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".canvas__blank-button",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".canvas__blank-sheet",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".gallery__limit-notice",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".generation-request-log__count",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".generation-request-log__empty button,\n.gallery__empty button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".generation-request-log__item",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".multimode-sequence__badge",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".multimode-sequence__skeleton",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".multimode-sequence__slot",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".result-img",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".result-prompt",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".right-panel-tabs",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".right-panel-tabs__button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/right-panel.css",
+    "atRule": null,
+    "selector": ".secondary-btn",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-studio-shell.css",
+    "atRule": null,
+    "selector": ".node-studio-sidebar__tab",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-studio-shell.css",
+    "atRule": null,
+    "selector": ".node-studio-sidebar kbd",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-studio-shell.css",
+    "atRule": null,
+    "selector": ".node-canvas-menu",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-studio-shell.css",
+    "atRule": null,
+    "selector": ".node-canvas-menu button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-studio-shell.css",
+    "atRule": null,
+    "selector": ".node-run-bar",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-studio-shell.css",
+    "atRule": null,
+    "selector": "[data-node-flash]",
+    "expected": "var(--r-xl)",
+    "important": false
+  }
+]

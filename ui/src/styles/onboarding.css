@@ -1,0 +1,113 @@
+/* First-run onboarding (OnboardingPopup.tsx), inside a Modal: the Modal draws the box and its layer, this is what is laid out in it. */
+.onboarding {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-6);
+  min-height: 0;
+  overflow: auto;
+}
+@media (min-width: 760px) {
+  .onboarding {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--sp-8);
+  }
+}
+.onboarding__mark {
+  width: 32px;
+  height: 32px;
+  color: var(--text);
+}
+.onboarding__title {
+  margin: var(--sp-4) 0 6px;
+  font-size: var(--fs-title);
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+.onboarding__steps {
+  list-style: none;
+  margin: var(--sp-6) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.onboarding__step {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: var(--sp-3);
+  align-items: start;
+  color: var(--text-muted);
+}
+.onboarding__step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-pill);
+  display: grid;
+  place-items: center;
+  font: 600 var(--fs-small)/1 var(--mono);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.onboarding__step.is-current {
+  color: var(--text);
+}
+.onboarding__step.is-current .onboarding__step-num {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: none;
+}
+.onboarding__step-title {
+  display: block;
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+}
+.onboarding__pick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.onboarding__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+/* A choice is a full-width button (primary for the recommended one) that is still a 44px target; its name and badge sit on one line. */
+.onboarding__choice {
+  width: 100%;
+  min-height: var(--touch-min);
+}
+.onboarding__choice-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+}
+.onboarding__badge {
+  font: 600 var(--fs-caption)/1 var(--font);
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.onboarding__choice-body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-dim);
+}
+.onboarding__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.onboarding__footer > button {
+  flex: none;
+  min-height: var(--touch-min);
+  white-space: nowrap;
+}
+
+.onboarding__choice-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2); }
+
+/* The choices are stacked buttons: a gap between them and under the group's heading, and a badge that reads on the primary one's fill too. */
+.onboarding__choice-row + .onboarding__choice-row { margin-top: var(--sp-2); }
+[role="group"] > .onboarding__choice-body { margin: 0 0 var(--sp-2); }
+.onboarding__choice .onboarding__badge { color: inherit; opacity: 0.8; }

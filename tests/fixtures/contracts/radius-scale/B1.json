@@ -1,0 +1,177 @@
+[
+  {
+    "file": "ui/src/styles/nav-rail.css",
+    "atRule": null,
+    "selector": ".nav-rail__btn",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/nav-rail.css",
+    "atRule": null,
+    "selector": ".nav-rail__badge",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/responsive-mobile.css",
+    "atRule": "media (max-width: 600px)",
+    "selector": ".settings-row,\n    .settings-note",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/responsive-mobile.css",
+    "atRule": "media (max-width: 600px)",
+    "selector": ".settings-shell",
+    "expected": "0",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/responsive-mobile.css",
+    "atRule": "media (max-width: 800px)",
+    "selector": ".settings-shell",
+    "expected": "var(--r-2xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/sidebar.css",
+    "atRule": null,
+    "selector": ".history-layout-toggle",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/sidebar.css",
+    "atRule": null,
+    "selector": ".history-layout-toggle__btn",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/sidebar.css",
+    "atRule": null,
+    "selector": ".lang-toggle",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/sidebar.css",
+    "atRule": null,
+    "selector": ".settings-button",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/sidebar.css",
+    "atRule": null,
+    "selector": ".web-search-toggle",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/lan-sign-in.css",
+    "atRule": null,
+    "selector": ".lan-sign-in__panel",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/lan-sign-in.css",
+    "atRule": null,
+    "selector": ".lan-sign-in__panel input",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/lan-sign-in.css",
+    "atRule": null,
+    "selector": ".lan-sign-in__panel button",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/top-strip.css",
+    "atRule": null,
+    "selector": ".sidebar-top__btn",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/update-indicator.css",
+    "atRule": null,
+    "selector": ".update-indicator__dot",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/update-indicator.css",
+    "atRule": null,
+    "selector": ".update-indicator--floating",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/update-indicator.css",
+    "atRule": null,
+    "selector": ".update-popover",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/update-indicator.css",
+    "atRule": null,
+    "selector": ".update-popover code",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/update-indicator.css",
+    "atRule": null,
+    "selector": ".update-popover__actions button,\n.update-popover__actions a",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/workspace-shell.css",
+    "atRule": null,
+    "selector": ".settings-shell",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/workspace-shell.css",
+    "atRule": "media (max-width: 800px)",
+    "selector": ".settings-shell",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/ui-shell.css",
+    "atRule": null,
+    "selector": ".nav-rail__progress",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/ui-shell.css",
+    "atRule": null,
+    "selector": ".shell-chip",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/ui-shell.css",
+    "atRule": null,
+    "selector": ".shell-connect-card",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/ui-shell.css",
+    "atRule": null,
+    "selector": ".shell-notice-frame",
+    "expected": "var(--r-lg)",
+    "important": false
+  }
+]

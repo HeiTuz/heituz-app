@@ -1,0 +1,246 @@
+/* ── Sidebar ── */
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  min-height: 0;
+}
+.sidebar__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 801px) {
+  .sidebar__scroll > .composer--sidebar {
+    flex: 7 1 0;
+  }
+
+  .sidebar__scroll:has(> .composer--sidebar)::after {
+    content: "";
+    flex: 3 1 0;
+  }
+
+  /* NAI dual prompt panes need the room the spacer usually reserves. */
+  .sidebar__scroll:has(> .composer--sidebar .composer__prompt-panes--dual)::after {
+    flex: 0 0 0;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.logo-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* Second row of the sidebar header: prompt-library bookmark + provider/model
+   selects. Kept out of .logo so the brand line never collapses; the selects
+   share the remaining width and truncate instead of overflowing. */
+.sidebar-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.sidebar-controls .gen-provider-model {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  /* keep wrap: the catalog-state/error row uses flex-basis 100% to take its
+     own line (canvas-accordion.css); the two selects stay on line one because
+     their flex-basis is 0 and nothing else competes for the row */
+}
+.sidebar-controls .gen-provider-model__select {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+}
+/* Beside the bookmark button each of the two selects had ~90px, so "GPT-6 Luna" and the three "GPT-5.6 ..." rows were cut to the
+   same prefix. The column has room for one select per line. (The phone bar is .is-compact and keeps its own row.) */
+.sidebar-controls .gen-provider-model:not(.is-compact) .gen-provider-model__select {
+  flex: 1 1 100%;
+}
+.sidebar-controls .gen-provider-model .ctl-select__trigger {
+  width: 100%;
+}
+/* Labels must wrap, never clip: the J6 e2e contract asserts
+   scrollWidth <= clientWidth + 1 on .ctl-select__value. */
+
+.logo-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-heading-sm);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  color: var(--text);
+}
+
+.lang-toggle {
+  display: inline-flex;
+  margin-left: auto;
+  gap: 2px;
+  flex: 0 0 auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--control-bg);
+}
+
+.lang-toggle__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 3px var(--sp-2);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 120ms, color 120ms, box-shadow 120ms;
+}
+
+.lang-toggle__btn:hover {
+  color: var(--accent-bright);
+  background: var(--control-hover);
+}
+
+.lang-toggle__btn.is-active {
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.lang-toggle__label {
+}
+
+.logo-mark {
+  width: 16px;
+  height: 16px;
+  color: var(--text);
+}
+
+.history-layout-toggle {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(84px, 1fr));
+  gap: 3px;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+
+.history-layout-toggle__btn {
+  min-width: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.history-layout-toggle__btn:hover {
+  color: var(--text);
+  background: var(--control-hover);
+}
+
+.history-layout-toggle__btn:active {
+  transform: translateY(1px);
+}
+
+.history-layout-toggle__btn.is-active {
+  background: var(--accent-bright);
+  color: var(--accent-ink);
+}
+
+.web-search-toggle {
+  min-width: 0;
+  min-height: 0;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--control-bg);
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.web-search-toggle--compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.web-search-toggle:hover {
+  color: var(--text);
+  background: var(--control-hover);
+}
+
+.web-search-toggle.is-active {
+  color: var(--accent-ink);
+  border-color: var(--accent-bright);
+  background: var(--accent-bright);
+}
+
+.settings-button {
+  width: var(--control-h);
+  height: var(--control-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  color: var(--text-dim);
+  background: var(--control-bg);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.settings-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+}
+
+.settings-button:hover,
+.settings-button.is-active {
+  color: var(--accent-bright);
+  background: var(--control-hover);
+}
+
+.settings-button:active {
+  transform: translateY(1px);
+}
+
+.section-title {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: var(--sp-1);
+}
+
+/* wp6: 44px hit area */
+.settings-button { position: relative; }
+.settings-button::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: var(--touch-min); height: var(--touch-min); transform: translate(-50%, -50%); }

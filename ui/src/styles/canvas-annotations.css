@@ -1,0 +1,336 @@
+/* Image annotation layer */
+.canvas-annotation-frame {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  transform-origin: center center;
+}
+
+.canvas-annotation-frame .result-img {
+  display: block;
+}
+
+.canvas-annotation-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.canvas-memo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.canvas-memo {
+  position: absolute;
+  z-index: 4;
+  min-width: 160px;
+  max-width: 260px;
+  min-height: 72px;
+  padding: 10px var(--sp-3);
+  border: 1px solid rgba(44, 37, 12, 0.28);
+  border-radius: var(--r-md);
+  background: rgba(255, 246, 179, 0.96);
+  box-shadow: 0 14px 28px var(--shadow-strong);
+  color: #2f2a13;
+  font: 500 var(--fs-body-lg)/var(--lh-tight) var(--font);
+  line-height: var(--lh-tight);
+  pointer-events: auto;
+  resize: both;
+  transform: translate(-8px, -8px);
+}
+
+/* Where saving stands: a status (icon, word and message) and, after a failure, the retry button. */
+.canvas-save-state {
+  position: absolute;
+  left: 50%;
+  bottom: 76px;
+  z-index: 11;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  background: var(--canvas-plate-mid);
+  border: 1px solid var(--tint-12);
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.canvas-save-state--error {
+  border-color: var(--control-edge);
+}
+
+.canvas-save-state--error button {
+  pointer-events: auto;
+}
+
+.canvas-memo:focus {
+  outline: 2px solid var(--focus-ring-strong);
+  outline-offset: 2px;
+}
+
+/* The dock of annotation tools: an astryx Toolbar (the section carries the class, the row inside is the role="toolbar") of astryx icon buttons. */
+.canvas-toolbar {
+  --container-padding-inline-start: var(--sp-2);
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 12;
+  padding: var(--sp-1);
+  border-radius: var(--r-md);
+  transform: translateX(-50%);
+  background: var(--canvas-plate);
+  border: 1px solid var(--tint-14);
+  box-shadow: 0 12px 32px var(--shadow-strong);
+  backdrop-filter: blur(14px);
+}
+
+.canvas-toolbar [role="toolbar"],
+.canvas-toolbar [role="toolbar"] > div {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* A tool that is on: the selected tone (a fill and an edge, as every selected control), never a hue. */
+.canvas-toolbar [aria-pressed="true"],
+.canvas-toolbar .canvas-toolbar__button--active {
+  background: var(--state-selected-bg);
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+  color: var(--state-selected-ink);
+}
+
+.canvas-toolbar__split-button {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  border-radius: var(--r-sm);
+}
+
+.canvas-toolbar__split-button--active {
+  background: var(--control-hover);
+}
+
+.canvas-toolbar__button--split-menu {
+  width: 20px;
+  min-width: 20px;
+}
+
+.canvas-tool-picker,
+.canvas-tool-picker__trigger,
+.canvas-toolbar__button--split-main {
+  position: relative;
+}
+
+.canvas-toolbar__style-trigger {
+  flex-direction: column;
+  gap: 3px;
+}
+
+.canvas-toolbar__shortcut {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-muted);
+}
+
+.canvas-toolbar__spinner {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--tint-26);
+  border-top-color: currentColor;
+  animation: canvas-toolbar-spin 0.8s linear infinite;
+}
+
+/* The pen's colour and width: the content of the style popover. */
+.canvas-style-popover {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.canvas-toolbar__divider {
+  width: 1px;
+  height: 26px;
+  flex: 0 0 auto;
+  margin: 0 var(--sp-1);
+  background: var(--tint-14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas-toolbar__spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+@keyframes canvas-toolbar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.canvas-toolbar__icon--small {
+  width: 14px;
+  height: 14px;
+}
+
+.canvas-toolbar__button--busy {
+  cursor: progress;
+}
+
+.canvas-style-trigger__swatch {
+  display: block;
+  width: 18px;
+  height: 12px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--tint-32);
+}
+
+.canvas-style-trigger__width {
+  display: block;
+  width: 18px;
+  border-radius: var(--r-xs);
+  background: var(--tint-72);
+}
+
+.canvas-toolbar__icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+@media (max-width: 720px) {
+  .canvas-toolbar {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: none;
+  }
+
+  .canvas-memo {
+    min-width: 140px;
+    max-width: min(220px, 70vw);
+  }
+
+  .canvas-save-state {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 54px);
+    transform: none;
+    text-align: center;
+  }
+}
+
+/* ── Drop import overlay (Phase 10) ── */
+.canvas__drop-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 2px dashed var(--accent);
+  border-radius: var(--r-xl);
+  z-index: 12;
+  animation: canvas-drop-pulse 1.4s ease-in-out infinite;
+}
+
+.canvas__drop-hint {
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent);
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  box-shadow: 0 12px 32px -12px var(--shadow-strong);
+}
+
+@keyframes canvas-drop-pulse {
+  0%, 100% {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  50% {
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+}
+
+/* ── Viewport pan (Phase 10) ── */
+.canvas--space-held .canvas-annotation-frame {
+  cursor: grab;
+}
+.canvas--zoom-hand .canvas-annotation-frame {
+  cursor: grab;
+}
+.canvas--pan-active .canvas-annotation-frame {
+  cursor: grabbing !important;
+}
+
+/* ── Alpha-aware canvas (Phase 11) ── */
+.canvas-annotation-frame--alpha {
+  background-image:
+    linear-gradient(45deg, rgba(127, 127, 127, 0.18) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(127, 127, 127, 0.18) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(127, 127, 127, 0.18) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(127, 127, 127, 0.18) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-color: var(--surface);
+}
+
+.canvas-toolbar__bg {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 0 var(--sp-1);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  margin: 0 var(--sp-1);
+}
+.canvas-toolbar__bg > span {
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+}
+.canvas-toolbar__bg-tab {
+  font-size: var(--fs-caption);
+}
+.canvas-toolbar__bg input[type="color"] {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-xs);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Export format menu (PNG / SVG / PPTX).
+   The toolbar floats over the canvas, so the list opens upward to stay on screen. */
+.canvas-export-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+/* wp6: 44px hit area */
+.canvas-toolbar__button--split-menu { position: relative; }
+.canvas-toolbar__button--split-menu::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: var(--touch-min); height: var(--touch-min); transform: translate(-50%, -50%); }

@@ -1,0 +1,216 @@
+/* Requests whose outcome is in doubt: HoldRow (compact / full) and the notice that lists them. Two verbs, never a retry. */
+/* The create screen's list of requests in doubt is a warning StatusNote (ui/StatusNote draws the box, the icon and the word); this only spaces it. */
+.hold-notice {
+  margin-bottom: var(--sp-2);
+}
+/* The notice sits in the form's sticky footer, over the fields that scroll under it: it needs a ground of its own. */
+.hold-notice.ui-status-note {
+  background: var(--surface-2);
+}
+.hold-notice__list {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hold-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--sp-2);
+  min-width: 0;
+}
+.hold-row--full {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-1) var(--sp-2);
+}
+.hold-row__prompt {
+  flex: 1 1 8em;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-small);
+}
+/* The status of a row is a StatusMark (icon, word, live region); the row only keeps it from wrapping. */
+.hold-row__status {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.hold-row__explain,
+.hold-row__meta,
+.hold-row__reason,
+.hold-row__guide {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+.hold-row__meta,
+.hold-row__reason {
+  color: var(--text-dim);
+}
+.hold-row__guide p {
+  margin: 0 0 var(--sp-1);
+}
+.hold-row__next {
+  font-weight: 600;
+}
+.hold-row__reason summary {
+  display: inline-block;
+  min-height: 24px;
+  cursor: pointer;
+}
+.hold-row__reason p {
+  margin: 2px 0 0;
+}
+.hold-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--sp-2);
+}
+.hold-row--full .hold-row__actions {
+  grid-column: 1 / -1;
+}
+.hold-row__action {
+  min-height: var(--control-h-sm);
+  padding: var(--sp-1) 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+.hold-row__action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.hold-row__note {
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+
+/* A run that waits at a review step: the same row, an info status (the step bar's "waiting for you"), and a line saying what is asked. */
+.review-row__text {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+.hold-row--full .review-row__text {
+  grid-column: 1 / -1;
+}
+/* The list and the review row stack in one column; the step bar itself is a row (column, dismiss button), so the row must not sit beside the list. */
+.run-steps__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.run-steps__review {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.run-steps__review > .review-row {
+  padding: 6px 10px;
+  border: 1px solid var(--state-info);
+  border-radius: var(--r-md);
+}
+.run-steps__review > .review-row[data-state="restarted"] {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+/* The side sheet behind the rail's "needs a check" badge. Not a modal: nothing dims, the page behind stays usable. */
+.hold-center {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 170;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  width: min(400px, 100vw);
+  padding: var(--sp-4);
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: -8px 0 24px var(--shadow-soft);
+}
+.hold-center__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+.hold-center__header h2 {
+  margin: 0;
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+}
+.hold-center__header h2:focus-visible {
+  outline: 2px solid var(--focus-ring-strong);
+  outline-offset: 4px;
+}
+.hold-center__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: var(--control-h-lg);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--fs-title);
+  line-height: 1;
+  cursor: pointer;
+}
+.hold-center__close:hover {
+  background: var(--control-hover);
+  color: var(--text);
+}
+.hold-center__list,
+.hold-center__rows {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hold-center__item {
+  display: grid;
+  gap: 6px;
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+.hold-center__source {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.hold-center__empty {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--text-dim);
+}
+@media (max-width: 800px) {
+  .hold-center {
+    width: 100vw;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .hold-center__close {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+  }
+}
+
+.hold-center__tools {
+  display: flex;
+  justify-content: flex-end;
+}

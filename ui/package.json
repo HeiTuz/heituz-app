@@ -1,0 +1,49 @@
+{
+  "name": "heituz-ui",
+  "private": true,
+  "version": "0.1.0",
+  "allowScripts": {
+    "esbuild": true,
+    "fsevents": true
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && tsc -p tsconfig.e2e.json --noEmit && vite build",
+    "build:fixture": "node ../scripts/write-ui-build-receipt.mjs",
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "typecheck:e2e": "tsc -p tsconfig.e2e.json --noEmit",
+    "theme:build": "astryx theme build src/theme/imggen2Theme.ts -o src/theme/built/imggen2.css --icons-specifier ../appIcons",
+    "theme:check": "astryx theme build src/theme/imggen2Theme.ts -o src/theme/built/imggen2.css --icons-specifier ../appIcons --check"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.15",
+    "@astryxdesign/theme-neutral": "0.7.15",
+    "@mediapipe/tasks-vision": "1.1.0",
+    "@stylexjs/stylex": "0.19.2",
+    "@tanstack/react-virtual": "^3.14.13",
+    "@xyflow/react": "^12.12.0",
+    "pptxgenjs": "^4.0.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.15",
+    "@playwright/test": "^1.63.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^25.9.8",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.1.4",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  },
+  "overrides": {
+    "pptxgenjs": {
+      "image-size": "2.0.4"
+    }
+  }
+}

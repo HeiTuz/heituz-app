@@ -1,0 +1,527 @@
+{
+  "version": 1,
+  "_doc": "astryx overhaul ownership map (docs plan v2 sections 5.2 to 5.5) in a form scripts/ui/ownership-check.mjs reads. Only the integrator edits this file. owns/except are repo-relative globs (** crosses directories, * does not, {a,b} alternatives); {id} in perBundle is the bundle id. A bundle may change a file only if it owns it. Test and e2e files another bundle owns, or nobody owns, are allowed as a warning (except hardPatterns: contract shards and the shared flow/origin helpers are never soft) (5.1 rules 7 and 11: touch only the selector line, list it in the handoff); a file the integrator owns, or that nobody owns, is a violation. grants is permission, not ownership: a non-P4 bundle that makes a CSS file puts its radius and gradient rows in the shard shardOf names (F, or the shard of the P4 bundle that owns the file), a file the integrator or a P4 bundle owns, so that lane is allowed that one file. The overlap check and shardOf do not read grants.",
+  "testPatterns": ["tests/**", "ui/e2e/**"],
+  "hardPatterns": ["tests/fixtures/contracts/**", "ui/e2e/_{origin,flowSteps}.ts", "ui/e2e/fixtures/flow/**", "tests/_creditInvariant{Ui,NodeUi}.ts", "tests/_creditRunServer.ts"],
+  "perBundle": [
+    "tests/fixtures/contracts/radius-scale/{id}.json",
+    "tests/fixtures/contracts/gradient-manifest/{id}.json",
+    "ui/e2e/fixtures/form-language/{id}.ts"
+  ],
+  "grants": {
+    "P2a": ["tests/fixtures/contracts/{radius-scale,gradient-manifest}/F.json"],
+    "P2b": ["tests/fixtures/contracts/{radius-scale,gradient-manifest}/F.json"],
+    "P2d": ["tests/fixtures/contracts/{radius-scale,gradient-manifest}/F.json"],
+    "P3-B": ["tests/fixtures/contracts/{radius-scale,gradient-manifest}/B8.json"],
+    "B0": ["ui/src/index.css", "ui/src/styles/ui-astryx-adapt.css"],
+    "B2a": ["ui/src/store/{storeFormRun,storeGenImpl}.ts"],
+    "B2b": ["tests/a11y-modal-contract.test.ts"],
+    "BC": ["tests/a11y-modal-contract.test.ts"],
+    "B4": ["tests/ui-touch-target-contract.test.ts", "tests/i18n-dictionary-contract.test.ts", "tests/a11y-modal-contract.test.ts", "tests/a11y-touch-target-contract.test.ts"],
+    "B5": ["tests/ui-touch-target-contract.test.ts", "tests/i18n-dictionary-contract.test.ts", "ui/src/components/shell/ShellTray.tsx", "tests/a11y-touch-target-contract.test.ts"],
+    "B6": ["tests/ui-touch-target-contract.test.ts", "tests/i18n-dictionary-contract.test.ts", "tests/a11y-touch-target-contract.test.ts"],
+    "B3a": ["tests/ui-touch-target-contract.test.ts", "tests/i18n-dictionary-contract.test.ts"],
+    "B3b": ["tests/ui-touch-target-contract.test.ts", "tests/i18n-dictionary-contract.test.ts", "ui/e2e/flow-first-run.spec.ts"],
+    "B8": ["tests/ui-touch-target-contract.test.ts", "tests/i18n-dictionary-contract.test.ts"],
+    "B7a": ["tests/ui-touch-target-contract.test.ts", "tests/i18n-dictionary-contract.test.ts"],
+    "B7b": ["tests/ui-touch-target-contract.test.ts", "tests/i18n-dictionary-contract.test.ts", "ui/src/components/node-canvas/NodeStudioOverlays.tsx"]
+  },
+  "protectedFromBundles": [
+    "ui/src/store/{useAppStore,storeTypes,storeHistoryImpl,persistenceRegistry}.ts",
+    "ui/src/types.ts",
+    "scripts/ui/ownership.json"
+  ],
+  "groups": {
+    "P2": { "baseTag": "astryx-p2-base", "mergeOrder": ["P2d", "P2a", "P2b", "P2c-edit", "P2c-account"] },
+    "P2w2": { "baseTag": "astryx-p2w1", "mergeOrder": ["P2c-actions", "P2e"] },
+    "P3": { "baseTag": "astryx-p3-lanes", "mergeOrder": ["P3-S", "P3-C", "P3-A", "P3-B"] },
+    "P4w1a": { "baseTag": "astryx-p3", "mergeOrder": ["B0", "B9"] },
+    "P4w1b": { "baseTag": "astryx-p4w1a", "mergeOrder": ["B2a", "B2b", "B1", "BC", "B10"] },
+    "P4w2": { "baseTag": "astryx-p4w1", "mergeOrder": ["B4", "B5", "B6", "B3a", "B3b", "B8", "B7a", "B7b"] },
+    "R": { "baseTag": "astryx-p3-base", "mergeOrder": ["R"] },
+    "H": { "baseTag": "astryx-p3w1", "mergeOrder": ["H"] },
+    "F": { "baseTag": "astryx-p1", "mergeOrder": ["F1", "F2"] }
+  },
+  "bundles": {
+    "P2a": {
+      "group": "P2",
+      "title": "behaviour primitives",
+      "owns": [
+        "ui/src/components/ui/{Button,IconButton,ToggleButton,Segmented,Menu,Hint,Kbd,CommandPalette,Card,Badge,anchorSupport}.{ts,tsx}",
+        "ui/src/components/ui/form/**",
+        "ui/src/components/ui/index.ts",
+        "ui/src/styles/{ui-actions,ui-form}.css",
+        "tests/ui-primitives-{actions,form}.test.ts"
+      ]
+    },
+    "P2b": {
+      "group": "P2",
+      "title": "feedback and overlay primitives",
+      "owns": [
+        "ui/src/components/ui/{feedback,overlay}/**",
+        "ui/src/i18n/uiStatus.ts",
+        "ui/src/components/icons/phosphorPaths.ts",
+        "ui/src/styles/{ui-feedback,ui-overlay}.css",
+        "tests/a11y-modal-contract.test.ts",
+        "tests/ui-state-signal-contract.test.ts",
+        "tests/ui-primitives-feedback.test.ts"
+      ]
+    },
+    "P2c-edit": {
+      "group": "P2",
+      "title": "edit session model, work target, canvas call sites",
+      "owns": [
+        "ui/src/lib/{editSession,resultChaining}.ts",
+        "ui/src/store/{storeEditSession,workTarget,useAppStore,storeTypes,storeHistoryImpl}.ts",
+        "ui/src/components/{Canvas,ResultActions,MultimodeSequencePreview}.tsx",
+        "ui/src/components/result/ResultChainOverlay.tsx",
+        "ui/src/components/canvas-mode/CanvasModeWorkspace.tsx",
+        "ui/src/components/photo-edit/PhotoEditEditor.tsx",
+        "ui/src/hooks/useCreateBlankCanvas.ts",
+        "tests/{canvas-mode-contract,edit-session-model,work-target}.test.ts",
+        "tests/{canvas-apply-merged-contract,canvas-vectorize-entry-contract,canvas-viewport-pan-contract,prompt-studio-ui-contract}.test.ts",
+        "tests/result-flow.test.ts",
+        "tests/_jobTrackingUiFixture.ts"
+      ]
+    },
+    "P2c-account": {
+      "group": "P2",
+      "title": "account and credit status model, first-run store",
+      "owns": [
+        "ui/src/hooks/useAccountStatus.ts",
+        "ui/src/lib/{accountStatus,creditPlanModel}.ts",
+        "ui/src/store/firstRunStore.ts",
+        "tests/{account-status-model,first-run-store}.test.ts"
+      ]
+    },
+    "P2c-actions": {
+      "group": "P2w2",
+      "title": "result action catalog and hook",
+      "owns": [
+        "ui/src/lib/resultActions/**",
+        "ui/src/lib/resultChaining.ts",
+        "ui/src/hooks/useResultActions.ts",
+        "ui/src/components/ResultActions.tsx",
+        "ui/src/components/result/ResultChainOverlay.tsx",
+        "tests/result-actions-catalog.test.ts"
+      ]
+    },
+    "P2d": {
+      "group": "P2",
+      "title": "F1/F2 semantic tokens, theme overrides, flow helpers",
+      "owns": [
+        "ui/src/index.css",
+        "ui/src/theme/**",
+        "ui/src/lib/insideDialog.ts",
+        "ui/src/hooks/useModalFocus.ts",
+        "tests/*inside-dialog*.test.*",
+        "tests/modal-focus-esc-guard.test.ts",
+        "ui/src/styles/{ui-astryx-adapt,state-tokens}.css",
+        "ui/src/i18n/{en,ko,zh-Hans,zh-Hant}.json",
+        "ui/src/store/persistenceRegistry.ts",
+        "ui/e2e/_flowSteps.ts",
+        "ui/e2e/fixtures/flow/**"
+      ]
+    },
+    "P2e": {
+      "group": "P2w2",
+      "title": "F2 terminology",
+      "owns": [
+        "ui/src/i18n/{en,ko,zh-Hans,zh-Hant}.json",
+        "tests/terminology-gate-contract.test.ts",
+        "tests/**",
+        "ui/e2e/**"
+      ],
+      "except": ["tests/result-actions-catalog.test.ts", "tests/retouch-*.test.ts", "tests/_retouch*.ts"]
+    },
+    "R": {
+      "group": "R",
+      "title": "retouch engine (merged before P3, docs/plan/retouch-polish-engine-20261114.md)",
+      "owns": ["ui/src/lib/retouch/**", "tests/retouch-*.test.ts", "tests/_retouch*.ts"]
+    },
+    "H": {
+      "group": "H",
+      "title": "retouch UI wiring (history, faces, compare, skin worker; P3 wave 2)",
+      "owns": [
+        "ui/src/components/canvas-mode/retouch/**",
+        "ui/src/i18n/uiRetouchFace.ts",
+        "ui/src/lib/retouch/{portraitMaster,recipeHistory}.ts",
+        "tests/canvas-retouch-*.test.ts",
+        "tests/panelHooksStub.ts",
+        "tests/retouch-{portrait-master,recipe-history}.test.ts",
+        "tests/retouch-sidecar-hooks.test.mjs",
+        "ui/e2e/{flow-retouch-history,photo-edit}.spec.ts"
+      ]
+    },
+    "P3-S": {
+      "group": "P3",
+      "title": "server: credit hints",
+      "owns": [
+        "lib/engine/{creditHint,runQuote}.ts",
+        "shared/capability/creditHint.ts",
+        "shared/run/quote.ts",
+        "routes/models.ts",
+        "routes/runs.ts",
+        "ui/src/lib/api-comfy.ts",
+        "tests/{credit-hint,models-credit-hint-route,run-quote-route}.test.ts"
+      ]
+    },
+    "P3-C": {
+      "group": "P3",
+      "title": "credit state in rows, cost lines and locks",
+      "owns": [
+        "ui/src/lib/{laneRows,modelRowChips,creditRow,costLine,creditPlanModel,accountStatus,modelRowFacts}.ts",
+        "ui/src/components/genModelSelect/selectorRows.ts",
+        "ui/src/components/form/FormSections.tsx",
+        "ui/src/components/composer/{MpwBlockedNotice,MpwToggle}.tsx",
+        "ui/src/store/storeGenerateEntryImpl.ts",
+        "ui/src/components/node-canvas/{NodeCommandPalette,NodeLibraryPanel}.tsx",
+        "ui/src/components/node-canvas/FalVideoNode*.{ts,tsx}",
+        "ui/src/components/form/{CostLine,useCostLine}.{ts,tsx}",
+        "ui/src/hooks/useAccountStatus.ts",
+        "ui/src/lib/useFalVideoQuote.ts",
+        "ui/src/i18n/uiCreditState.ts",
+        "tests/{credit-invariant-i6-default-lane,account-status-model,model-row-facts}.test.ts",
+        "tests/{model-row-chips,cost-line,beta-paid-lock-ui,create-form-ui,credit-beta-ui,fal-form-selection,selector-comfy-admission,u6e-lane-unavailable-group}.test.ts",
+        "tests/generation-summary.test.mjs",
+        "ui/e2e/flow-credit-states.spec.ts"
+      ]
+    },
+    "P3-A": {
+      "group": "P3",
+      "title": "shell and first run",
+      "owns": [
+        "ui/src/App.tsx",
+        "ui/src/lib/{screenLayout,onboardingGate,mobileComposeSheetFocus,promptInsertTarget}.ts",
+        "ui/src/components/{MobileAppBar,MobileComposeSheet,MobileSettingsToggle,Sidebar,SidebarChrome,OnboardingPopup,WorkSettingsPopup,SettingsWorkspace,RightPanel,PromptLibraryPanel}.tsx",
+        "ui/src/components/node-canvas/NodeStudioSidebarPanels.tsx",
+        "ui/src/components/prompt-builder/PromptBuilderStructuredCard.tsx",
+        "ui/src/store/{firstRunStore,storeFormPlan,workSettingsRequest}.ts",
+        "ui/src/i18n/uiFirstRun.ts",
+        "ui/src/styles/ui-first-run.css",
+        "ui/src/components/run-plan/{PlanFirstCreate,PlanContent}.tsx",
+        "ui/src/components/home/HomeAccount.tsx",
+        "ui/src/components/settings/AccountLoginButton.tsx",
+        "ui/src/components/shell/ConnectedNextStep.tsx",
+        "ui/src/styles/{themes,responsive-layout,classic-workspace,agent-workspace,canvas-viewer}.css",
+        "tests/{gallery-navigation-ux-contract,first-run-store,first-create-plan}.test.ts",
+        "tests/{agent-mode-frontend-contract,app-weight-splitting-contract,inflight-badge-popup-contract,mobile-compose-sheet-accessibility-contract,mobile-composer-tray-contract,mobile-generate-entry-contract,nai-dual-prompt-contract,prompt-library-ui-contract,prompt-studio-ui-contract,settings-workspace-layout-contract,style-feature-removal-contract,styles-studio-contract}.test.ts",
+        "tests/fixtures/contracts/{radius-scale,gradient-manifest}/{B1,B3b,B4,B6,F}.json",
+        "ui/e2e/{flow-first-run,flow-phone-first-run}.spec.ts"
+      ]
+    },
+    "P3-B": {
+      "group": "P3",
+      "title": "edit session, sequence cells, segments",
+      "owns": [
+        "ui/src/store/{storeEditSession,storeHistoryImpl}.ts",
+        "ui/src/components/{Canvas,ResultActions,MultimodeSequencePreview,NavRail,NavRailMoreSheet}.tsx",
+        "ui/src/components/result/{ResultChainOverlay,SequenceCellActions}.tsx",
+        "ui/src/hooks/useCreateBlankCanvas.ts",
+        "ui/src/lib/{resultChaining,railNavigate,segments}.ts",
+        "ui/src/components/canvas-mode/**",
+        "ui/src/components/photo-edit/**",
+        "ui/src/components/segment-edit/**",
+        "ui/src/lib/segment{Alpha,Coverage,EditDraft,Selection}.ts",
+        "ui/src/lib/api-segment-edit.ts",
+        "ui/src/i18n/segmentEdit.ts",
+        "ui/src/components/agent/agentResultMoves.ts",
+        "ui/src/components/styles/StylesWorkspace.tsx",
+        "ui/src/components/edit/EditFollowUp.tsx",
+        "ui/src/styles/ui-edit-session.css",
+        "ui/src/i18n/uiEditSession.ts",
+        "tests/{credit-invariant-i7-segments,edit-session-model,canvas-retouch-contract}.test.ts",
+        "tests/{canvas-mode-contract,canvas-apply-merged-contract,canvas-vectorize-entry-contract,canvas-viewport-pan-contract,result-flow}.test.ts",
+        "tests/{segment-edit-ui-contract,segment-selection-ui}.test.ts",
+        "ui/e2e/{flow-edit-session,segment-edit}.spec.ts",
+        "ui/e2e/segmentEditFixture.ts"
+      ]
+    },
+    "B0": {
+      "group": "P4w1a",
+      "lane": "F1",
+      "title": "shared controls",
+      "owns": [
+        "ui/src/components/controls/**",
+        "ui/src/components/OptionGroup.tsx",
+        "ui/src/styles/{controls,control-shapes,form-controls,info-tip,favorite-star}.css",
+        "tests/{a11y-touch-target-contract,ui-touch-target-contract}.test.ts",
+        "tests/{ui-primitives-form,info-tip-layer-contract}.test.ts"
+      ]
+    },
+    "B9": {
+      "group": "P4w1a",
+      "title": "settings",
+      "owns": [
+        "ui/src/components/{SettingsWorkspace,AccountSettings,ApiKeyInput,GeminiKeySection,VertexJsonInput,LanguageToggle,ThemeToggle,SettingsButton}.tsx",
+        "ui/src/components/settings/**",
+        "ui/src/styles/{settings-controls,settings-finish,desktop-settings,about-settings,provider-controls,ui-settings}.css",
+        "ui/src/i18n/uiSettings.ts",
+        "ui/src/i18n/agentMcp.ts",
+        "ui/src/lib/{settingsFocus,settingsFocusRequest}.ts"
+      ],
+      "except": [
+        "ui/src/components/settings/{CreditPlanBody,CreditBetaPlan,CreditAccount,BetaConsent,PlanPageNotice,QuotaCard}.tsx"
+      ]
+    },
+    "B2a": {
+      "group": "P4w1b",
+      "title": "feedback (toast, errors, in-flight)",
+      "owns": [
+        "ui/src/components/{Toast,TrashUndoToast,ErrorCard,ConnectionStatusBanner,InFlightList,RenderBoundary,ClassicHoldNotice}.tsx",
+        "ui/src/components/composer/InFlightPopup.tsx",
+        "ui/src/components/hold/**",
+        "ui/src/lib/{accountErrors,holdGuidance,completionToast}.ts",
+        "ui/src/store/feedbackToasts.ts",
+        "ui/src/styles/{toast-modal,toast-mobile,connection-status,hold,render-boundary,inflight-tray}.css",
+        "ui/src/i18n/uiFeedback.ts",
+        "ui/e2e/ui-feedback.spec.ts",
+        "tests/toast-stack-contract.test.ts"
+      ]
+    },
+    "B2b": {
+      "group": "P4w1b",
+      "title": "dialogs",
+      "owns": [
+        "ui/src/components/{PromptDetailModal,GenerationLogDetailModal,CustomSizeConfirmModal,OnboardingPopup,ProviderReadinessPopup,MetadataRestoreDialog,ApiDisabledModal,WorkSettingsPopup,ResultMetadataModal}.tsx",
+        "ui/src/components/PromptImport*.tsx",
+        "ui/src/components/promptImport/**",
+        "ui/src/components/restore/**",
+        "ui/src/styles/{onboarding,work-settings-popup,gallery-modal,result-restore,ui-dialogs}.css",
+        "ui/src/i18n/uiDialogs.ts",
+        "ui/e2e/ui-layer-stacking.spec.ts"
+      ]
+    },
+    "B1": {
+      "group": "P4w1b",
+      "title": "shell",
+      "owns": [
+        "ui/src/App.tsx",
+        "ui/src/components/{NavRail,NavRailMoreSheet,SidebarChrome,SidebarTopStrip,HistoryStrip,HistoryStripLayoutToggle,UpdateIndicator,UpdateNoticeHost,DesktopSettingsRequestHost,SessionPicker,LanSignIn,BrandMark}.tsx",
+        "ui/src/components/history/**",
+        "ui/src/components/shell/**",
+        "ui/src/hooks/{usePhoneNav,useBrowserAttentionBadge,useSidebarCollapse}.ts",
+        "ui/src/lib/{screenLayout,railNavigate}.ts",
+        "ui/src/styles/{nav-rail,sidebar,top-strip,workspace-shell,responsive-layout,responsive-mobile,update-indicator,lan-sign-in,brand-mark,ui-shell}.css",
+        "ui/src/i18n/uiShell.ts",
+        "ui/e2e/{ui-shell-layout,ui-command-palette,flow-phone-first-run}.spec.ts",
+        "tests/desktop-nav-ssr.test.ts"
+      ]
+    },
+    "BC": {
+      "group": "P4w1b",
+      "title": "credit surfaces",
+      "owns": [
+        "ui/src/components/run-plan/**",
+        "ui/src/lib/{runPlanDialogModel,runPlanPresentation,runCreditCap,costLine,runStepsModel,runStepsLabels,creditPlan,planPageOpen,creditPlanModel,accountStatus,quotePreview,betaContact}.ts",
+        "ui/src/hooks/{useCreditPlan,useAccountStatus,useFormQuote}.ts",
+        "ui/src/store/{firstRunStore,storeFormPlan}.ts",
+        "ui/src/components/form/CostLine.tsx",
+        "ui/src/components/settings/{CreditPlanBody,CreditBetaPlan,CreditAccount,BetaConsent,PlanPageNotice,QuotaCard}.tsx",
+        "ui/src/components/credit-fixture/**",
+        "ui/src/styles/{run-plan-dialog,credit-plan,quota-card,credit-fixture}.css",
+        "ui/src/i18n/uiCredit.ts",
+        "tests/credit-invariant-{i1-confirm,i1-node,i3-cap,i4-provisional}.test.ts",
+        "tests/credit-dark-pattern-contract.test.ts",
+        "ui/e2e/{flow-credit-confirm,flow-credit-resume,flow-credit-states}.spec.ts"
+      ]
+    },
+    "B10": {
+      "group": "P4w1b",
+      "title": "desktop helper windows",
+      "owns": ["desktop/pages/*.css", "desktop/pages/*.html"]
+    },
+    "B4": {
+      "group": "P4w2",
+      "title": "results and library",
+      "owns": [
+        "ui/src/components/{ResultActions,ResultPromptSummary,GalleryImageTile,PromptLibraryPanel,PromptLibraryRow,SavePromptPopover,ProvenanceChip,VideoThumbPlaceholder,GenerationRequestLogPanel}.tsx",
+        "ui/src/components/result/**",
+        "ui/src/components/{viewer,gallery,library}/**",
+        "ui/src/lib/{galleryNavigation,continueFromItem}.ts",
+        "ui/src/lib/resultActions/**",
+        "ui/src/hooks/useResultActions.ts",
+        "ui/src/styles/{result-preview,viewer-workflow,canvas-viewer,provenance-chip,library-workspace,library-viewer,library-mobile-grid,prompt-library-core,prompt-library-detail,prompt-library-extras,grok-reference-edit,ui-results}.css",
+        "ui/src/i18n/uiResults.ts",
+        "ui/e2e/{flow-result-loop,flow-library-compare}.spec.ts",
+        "tests/result-actions-contract.test.ts"
+      ],
+      "except": ["ui/src/components/result/LayersPanel.tsx"]
+    },
+    "B5": {
+      "group": "P4w2",
+      "title": "home, styles, assets",
+      "owns": [
+        "ui/src/components/{home,styles,assets,assetgen}/**",
+        "ui/src/styles/{home-workspace,studio-home,home-cards,styles-studio,assets-workspace,assetgen-workspace,element-detail,ui-home}.css",
+        "ui/src/components/presets/usePresetFeed.ts",
+        "ui/src/lib/homeAccountState.ts",
+        "ui/src/i18n/uiHome.ts",
+        "ui/e2e/flow-styles-guard.spec.ts",
+        "tests/home-account-verdict.test.ts"
+      ]
+    },
+    "B6": {
+      "group": "P4w2",
+      "title": "agent",
+      "owns": [
+        "ui/src/components/agent/**",
+        "ui/src/styles/{agent-*,ui-agent}.css",
+        "ui/src/i18n/uiAgent.ts",
+        "ui/e2e/flow-agent-to-workflow.spec.ts"
+      ]
+    },
+    "B3a": {
+      "group": "P4w2",
+      "title": "model picker and options",
+      "owns": [
+        "ui/src/components/genModelSelect/**",
+        "ui/src/components/{GenProviderModelSelect,ImageModelSelect,GrokModelPicker,ModelBillingChip,GenerationControlsPanel,KieSizePicker,CountPicker,ReasoningEffortSelect,ImagePixelSize}.tsx",
+        "ui/src/components/*SizePicker.tsx",
+        "ui/src/components/form/**",
+        "ui/src/lib/{laneRows,modelRowChips,modelRowFacts,creditRow,generationSummary}.ts",
+        "ui/src/components/GenerationSummary.tsx",
+        "ui/src/styles/{capability-facts,form-run,ui-model-picker}.css",
+        "ui/src/i18n/uiModelPicker.ts",
+        "ui/e2e/ui-model-picker.spec.ts",
+        "ui/e2e/fixtures/modelPicker.ts",
+        "tests/credit-invariant-i6-row-parity.test.ts"
+      ],
+      "except": ["ui/src/components/form/CostLine.tsx"]
+    },
+    "B3b": {
+      "group": "P4w2",
+      "title": "create screen and composer",
+      "owns": [
+        "ui/src/components/{classic,composer,prompt-builder,presets}/**",
+        "ui/src/components/{PromptComposer,Canvas,GenerateButton,NegativePromptField,SoundIntentPicker,VoicePicker,WebSearchToggle,VideoControlsPanel,MultimodeSequencePreview,ElementMentionChip,ElementMentionMenu}.tsx",
+        "ui/src/lib/basicImageForm.ts",
+        "ui/src/store/{storeGenerateEntryImpl,presetScreenStore}.ts",
+        "ui/src/styles/{create-workspace,classic-workspace,composer-flow,composer-panes,progress-composer,element-mention,dirty-badge,prompt-builder,prompt-builder-messages,preset-feed,ui-create}.css",
+        "ui/src/i18n/uiCreate.ts",
+        "ui/e2e/{flow-create-phone,ui-create-first-run}.spec.ts"
+      ],
+      "except": ["ui/src/components/composer/InFlightPopup.tsx", "ui/src/components/presets/usePresetFeed.ts"]
+    },
+    "B8": {
+      "group": "P4w2",
+      "title": "canvas and photo edit",
+      "owns": [
+        "ui/src/components/{canvas-mode,photo-edit,edit}/**",
+        "ui/src/components/result/LayersPanel.tsx",
+        "ui/src/components/segment-edit/**",
+        "ui/src/lib/segments.ts",
+        "ui/src/lib/segment{Alpha,Coverage,EditDraft,Selection}.ts",
+        "ui/src/lib/api-segment-edit.ts",
+        "ui/src/i18n/segmentEdit.ts",
+        "ui/src/lib/canvas/{hitTest,annotationRenderer}.ts",
+        "ui/src/hooks/canvasAnnotationHelpers.ts",
+        "ui/src/styles/{canvas-mode,canvas-annotations,canvas-background-cleanup,canvas-retouch,canvas-retouch-tools,canvas-retouch-groups,canvas-retouch-portrait,canvas-retouch-sidebar,canvas-accordion,canvas-workspace-shell,photo-edit,layers-panel,segments-panel,segment-edit,ui-edit-session}.css",
+        "ui/src/i18n/uiEditSession.ts",
+        "tests/{segment-edit-ui-contract,segment-selection-ui}.test.ts",
+        "ui/e2e/{flow-edit-session,segment-edit}.spec.ts",
+        "ui/e2e/segmentEditFixture.ts"
+      ]
+    },
+    "B7a": {
+      "group": "P4w2",
+      "title": "workflow flow",
+      "owns": [
+        "ui/src/store/{storeGraphNodeImpl,storeNodeRunPlan,storeGraphNodeFocus}.ts",
+        "ui/src/lib/nodeDisplayName.ts",
+        "ui/src/components/node-canvas/{NodeRunBar,useConfirmedNodeBatchRun,NodeStudioSidebar,NodeStudioSidebarPanels,NodeIdentityHeader,NodeStudioOverlays,useReadableCanvasFit}.{ts,tsx}",
+        "ui/src/components/{NodeCanvas,NodeBatchBar,RightPanel}.tsx",
+        "ui/src/styles/{right-panel,node-studio-shell,template-setup,ui-workflow}.css",
+        "ui/src/i18n/uiWorkflow.ts",
+        "ui/e2e/flow-node.spec.ts"
+      ]
+    },
+    "B7b": {
+      "group": "P4w2",
+      "title": "workflow node visuals",
+      "owns": [
+        "ui/src/components/ImageNode.tsx",
+        "ui/src/components/node-canvas/**",
+        "ui/src/styles/{node-workspace,node-polish,node-canvas-extras,node-finish,node-image-preview,node-inspector,node-reference-picker,node-save-flow,workflow-node,port-shapes,split-node,segment-node,pick-node,layers-node,ui-node,styling-node}.css",
+        "ui/src/i18n/uiNode.ts"
+      ],
+      "except": [
+        "ui/src/components/node-canvas/{NodeRunBar,useConfirmedNodeBatchRun,NodeStudioSidebar,NodeStudioSidebarPanels,NodeIdentityHeader,NodeStudioOverlays,useReadableCanvasFit}.{ts,tsx}"
+      ]
+    },
+    "F1": {
+      "group": "F",
+      "title": "integrator: foundation, theme, shared parts, store core",
+      "owns": [
+        "ui/src/{index.css,main.tsx}",
+        "ui/index.html",
+        "ui/src/theme/**",
+        "ui/src/components/{ui,icons,controls}/**",
+        "ui/src/styles/{themes,controls,control-shapes,form-controls,info-tip,jetbrains-mono,favorite-star,ui-actions,ui-feedback,ui-overlay,ui-form,ui-nav,ui-astryx-adapt,functional-color,state-tokens,state-marks}.css",
+        "ui/src/hooks/{useTheme,useModalFocus,useIsMobile}.ts",
+        "ui/src/lib/{insideDialog,editSession}.ts",
+        "ui/src/store/{useAppStore,storeTypes,storeHistoryImpl,storeEditSession,workTarget}.ts",
+        "ui/src/types.ts",
+        "ui/package.json",
+        "ui/package-lock.json",
+        "ui/playwright*.config.ts",
+        "eslint.config.mjs",
+        "scripts/ui/**",
+        "scripts/run-studio-e2e.sh",
+        "scripts/lib/studioSpecList.mjs",
+        "routes/models.ts",
+        "lib/engine/creditHint.ts",
+        "shared/**",
+        "ui/src/lib/api-comfy.ts"
+      ],
+      "except": ["scripts/ui/ownership.json", "scripts/ui/astryx-allowlist.json"]
+    },
+    "F2": {
+      "group": "F",
+      "title": "integrator: contracts, i18n, persistence keys, merge queue",
+      "owns": [
+        "ui/src/i18n/{en,ko,zh-Hans,zh-Hant}.json",
+        "ui/src/i18n/{translate,index,uiStatus}.ts",
+        "ui/src/store/persistenceRegistry.ts",
+        "tests/ui-color-token-contract.test.ts",
+        "tests/ui-radius-scale-contract.test.ts",
+        "tests/ui-radius-scale-tokens-contract.test.ts",
+        "tests/ui-gradient-manifest-contract.test.ts",
+        "tests/_uiRadiusScale.ts",
+        "tests/ui-typography-rules-contract.test.ts",
+        "tests/{a11y-touch-target-contract,ui-touch-target-contract}.test.ts",
+        "tests/ui-glyph-policy.test.ts",
+        "tests/a11y-modal-contract.test.ts",
+        "tests/ui-layer-order-contract.test.ts",
+        "tests/astryx-boundary-contract.test.ts",
+        "tests/astryx-theme-contract.test.ts",
+        "tests/ui-monotone-contract.test.ts",
+        "tests/ui-contrast-tokens.test.ts",
+        "tests/ui-dom-contract-freeze.test.mjs",
+        "tests/terminology-gate-contract.test.ts",
+        "tests/i18n-dictionary-contract.test.ts",
+        "tests/i18n-coverage-contract.test.ts",
+        "tests/result-actions-catalog-contract.test.ts",
+        "tests/credit-invariant-i2-server.test.ts",
+        "tests/_creditInvariantUi.ts",
+        "tests/_creditInvariantNodeUi.ts",
+        "tests/_creditRunServer.ts",
+        "tests/studio-e2e-runner-contract.test.mjs",
+        "tests/contract-manifest-shards.test.mjs",
+        "tests/ownership-check.test.mjs",
+        "tests/fixtures/contracts/**",
+        "ui/e2e/{_origin,_flowSteps}.ts",
+        "ui/e2e/fixtures/flow/**",
+        "ui/e2e/flow-first-run.spec.ts",
+        "ui/e2e/ui-form-language{,-b}.spec.ts",
+        "scripts/ui/ownership.json",
+        "scripts/ui/astryx-allowlist.json",
+        "DESIGN.md",
+        "THIRD_PARTY_NOTICES.md",
+        "docs/plan/**"
+      ],
+      "except": ["tests/fixtures/contracts/{radius-scale,gradient-manifest}/B*.json"]
+    }
+  },
+  "shardFallback": "F"
+}

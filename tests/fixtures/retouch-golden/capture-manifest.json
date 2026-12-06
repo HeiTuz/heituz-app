@@ -1,0 +1,39 @@
+{
+  "format": "imggen2.retouchGolden.capture.v1",
+  "humanLabelStatus": "unreviewed",
+  "thresholdStatus": "proposed",
+  "pixelLabelSource": "analytical-synthetic",
+  "pixels": [
+    {"id": "upright", "width": 11, "height": 8, "stride": 15, "bufferRoi": [1, 2, 6, 7], "rotation": 0, "mirrored": false, "displayRoi": [1, 2, 6, 7], "pattern": {"base": 100, "impulse": 200}, "expected": {"meanY": 104, "variance": 22222.222222222223, "reasons": []}},
+    {"id": "mirror", "width": 11, "height": 8, "stride": 15, "bufferRoi": [1, 2, 6, 7], "rotation": 0, "mirrored": true, "displayRoi": [5, 2, 10, 7], "pattern": {"base": 100, "impulse": 200}, "expected": {"meanY": 104, "variance": 22222.222222222223, "reasons": []}},
+    {"id": "rot90", "width": 11, "height": 8, "stride": 15, "bufferRoi": [1, 2, 6, 7], "rotation": 90, "mirrored": false, "displayRoi": [1, 1, 6, 6], "pattern": {"base": 100, "impulse": 200}, "expected": {"meanY": 104, "variance": 22222.222222222223, "reasons": []}},
+    {"id": "rot90-mirror", "width": 11, "height": 8, "stride": 15, "bufferRoi": [1, 2, 6, 7], "rotation": 90, "mirrored": true, "displayRoi": [2, 1, 7, 6], "pattern": {"base": 100, "impulse": 200}, "expected": {"meanY": 104, "variance": 22222.222222222223, "reasons": []}},
+    {"id": "rot180", "width": 11, "height": 8, "stride": 15, "bufferRoi": [1, 2, 6, 7], "rotation": 180, "mirrored": false, "displayRoi": [5, 1, 10, 6], "pattern": {"base": 100, "impulse": 200}, "expected": {"meanY": 104, "variance": 22222.222222222223, "reasons": []}},
+    {"id": "rot270", "width": 11, "height": 8, "stride": 15, "bufferRoi": [1, 2, 6, 7], "rotation": 270, "mirrored": false, "displayRoi": [2, 5, 7, 10], "pattern": {"base": 100, "impulse": 200}, "expected": {"meanY": 104, "variance": 22222.222222222223, "reasons": []}},
+    {"id": "dark", "width": 11, "height": 8, "stride": 15, "bufferRoi": [1, 2, 6, 7], "rotation": 0, "mirrored": false, "displayRoi": [1, 2, 6, 7], "pattern": {"base": 39}, "expected": {"meanY": 39, "variance": 0, "reasons": ["too-dark", "blurred"]}},
+    {"id": "bright", "width": 11, "height": 8, "stride": 15, "bufferRoi": [1, 2, 6, 7], "rotation": 0, "mirrored": false, "displayRoi": [1, 2, 6, 7], "pattern": {"base": 221}, "expected": {"meanY": 221, "variance": 0, "reasons": ["too-bright", "blurred"]}},
+    {"id": "lower-bound", "width": 11, "height": 8, "stride": 15, "bufferRoi": [1, 2, 6, 7], "rotation": 0, "mirrored": false, "displayRoi": [1, 2, 6, 7], "pattern": {"base": 40}, "expected": {"meanY": 40, "variance": 0, "reasons": ["blurred"]}},
+    {"id": "upper-bound", "width": 11, "height": 8, "stride": 15, "bufferRoi": [1, 2, 6, 7], "rotation": 0, "mirrored": false, "displayRoi": [1, 2, 6, 7], "pattern": {"base": 220}, "expected": {"meanY": 220, "variance": 0, "reasons": ["blurred"]}},
+    {"id": "off-center", "width": 11, "height": 8, "stride": 15, "bufferRoi": [2, 1, 6, 5], "rotation": 0, "mirrored": false, "displayRoi": [2, 1, 6, 5], "pattern": {"base": 100, "impulse": 180}, "expected": {"meanY": 105, "variance": 27200, "reasons": []}},
+    {"id": "checker", "width": 11, "height": 8, "stride": 15, "bufferRoi": [2, 1, 8, 7], "rotation": 0, "mirrored": false, "displayRoi": [2, 1, 8, 7], "pattern": {"base": 96, "alternate": 160}, "expected": {"meanY": 128, "variance": 65536, "reasons": []}},
+    {"id": "variance-boundary", "width": 11, "height": 8, "stride": 15, "bufferRoi": [2, 1, 6, 4], "rotation": 0, "mirrored": false, "displayRoi": [2, 1, 6, 4], "pattern": {"base": 100, "impulse": 120}, "expected": {"meanY": 101.66666666666667, "variance": 100, "reasons": []}}
+  ],
+  "geometryLabelSource": "synthetic-projection",
+  "geometry": [
+    {"id": "front-upright", "pose": {"yaw": 0, "mirrored": false}, "cut": "front", "expected": {"reasons": [], "noseOffset": 0, "widthRatio": 0.470588, "roll": 0, "pitch": 0}},
+    {"id": "front-mirror", "pose": {"yaw": 0, "mirrored": true}, "cut": "front", "expected": {"reasons": [], "noseOffset": 0, "widthRatio": 0.470588, "roll": 0, "pitch": 0}},
+    {"id": "left-upright", "pose": {"yaw": -35, "mirrored": false}, "cut": "left", "expected": {"reasons": [], "noseOffset": 0.612516, "widthRatio": 0.389474, "roll": 0, "pitch": 0}},
+    {"id": "left-mirror", "pose": {"yaw": -35, "mirrored": true}, "cut": "left", "expected": {"reasons": [], "noseOffset": 0.612516, "widthRatio": 0.389474, "roll": 0, "pitch": 0}},
+    {"id": "right-upright", "pose": {"yaw": 35, "mirrored": false}, "cut": "right", "expected": {"reasons": [], "noseOffset": -0.612516, "widthRatio": 0.389474, "roll": 0, "pitch": 0}},
+    {"id": "right-mirror", "pose": {"yaw": 35, "mirrored": true}, "cut": "right", "expected": {"reasons": [], "noseOffset": -0.612516, "widthRatio": 0.389474, "roll": 0, "pitch": 0}},
+    {"id": "wrong-cut", "pose": {"yaw": -35, "mirrored": true}, "cut": "right", "expected": {"reasons": ["wrong_direction"], "roll": 0, "pitch": 0}},
+    {"id": "over-rotation", "pose": {"yaw": -60}, "cut": "left", "expected": {"reasons": ["profile", "face_width"], "roll": 0, "pitch": 0}},
+    {"id": "tilted", "pose": {"pitch": 11, "roll": -9}, "cut": "front", "expected": {"reasons": ["roll", "pitch"], "roll": -9, "pitch": 11}},
+    {"id": "negative-pitch", "pose": {"pitch": -11}, "cut": "front", "expected": {"roll": 0, "pitch": -11, "reasons": ["pitch"]}},
+    {"id": "lower-side-yaw", "pose": {"yaw": -33}, "cut": "left", "expected": {"roll": 0, "pitch": 0, "reasons": []}},
+    {"id": "eye-at-limit", "pose": {}, "cut": "front", "expected": {"roll": 0, "pitch": 0, "reasons": []}, "lidScale": 0.5},
+    {"id": "one-closed", "pose": {}, "cut": "front", "expected": {"roll": 0, "pitch": 0, "reasons": ["eyes_closed"]}, "lidScale": 0.25},
+    {"id": "movement", "pose": {}, "cut": "front", "expected": {"roll": 0, "pitch": 0, "reasons": ["movement"]}, "priorShift": 0.02},
+    {"id": "compound-angle", "pose": {"yaw": -35, "roll": 4, "pitch": 7}, "cut": "left", "expected": {"roll": 4, "pitch": 7, "reasons": []}}
+  ]
+}

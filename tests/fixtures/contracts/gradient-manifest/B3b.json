@@ -1,0 +1,14 @@
+[
+  {
+    "file": "styles/progress-composer.css",
+    "count": 4,
+    "category": "state",
+    "note": "progress layers + success"
+  },
+  {
+    "file": "styles/prompt-builder-messages.css",
+    "count": 3,
+    "category": "decorative",
+    "note": "assistant msg surfaces"
+  }
+]

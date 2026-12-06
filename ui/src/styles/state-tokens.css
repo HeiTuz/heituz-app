@@ -1,0 +1,41 @@
+/* Semantic status tokens the astryx theme (src/theme/imggen2Theme.ts) points at. Defined once, here.
+   The interface is monochrome: a status is never told by hue. Errors and warnings are the ink (--text), done and info the dim ink
+   (--text-dim); what tells them apart is the icon, the word, the bar (solid for an error, dotted for a warning) and the weight.
+   The theme file only points at these names, so changing a value here needs no theme rebuild. --text and --text-dim flip with
+   html[data-theme], so every token below follows. */
+:root {
+  /* Fixed content colours: they do not flip with the theme (text on a dark or a light fill). */
+  --on-dark: #ffffff;
+  --on-light: #111111;
+
+  --state-info: var(--text-dim);
+  --state-info-muted: color-mix(in srgb, var(--state-info) 18%, transparent);
+  --state-info-text: var(--text-dim);
+  --state-on-info: var(--bg);
+
+  --state-success: var(--text-dim);
+  --state-success-muted: color-mix(in srgb, var(--state-success) 18%, transparent);
+  --state-success-text: var(--text-dim);
+  --state-on-success: var(--bg);
+
+  --state-warning: var(--text);
+  --state-warning-muted: color-mix(in srgb, var(--state-warning) 18%, transparent);
+  --state-warning-text: var(--text);
+  --state-on-warning: var(--bg);
+
+  --state-error: var(--text);
+  --state-error-muted: color-mix(in srgb, var(--state-error) 18%, transparent);
+  --state-error-text: var(--text);
+  --state-on-error: var(--bg);
+
+  /* Selection, busy and control edge: the roles a selected row, a running control and a plain control's outline read.
+     The edge is the one grey that holds 3:1 against every surface of its theme (a control must be seen without a hue). */
+  --state-selected-bg: var(--accent-soft);
+  --state-selected-ink: var(--accent-bright);
+  --state-busy: var(--text-muted);
+  --control-edge: #747474;
+}
+
+:root[data-theme="light"] {
+  --control-edge: #808080;
+}

@@ -1,0 +1,270 @@
+/* ── Canvas area ── */
+.canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-6) var(--sp-6) var(--sp-4);
+  position: relative;
+  overflow: auto;
+  height: 100dvh;
+}
+
+/* Settings is a full-surface workspace, not an overlay. It spans every column
+   after the nav rail, so the sidebar, history strip and right panel have no
+   room left in row 1. Left auto-placed, the grid invented a second full-height
+   row for them: the app then had 2x100dvh of content inside a 100dvh box with
+   `overflow: hidden`. Any focus or scrollIntoView in that offscreen row
+   scrolled the container and shoved settings above the viewport with no
+   scrollbar to bring it back. Hiding those items keeps the grid one row tall. */
+.app--settings-open {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.app.app--settings-open > .history-strip,
+.app.app--settings-open > .right-panel {
+  display: none;
+}
+
+.app--settings-open .settings-workspace {
+  grid-column: 2 / -1;
+  grid-row: 1;
+  height: 100dvh;
+}
+
+.app--settings-open .settings-shell {
+  height: calc(100dvh - 48px);
+}
+
+.settings-workspace {
+  height: 100dvh;
+  overflow: hidden;
+  padding: var(--sp-6);
+  background:
+    var(--bg);
+}
+
+.settings-shell {
+  height: calc(100dvh - 48px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--r-3xl);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 24px 80px var(--shadow-soft);
+  overflow: hidden;
+}
+
+.settings-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  padding: 14px var(--sp-6);
+  border-bottom: 1px solid var(--border);
+}
+
+/* The h2 sits inside a wrapper div that is the actual flex item, so the
+   min-width has to go there: a long title otherwise pushes the close button
+   out of the header (wp3 audit). */
+.settings-header > div {
+  min-width: 0;
+}
+
+.settings-header h2 {
+  color: var(--text);
+  font-size: var(--fs-heading);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+}
+
+.settings-header p {
+  max-width: 620px;
+  margin-top: 10px;
+  color: var(--text-dim);
+  line-height: var(--lh-body);
+}
+
+.settings-eyebrow {
+  margin-bottom: var(--sp-2);
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+}
+
+.settings-close {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  color: var(--text);
+  background: var(--surface-2);
+  cursor: pointer;
+  font-size: var(--fs-body);
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.settings-close:hover {
+  background: var(--control-hover);
+}
+
+.settings-close:active {
+  transform: scale(0.96);
+}
+
+.settings-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 0;
+}
+
+.settings-content {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 28px;
+  padding: 22px 28px 36px;
+}
+
+.settings-section {
+  scroll-margin-top: var(--sp-6);
+}
+
+.settings-section__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-bottom: 10px;
+}
+
+.settings-section__header h3 {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.settings-section__header p {
+  margin-top: var(--sp-1);
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
+.settings-section__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-2);
+  max-width: none;
+}
+
+.settings-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-2);
+  padding: 14px 2px;
+}
+
+.settings-row + .settings-row,
+.settings-row + .settings-note,
+.settings-note + .settings-row {
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.settings-row__copy {
+  min-width: 0;
+  display: contents;
+}
+
+.settings-row__control {
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  display: flex;
+  justify-content: stretch;
+}
+
+.settings-row__control > * {
+  width: 100%;
+  max-width: 100%;
+}
+
+.settings-row__control > .lang-toggle,
+.settings-row__control > .history-layout-toggle,
+.settings-row__control > .web-search-toggle {
+  width: fit-content;
+  margin-left: 0;
+}
+.settings-action-btn {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: var(--sp-1) var(--control-pad-x);
+  font: inherit;
+  font-size: var(--fs-body);
+  line-height: var(--lh-tight);
+  font-weight: 600;
+  cursor: pointer;
+}
+.settings-action-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+/* An action that cannot be pressed (the credit plans before they exist) reads as unavailable: flat, dashed, faint text. */
+.settings-action-btn:disabled {
+  background: transparent;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+.api-key-input-group {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+  margin-top: var(--sp-2);
+}
+
+.api-key-input {
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: var(--sp-2) var(--sp-3);
+  flex: 1;
+  color: var(--text);
+  font-size: var(--fs-body-lg);
+}
+
+.api-key-input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--tint-08);
+}
+
+.api-key-input.is-invalid {
+  border-color: var(--state-error);
+}
+
+.api-key-input[readonly] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.api-key-input.is-masked {
+  color: var(--text-muted);
+  cursor: pointer;
+  letter-spacing: 0.15em;
+}
+
+.api-key-actions {
+  display: flex;
+  gap: 6px;
+}

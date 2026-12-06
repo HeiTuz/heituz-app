@@ -1,0 +1,7 @@
+{
+  "port": 47333,
+  "existingServer": "attach",
+  "keepRunningOnClose": false,
+  "autoUpdate": false,
+  "openAtLogin": false
+}

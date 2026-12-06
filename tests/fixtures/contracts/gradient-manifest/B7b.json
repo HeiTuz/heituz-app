@@ -1,0 +1,20 @@
+[
+  {
+    "file": "styles/node-workspace.css",
+    "count": 5,
+    "category": "functional",
+    "note": "node dot grid + mask 4"
+  },
+  {
+    "file": "styles/node-canvas-extras.css",
+    "count": 1,
+    "category": "functional",
+    "note": "template preview grid"
+  },
+  {
+    "file": "styles/node-workspace.css",
+    "count": 1,
+    "category": "state",
+    "note": "reconciling spinner ring"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "name": "heituz-engine-harness",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "prebuild:ios": "expo prebuild --platform ios --clean",
+    "prebuild:android": "expo prebuild --platform android --clean",
+    "ios": "expo run:ios --no-bundler"
+  },
+  "dependencies": {
+    "@shopify/react-native-skia": "2.14.0",
+    "expo": "~58.0.26",
+    "expo-dev-client": "~58.0.21",
+    "expo-file-system": "58.0.14",
+    "js-sha256": "1.1.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-nitro-modules": "0.37.2",
+    "react-native-safe-area-context": "5.11.1"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~5.9.2"
+  }
+}

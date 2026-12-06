@@ -1,0 +1,34 @@
+{
+  "takeover": {"launchers":{"foreground":"终端 ('heituz serve')","background":"后台 CLI ('heituz start')","service":"登录服务 ('heituz service')","desktop":"另一个 HeiTuz 应用","other":"另一个 HeiTuz 安装"},"running":"{launcher} 正在 {url} 运行 HeiTuz{version} (pid {pid})。","useDetail":"使用内置服务器：停止现有服务器并启动此应用的服务器。","keepDetail":"继续使用：连接现有服务器。稍后可从托盘菜单切换。","managed":"此服务器由登录服务管理，除非运行 'heituz service uninstall'，否则下次登录时会再次启动。","use":"使用内置服务器","keep":"继续使用","message":"另一个 HeiTuz 服务器正在运行","remember":"记住我的选择"},
+  "startupHints": {"cli":"请退出并重新打开 HeiTuz。如果仍然出现，请从托盘或此窗口打开服务器日志。","identify":"请在终端运行 'heituz status --runtime'，确认是什么在服务器端口上响应，然后重新启动服务器。","foreign":"另一个程序正在使用此端口。请在设置中选择其他端口，或退出该程序。","service":"请在终端运行 'heituz service status' 检查登录服务，然后重新启动服务器。","serviceWait":"请稍后重新启动服务器，或运行 'heituz service stop' 停止该服务。"},
+  "useBundledBusy": {"message":"另一台服务器仍在生成","detail":"该服务器上有 {count} 个生成正在进行。请在完成后再切换到内置服务器。","unknownDetail":"HeiTuz 无法确认该服务器是否正在生成，因此保持其运行。请稍后再试。","ok":"好","startupNote":"目前未替换该服务器，HeiTuz 已先连接到它。"},
+  "edit": {
+    "edit": "编辑",
+    "undo": "撤销",
+    "redo": "重做",
+    "cut": "剪切",
+    "copy": "复制",
+    "paste": "粘贴",
+    "pasteAndMatchStyle": "粘贴并匹配样式",
+    "delete": "删除",
+    "selectAll": "全选",
+    "copy-image": "复制图片",
+    "save-image": "图片另存为…",
+    "copy-image-address": "复制图片地址",
+    "open-link": "在浏览器中打开链接",
+    "copy-link": "复制链接",
+    "inspect": "检查元素"
+  },
+  "boot": {
+    "starting": "正在启动本地服务器…",
+    "running": "正在打开工作区…",
+    "documentLoadFailed": "无法加载工作区",
+    "retryDocument": "重新加载工作区",
+    "stopped": "本地服务器已停止",
+    "error": "本地服务器未能启动",
+    "external": "使用已在 {url} 运行的服务器",
+    "port": "端口 {port}",
+    "foot": "HeiTuz {version} · 在本机运行"
+  },
+  "video": "视频"
+}

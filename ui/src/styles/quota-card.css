@@ -1,0 +1,96 @@
+.quota-card {
+  margin-top: var(--sp-3);
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.quota-card__header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-body);
+}
+
+.quota-card__account {
+  font-size: var(--fs-caption);
+  color: var(--text-dim);
+}
+
+.quota-card__loading,
+.quota-card__hint {
+  font-size: var(--fs-caption);
+  color: var(--text-dim);
+}
+
+.quota-card__anlas {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+  color: var(--text-dim);
+}
+
+.quota-bar--charge {
+  flex-wrap: wrap;
+  line-height: 1.4;
+}
+
+.quota-bar--charge .quota-bar__track {
+  min-width: 40px;
+}
+
+.quota-bar--charge .quota-bar__reset {
+  margin-left: auto;
+}
+
+.quota-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-caption);
+  color: var(--text-dim);
+  line-height: 1;
+}
+
+.quota-bar + .quota-bar {
+  margin-top: 6px;
+}
+
+.quota-bar__label {
+  min-width: 20px;
+}
+
+.quota-bar__track {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: var(--r-xs);
+  overflow: hidden;
+}
+
+.quota-bar__fill {
+  height: 100%;
+  border-radius: var(--r-xs);
+  background: var(--state-info);
+  transition: width 0.3s ease;
+}
+/* The step is a shape, not a shade: a dim fill when fine, an empty outline when getting short, a solid ink fill with a gap ring when nearly out. */
+.quota-bar__fill[data-level="warn"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+.quota-bar__fill[data-level="low"] {
+  background: var(--text);
+  box-shadow: inset 0 0 0 1px var(--bg);
+}
+
+.quota-bar__pct {
+  min-width: 28px;
+  text-align: right;
+}
+
+.quota-bar__reset {
+  min-width: 56px;
+  text-align: right;
+  opacity: 0.6;
+}

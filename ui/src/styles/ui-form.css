@@ -1,0 +1,28 @@
+/* P2a: the native select in the field's shape (ui/form/Select). App tokens only; no .astryx-* selectors (that is ui-astryx-adapt.css), no colour
+   literals. The radius is the control radius of the scale (plan v2 2.1). */
+.ui-select { position: relative; min-width: 0; }
+.ui-select__control {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--control-h);
+  padding: 0 var(--control-pad-x);
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--r-lg);
+  background: var(--control-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.ui-select--sm .ui-select__control { min-height: var(--control-h-sm); }
+.ui-select--lg .ui-select__control { min-height: var(--control-h-lg); }
+.ui-select__control:hover:not(:disabled) { background: var(--control-hover); border-color: var(--hairline); }
+.ui-select__control:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ui-select__control:disabled { opacity: 0.5; cursor: default; }
+
+/* ui/Switch with a `stateLabel`: the switch and its state word on one line. */
+.ui-switch-state { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.ui-switch-state__text { font-size: var(--fs-body); color: var(--text); white-space: nowrap; }

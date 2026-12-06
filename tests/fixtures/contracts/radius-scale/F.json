@@ -1,0 +1,65 @@
+[
+  {
+    "file": "ui/src/styles/state-marks.css",
+    "atRule": null,
+    "selector": ".split-node__problem::before,\n.video-node__problem::before,\n.video-node__error::before,\n.segment-edit__error::before,\n.keying-panel__save-error::before,\n.element-detail__error::before,\np.node-template-picker__state.is-error::before,\n.node-template-picker__state.is-error > p::before,\n.styles-studio__error::before,\nsmall.credit-plan__error::before",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/index.css",
+    "atRule": "layer app-base",
+    "selector": ":focus-visible",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/index.css",
+    "atRule": null,
+    "selector": ".node-element-tray",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/index.css",
+    "atRule": null,
+    "selector": ".node-element-tray__item",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/index.css",
+    "atRule": null,
+    "selector": ".node-element-tray__item img, .node-element-tray__placeholder",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/index.css",
+    "atRule": null,
+    "selector": ".node-studio-dialog-backdrop select",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/index.css",
+    "atRule": null,
+    "selector": ".node-studio-toolbar button, .node-element-tray button",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/ui-form.css",
+    "atRule": null,
+    "selector": ".ui-select__control",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/ui-nav.css",
+    "atRule": null,
+    "selector": ".ui-sidenav__dot",
+    "expected": "var(--r-pill)",
+    "important": false
+  }
+]

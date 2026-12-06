@@ -1,0 +1,51 @@
+.composer__prompt-chip {
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+}
+
+.composer__prompt-chip-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.composer__prompt-chip-move,
+.composer__prompt-chip-remove {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: var(--fs-caption);
+  line-height: 1;
+  padding: 0;
+}
+
+.composer__prompt-chip-move:hover:not(:disabled),
+.composer__prompt-chip-move:focus-visible:not(:disabled),
+.composer__prompt-chip-remove:hover,
+.composer__prompt-chip-remove:focus-visible {
+  background: var(--control-hover);
+  color: var(--text);
+}
+
+.composer__prompt-chip-move:disabled {
+  cursor: not-allowed;
+  opacity: 0.36;
+}
+
+.composer__prompt-chips--after {
+  padding-top: 2px;
+  border-top: 1px dashed var(--border);
+}
+
+.composer__prompt-chips-label {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+
+/* wp6: 44px hit area */
+.composer__prompt-chip-remove { position: relative; }
+.composer__prompt-chip-remove::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: var(--touch-min); height: var(--touch-min); transform: translate(-50%, -50%); }

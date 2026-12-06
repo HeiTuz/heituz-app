@@ -1,0 +1,292 @@
+.inflight-badge-wrap {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.inflight-badge {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: var(--text);
+  font: 700 var(--fs-caption)/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.inflight-badge:hover,
+.inflight-badge[aria-expanded="true"] {
+  border-color: var(--text-dim);
+  background: var(--surface-3);
+}
+
+.inflight-badge__spinner {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: inflight-tray-spin 800ms linear infinite;
+}
+
+.inflight-badge__count {
+  min-width: 1ch;
+}
+
+.inflight-badge__bridge {
+  position: absolute;
+  z-index: 211;
+  top: -8px;
+  right: -12px;
+  bottom: -8px;
+  width: 14px;
+}
+
+/* The popup's content: the surface, the edge, the shadow and the place are the astryx Popover's (it sits in the top layer, anchored to the badge). */
+.inflight-popup {
+  width: min(420px, calc(100vw - 24px));
+  max-height: min(70dvh, 560px);
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.inflight-popup__header,
+.inflight-popup__footer {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  background: var(--surface);
+}
+
+.inflight-popup__header {
+  min-height: 52px;
+  padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--touch-min);
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.inflight-popup__close {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--fs-title);
+  cursor: pointer;
+}
+
+.inflight-popup__close:hover {
+  background: var(--control-hover);
+  color: var(--text);
+}
+
+.inflight-popup__close:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.inflight-popup__header h2 {
+  color: var(--text);
+  font: 600 var(--fs-caption)/1.2 var(--font);
+}
+
+.inflight-popup__footer {
+  padding: 10px var(--sp-4) var(--sp-3);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.in-flight-list--popup,
+.in-flight-list--inline {
+  margin: 0;
+  padding: var(--sp-2);
+  gap: 2px;
+  min-height: 0;
+}
+
+.in-flight-list--popup {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.in-flight-rich-item {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) var(--touch-min);
+  align-items: center;
+  gap: 10px;
+  padding: var(--sp-2);
+  border-radius: var(--r-md);
+  color: var(--text-dim);
+}
+
+.in-flight-rich-item + .in-flight-rich-item {
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--r-md) var(--r-md);
+}
+
+.in-flight-rich-item:hover {
+  background: var(--control-hover);
+}
+
+.in-flight-placeholder {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+.in-flight-placeholder svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.in-flight-placeholder--video svg path {
+  fill: currentColor;
+  stroke: none;
+}
+
+.in-flight-rich-copy,
+.in-flight-rich-status {
+  min-width: 0;
+  display: flex;
+}
+
+.in-flight-rich-copy {
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.in-flight-rich-title,
+.in-flight-rich-prompt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.in-flight-rich-title {
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.in-flight-rich-prompt {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
+.in-flight-rich-status {
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.in-flight-rich-note {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
+.in-flight-rich-status .in-flight-phase {
+  min-width: max-content;
+}
+
+.in-flight-progress {
+  position: relative;
+  min-width: 32px;
+  height: 2px;
+  flex: 1 1 auto;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--border-strong);
+}
+
+.in-flight-progress > span {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  background: var(--text-dim);
+}
+
+.in-flight-progress--indeterminate > span {
+  width: 40%;
+  animation: inflight-tray-progress 1.2s ease-in-out infinite;
+}
+
+.in-flight-rich-item .in-flight-cancel {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  justify-self: end;
+  font-size: var(--fs-heading);
+}
+
+.in-flight-rich-item .in-flight-cancel:disabled {
+  cursor: wait;
+  opacity: 0.5;
+}
+
+@keyframes inflight-tray-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes inflight-tray-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(260%); }
+}
+
+@media (max-width: 800px) {
+  .inflight-badge-wrap--popup,
+  .inflight-popup,
+  .inflight-badge__bridge {
+    display: none;
+  }
+
+  .in-flight-list--inline {
+    padding-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inflight-badge__spinner,
+  .in-flight-progress--indeterminate > span {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .inflight-badge,
+  .in-flight-placeholder,
+  .in-flight-rich-item .in-flight-cancel,
+  .inflight-popup__close {
+    border-color: ButtonText;
+  }
+
+  .inflight-badge__spinner {
+    border-color: ButtonText;
+    border-top-color: Canvas;
+  }
+}

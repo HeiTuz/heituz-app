@@ -1,0 +1,33 @@
+{
+  "format": "imggen2.retouchGolden.saveHashes.v1",
+  "cases": [
+    {
+      "id": "save-small-64",
+      "width": 64,
+      "height": 64,
+      "rgbaSha256": "cc05f2671275d82b19d4f703f7b3d0124cdde46c60d8dbb9c64bd57018c1fc75",
+      "pngSha256": "41eff90f2c56aaa32d4f0546701e7f87a7ccad8975bbc5e2ffb4122ddac7fe9e"
+    },
+    {
+      "id": "save-mid-256x384",
+      "width": 256,
+      "height": 384,
+      "rgbaSha256": "99d367ec40bac2e56d26ec31e74b05f18940c929546ce6fd678cf70a57e80cbb",
+      "pngSha256": "616dd7c27b63387eea5d2bb3f2de98e836e7bb5b399e3e7cc743cd7e043b1372"
+    },
+    {
+      "id": "save-render-384x512",
+      "width": 384,
+      "height": 512,
+      "rgbaSha256": "0ff211bee3f56352da377767cc139d5c2977b761991d44a27d0c7013ad6c9203",
+      "pngSha256": "4d0f86fbd8d3ac04d9ceca102b40170aad8f642aea8cb84a197fc138042c5b6d"
+    },
+    {
+      "id": "save-photo-juri-frontal",
+      "width": 1536,
+      "height": 2048,
+      "rgbaSha256": "33d216b623d07b3cd7ee790b9764541f872cbb6fd11da5b62709106b73f9bd63",
+      "pngSha256": "beb01dc25553ece6c2ab8993c00f90ea260d064deb686971f587aa5d83e9964c"
+    }
+  ]
+}

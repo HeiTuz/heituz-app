@@ -1,0 +1,85 @@
+/* What the form says about the selected model: three chips, a details link and a facts panel (CapabilityFacts). */
+.capability-facts {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--sp-2);
+  min-width: 0;
+}
+.capability-facts__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.capability-chip {
+  padding: 2px var(--sp-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+/* The two states that need a second look carry colour as well as words. */
+.capability-chip[data-size="unverified"],
+.capability-chip[data-billing="dev"] {
+  border-color: var(--state-warning);
+  color: var(--state-warning);
+}
+.capability-chip[data-billing="credits"] {
+  border-color: var(--state-info);
+  color: var(--state-info);
+}
+.capability-facts__more {
+  position: relative;
+  padding: 2px var(--sp-1);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-caption);
+  color: var(--accent-bright);
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* Icon-sized text control: the 44px hit box is the pseudo-element, the visible size stays a chip's. */
+.capability-facts__more::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  transform: translate(-50%, -50%);
+}
+.capability-facts__panel {
+  padding: var(--sp-2) 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: var(--fs-small);
+}
+.capability-facts__panel div {
+  align-items: baseline;
+}
+.capability-facts__panel dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Model-list chips (ModelBillingChips): the strip under the generation selects, and the colour of each kind. */
+.model-chips {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.capability-chip[data-chip="credits"] {
+  border-color: var(--state-info);
+  color: var(--state-info);
+}
+.capability-chip[data-chip="needsConnect"],
+.capability-chip[data-chip="unverified"] {
+  border-color: var(--state-warning);
+  color: var(--state-warning);
+}

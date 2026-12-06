@@ -1,0 +1,16 @@
+/* The event stream's state, drawn as a band (ConnectionStatusBanner): fixed at the top and centred, over the screen it belongs to. The band's own look
+   (the inverted ground of a blocking error, the tone's icon and word) is the Notice's (ui-feedback.css); this only says where it sits. */
+.connection-status {
+  position: fixed;
+  z-index: 151;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, calc(100vw - 32px));
+}
+.connection-status .ui-notice { box-shadow: 0 12px 28px var(--shadow-soft); }
+
+/* The one button of a lost connection ("reconnect") is the way out of a blocking error: a tap target on a phone. */
+@media (max-width: 680px) {
+  .connection-status button { min-height: var(--touch-min); }
+}

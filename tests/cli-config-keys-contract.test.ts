@@ -1,0 +1,36 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+function readSource(path) {
+  return readFileSync(path, "utf-8");
+}
+
+describe("CLI config key discovery contract", () => {
+  it("shares writable keys and env override names with capabilities", () => {
+    const shared = readSource("lib/configKeys.ts");
+    const caps = readSource("lib/capabilities.ts");
+
+    assert.match(shared, /WRITABLE_CONFIG_KEYS/);
+    assert.match(shared, /KEY_TO_ENV/);
+    assert.match(caps, /configKeys:/);
+    assert.match(caps, /writable:\s*toArray\(WRITABLE_CONFIG_KEYS\)/);
+    assert.match(caps, /envOverrides:\s*\{\s*\.\.\.KEY_TO_ENV\s*\}/);
+  });
+
+  it("adds heituz config keys for agents", () => {
+    const src = readSource("bin/commands/config.ts");
+
+    assert.match(src, /keys \[--json\]/);
+    assert.match(src, /keysSub/);
+    assert.match(src, /WRITABLE_CONFIG_KEYS/);
+    assert.match(src, /KEY_TO_ENV/);
+  });
+
+  it("exposes features.preserveOutsideMask to heituz config set and capabilities", async () => {
+    const { WRITABLE_CONFIG_KEYS, KEY_TO_ENV } = await import("../lib/configKeys.ts");
+
+    assert.ok(WRITABLE_CONFIG_KEYS.has("features.preserveOutsideMask"));
+    assert.equal(KEY_TO_ENV["features.preserveOutsideMask"], "IMGGEN2_PRESERVE_OUTSIDE_MASK");
+  });
+});

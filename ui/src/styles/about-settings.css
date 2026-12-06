@@ -1,0 +1,62 @@
+/* Settings > About: the data folder path and the collapsible open-source notices. */
+.about-data-path {
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+.about-notices__list {
+  display: grid;
+  gap: 6px;
+}
+.about-notices__item {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.about-notices__item > summary {
+  padding: 10px var(--sp-3);
+  font-weight: 600;
+  cursor: pointer;
+}
+.about-notices__body {
+  display: grid;
+  gap: var(--sp-2);
+  padding: 10px var(--sp-3) var(--sp-3);
+  border-top: 1px solid var(--hairline-soft);
+  max-height: 360px;
+  overflow: auto;
+}
+.about-notices__licence {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--text-dim);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.about-notices__prose {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--text-dim);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.about-notices__prose a {
+  color: inherit;
+  text-decoration: underline;
+}
+/* Touch: a disclosure summary is a tap target, so it keeps the 44pt row the HIG asks for. */
+@media (pointer: coarse), (max-width: 680px) {
+  .about-notices__item > summary {
+    padding-block: var(--sp-3);
+    min-height: var(--touch-min);
+    box-sizing: border-box;
+  }
+}
+.agent-mcp { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.agent-mcp__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.agent-mcp__name { min-width: 96px; font-size: var(--fs-body); font-weight: 600; }

@@ -1,0 +1,56 @@
+.app .canvas.canvas--mode-open {
+  position: fixed;
+  inset: 0 0 0 var(--nav-rail-w);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.app:has(.canvas--mode-open) :is(.create-workspace__header, .create-workspace__inputs, .create-workspace__views, .history-strip) { visibility: hidden; }
+.canvas-mode-topbar { position: relative; flex: none; padding: var(--sp-2) var(--sp-3) var(--sp-2) max(var(--sp-3), var(--chrome-head-inset)); }
+.canvas-mode-topbar__stack { flex-direction: row; flex-wrap: wrap; align-items: center; }
+
+.canvas--mode-open .result-container.visible {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  align-items: stretch;
+  gap: var(--sp-2);
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: var(--sp-2);
+  overflow: hidden;
+}
+
+.canvas--mode-open.canvas--retouch-open .result-container.visible { grid-template-columns: minmax(0, 1fr) 304px; }
+.canvas-stage-area { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; overflow: hidden; }
+.canvas-stage-area .result-img { width: auto; max-width: 100%; max-height: var(--canvas-stage-height); }
+.canvas-stage-area .canvas-annotation-frame { max-width: 100%; touch-action: none; }
+.canvas-stage-area .canvas-viewport-minimap { right: 8px; bottom: 8px; }
+.canvas--mode-open .canvas-retouch { position: static; grid-column: 2; grid-row: 1; width: auto; min-width: 0; min-height: 0; max-height: none; }
+.canvas--mode-open .canvas-toolbar { position: relative; inset: auto; grid-column: 1 / -1; flex-wrap: wrap; justify-content: center; max-width: 100%; transform: none; }
+.canvas--mode-open .canvas-save-state { position: static; grid-column: 1 / -1; transform: none; }
+.canvas-toolbar__bg { flex-wrap: nowrap; white-space: nowrap; }
+.canvas-toolbar__button--danger { color: var(--state-error-text); }
+.canvas-retouch__title { font-size: var(--fs-body-lg); }
+
+@media (max-width: 800px) {
+  .app .canvas.canvas--mode-open { inset: 0 0 var(--mobile-nav-h); }
+  .canvas-mode-topbar :is(kbd, .canvas-mode-topbar__shortcuts) { display: none; }
+  .canvas-mode-topbar button, .canvas-toolbar button { min-width: var(--touch-min); min-height: var(--touch-min); }
+  .canvas--mode-open.canvas--retouch-open .result-container.visible { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(100px, 1fr) minmax(0, 35dvh) auto auto; }
+  .canvas--mode-open .canvas-retouch { grid-column: 1; grid-row: 2; }
+  .canvas--mode-open .canvas-retouch__body { display: block; }
+}
+
+@media (hover: none) {
+  .canvas-mode-topbar :is(kbd, .canvas-mode-topbar__shortcuts), .canvas-toolbar__shortcut { display: none; }
+}

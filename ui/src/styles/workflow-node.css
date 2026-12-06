@@ -1,0 +1,115 @@
+.workflow-node { width: 280px; padding: 10px; border: 1px solid var(--border); border-radius: var(--r-xl); background: var(--surface); color: var(--text); display: grid; gap: 6px; font-size: var(--fs-small); line-height: var(--lh-tight); }
+.workflow-node.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--hairline); }
+.workflow-node header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-2); font-size: var(--fs-body); font-weight: 600; }
+/* The run chip of a prompt node is a StatusMark (icon, word and line shape); only its place in the heading is set here. */
+.workflow-node__chip { flex: none; }
+.workflow-node textarea { width: 100%; min-height: 96px; resize: vertical; }
+.workflow-node textarea, .workflow-node input:not([type=checkbox]), .workflow-node select, .workflow-node button, .image-node__model input { padding: 5px var(--sp-2); border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--control-bg); color: var(--text); font: inherit; font-size: var(--fs-small); line-height: var(--lh-tight); }
+.workflow-node__controls { display: grid; gap: 6px; }
+.character-sheet-form input { width: 100%; min-width: 0; box-sizing: border-box; }
+.character-sheet-form textarea { box-sizing: border-box; min-height: 120px; }
+.character-sheet-select { display: grid; gap: var(--sp-1); }
+.character-sheet-form select { width: 100%; min-width: 0; }
+.workflow-node__disabled { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-caption); color: var(--text-muted); }
+.workflow-node__controls label { display: grid; gap: var(--sp-1); font-size: var(--fs-caption); }
+.workflow-node__controls label:has(input[type=checkbox]) { display: flex; align-items: center; }
+.workflow-node__controls small { color: var(--text-muted); }
+.workflow-node__output { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; padding: 5px var(--sp-2); min-height: 48px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-small); line-height: var(--lh-tight); background: var(--surface-2); border-radius: var(--r-sm); }
+.workflow-node__error { color: var(--state-error-text); font-size: var(--fs-caption); }
+.workflow-node label, .workflow-node small, .workflow-node [role="status"], .image-node label, .image-node small, .image-node [role="status"] { font-size: var(--fs-caption); line-height: var(--lh-tight); }
+.workflow-node p { margin: 0; }
+.image-node__model { display: grid; gap: var(--sp-1); font-size: var(--fs-caption); color: var(--text-muted); }
+.image-node__model input { width: 100%; min-width: 0; }
+/* The one-line notice a model change leaves under the select (ui/src/lib/nodeModelChange.ts). */
+.node-model-change { margin: 0; color: var(--text-muted); font-size: var(--fs-caption); }
+.node-image-options { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 5px; }
+.node-image-options label { display: grid; flex: 1; gap: var(--sp-1); min-width: 80px; font-size: var(--fs-caption); color: var(--text-muted); }
+.node-image-options select { width: 100%; padding: 5px var(--sp-2); border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--control-bg); color: var(--text); font: inherit; font-size: var(--fs-small); line-height: var(--lh-tight); }
+.node-image-options small { flex-basis: 100%; color: var(--text-muted); font-size: var(--fs-caption); }
+.node-batch-results select, .node-batch-results button, .node-batch-results input { min-height: var(--touch-min); }
+.node-batch-results input { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: var(--fs-small); line-height: var(--lh-tight); }
+.node-batch-results button { align-self: end; }
+.node-batch-failures { display: grid; flex-basis: 100%; gap: var(--sp-1); color: var(--text-muted); font-size: var(--fs-caption); line-height: var(--lh-tight); }
+.node-batch-failures [role="list"] { display: grid; gap: var(--sp-1); }
+.node-batch-failures [role="listitem"] { overflow-wrap: anywhere; }
+.node-reference-loader button { width: 100%; min-height: var(--touch-min); }
+.node-socket { position: relative; min-height: var(--touch-min); display: flex; align-items: center; padding: 0 18px; font-size: var(--fs-caption); }
+.node-socket--output { justify-content: flex-end; }
+/* U7 image input slots: many numbered rows must not blow up the node. 5+ rows shrink (desktop only);
+   9+ rows flow into two columns. Touch width keeps the 44px rows and stays single-column. */
+.node-sockets[data-dense="true"] .node-socket { min-height: var(--control-h-sm); }
+.node-sockets[data-dense="true"] .node-socket .node-socket__handle { width: 16px; height: 16px; }
+.node-sockets[data-dense="true"]:has(.node-socket:nth-child(10)) { display: grid; grid-template-columns: 1fr 1fr; }
+.node-socket__badge { margin-left: auto; padding: 0 var(--sp-2); font-size: var(--fs-caption); line-height: var(--lh-tight); color: var(--text-dim); border: 1px solid var(--border-strong); white-space: nowrap; }
+/* U1d: the 44px target is for touch; with a mouse the input count is as tall as the node's other selects. */
+@media (pointer: coarse), (max-width: 680px) { .node-input-count select { min-height: var(--touch-min); } }
+@media (max-width: 680px) { .node-sockets[data-dense="true"] .node-socket { min-height: var(--touch-min); } .node-sockets[data-dense="true"] .node-socket .node-socket__handle { width: var(--touch-min); height: var(--touch-min); } .node-sockets[data-dense="true"]:has(.node-socket:nth-child(10)) { display: flex; } }
+.node-socket .node-socket__handle { width: 24px; height: 24px; display: grid; place-items: center; background: transparent; border: 0; outline: 0; color: var(--text-muted); }
+.node-socket .node-socket__handle svg { pointer-events: none; }
+.node-socket[data-media="images"] .node-socket__handle { color: var(--accent); }
+.image-node .image-node__handle { opacity: 0; pointer-events: none; }
+.image-node__id-copy { min-width: 24px; min-height: 24px; }
+.image-node button, .workflow-node button { min-width: 24px; min-height: 24px; }
+.workflow-node > .btn { min-height: var(--touch-min); }
+.workflow-node input[type="checkbox"] { width: 24px; height: 24px; }
+.workflow-node label:has(input[type="checkbox"]), .image-node label:has(input[type="checkbox"]) { min-height: var(--touch-min); }
+@media (min-width: 801px) {
+  .node-socket, .workflow-node label:has(input[type="checkbox"]), .image-node label:has(input[type="checkbox"]) { min-height: var(--control-h-sm); }
+  .node-batch-results select, .node-batch-results button, .node-batch-results input, .node-reference-loader button, .workflow-node > .btn { min-height: var(--control-h-sm); }
+}
+@media (max-width: 680px) { .node-socket .node-socket__handle { width: var(--touch-min); height: var(--touch-min); } .node-socket { padding-inline: 26px; } }
+@media (max-width: 680px) { .image-node button, .image-node select, .image-node textarea, .workflow-node button, .workflow-node select { min-height: var(--touch-min); min-width: var(--touch-min); } }
+.node-result-settings { display: block; margin: 6px 0; color: var(--text-muted); font-size: var(--fs-caption); overflow-wrap: anywhere; }
+.node-preview-summary { display: grid; gap: 6px; padding: var(--sp-2); font-size: var(--fs-caption); line-height: var(--lh-tight); color: var(--text-muted); }
+.node-preview-summary span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.node-preview-summary .btn { justify-self: start; font-size: var(--fs-small); line-height: var(--lh-tight); }
+.node-image-slides { display: grid; min-width: 0; gap: 6px; font-size: var(--fs-caption); line-height: var(--lh-tight); }
+.workflow-node .node-image-slides__image { width: 100%; padding: 0; overflow: hidden; }
+.node-image-slides__image img { display: block; width: 100%; height: 200px; object-fit: contain; }
+.node-image-slides__controls { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.node-image-slides button:disabled { opacity: .45; cursor: default; }
+.node-image-slides--empty { display: grid; place-items: center; height: 200px; padding: var(--sp-3); border: 1px dashed var(--border); color: var(--text-muted); text-align: center; }
+.node-image-slides__thumbs { display: flex; gap: var(--sp-1); overflow-x: auto; padding-bottom: 2px; }
+.workflow-node .node-image-slides__thumbs button { flex: none; width: 40px; height: 40px; padding: 0; overflow: hidden; opacity: .6; }
+.workflow-node .node-image-slides__thumbs button.is-active { opacity: 1; border-color: var(--accent); }
+.node-image-slides__thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.node-image-slides__thumb { display: flex; flex: none; flex-direction: column; align-items: center; gap: var(--sp-1); }
+.workflow-node .node-image-slides__pick { margin: 0; }
+.workflow-node header small { color: var(--text-muted); font-size: var(--fs-caption); font-weight: 400; }
+.workflow-node.image-save-node--wide { width: 560px; }
+.image-save-node--wide .node-image-slides__image img, .image-save-node--wide .node-image-slides--empty { height: 400px; }
+.workflow-node .image-save-node__wide { font-size: var(--fs-caption); }
+.workflow-node .image-save-node__wide[aria-pressed="true"] { border-color: var(--accent); }
+.image-save-node__actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.image-save-node__actions .btn { flex: 1 1 auto; min-height: var(--touch-min); }
+.workflow-node .image-save-node__actions .is-primary { border-color: transparent; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+@media (min-width: 801px) { .image-save-node__actions .btn { min-height: var(--control-h-sm); } }
+.text-save-node textarea { min-height: 120px; }
+.text-save-node__actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.text-save-node__actions .btn { flex: 1 1 auto; min-height: var(--touch-min); }
+.workflow-node .text-save-node__actions .is-primary { border-color: transparent; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+@media (min-width: 801px) { .text-save-node__actions .btn { min-height: var(--control-h-sm); } }
+.node-image-slides:focus-visible, .node-image-slides button:focus-visible, .node-preview-summary button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Grok Video node: reuses the workflow-node card; only the clip, the option row and the status lines are its own. */
+.video-node { display: grid; gap: var(--sp-2); min-width: 280px; }
+.video-node textarea { min-height: 88px; }
+.video-node__model { font-family: var(--mono); color: var(--text-dim); }
+.video-node__options { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.video-node__options label { display: grid; gap: 2px; font-size: var(--fs-caption); color: var(--text-muted); }
+.video-node__options select, .video-node__options input { min-height: var(--touch-min); }
+.video-node__problem, .video-node__error { color: var(--state-error-text); }
+.video-node__hint { color: var(--text-dim); }
+.video-node__result { display: grid; gap: var(--sp-2); }
+.video-node__result video { width: 100%; max-height: 240px; background: var(--surface-2); }
+.video-node__actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.video-node__actions .btn { flex: 1 1 auto; min-height: var(--touch-min); }
+/* The node's main action is told from its other buttons as the save nodes' is; a button that cannot be pressed is dimmed, not drawn as an active one. */
+.workflow-node .video-node__actions .is-primary { border-color: transparent; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.video-node__actions .btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (min-width: 801px) { .video-node__options select, .video-node__options input, .video-node__actions .btn { min-height: var(--control-h-sm); } }
+.video-node__toggle { display: flex; align-items: center; gap: 6px; }
+.video-node__toggle input { min-height: 0; }
+/* The texts a writer wrote one per image (U3c), folded under the first. */
+.workflow-node__outputs summary { min-height: 24px; color: var(--text-muted); font-size: var(--fs-small); cursor: pointer; }
+.workflow-node__outputs ol { display: grid; gap: var(--sp-1); max-height: 180px; margin: var(--sp-1) 0 0; padding-inline-start: 1.4em; overflow-y: auto; font-size: var(--fs-small); line-height: var(--lh-tight); overflow-wrap: anywhere; }

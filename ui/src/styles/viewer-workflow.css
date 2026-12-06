@@ -1,0 +1,102 @@
+:root {
+  --canvas-empty-dot-rgb: 245, 247, 250;
+  --canvas-empty-dot-alpha-scale: 1;
+}
+
+.canvas__blank-sheet {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(var(--canvas-empty-dot-rgb), calc(0.08 * var(--canvas-empty-dot-alpha-scale))) 1px,
+      transparent 1.4px
+    ),
+    linear-gradient(var(--paper), var(--paper-edge)),
+    var(--paper);
+  background-size: 14px 14px, auto, auto;
+}
+
+.result-container > .result-preview-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+}
+
+.result-container > .canvas-annotation-frame--zoomed {
+  cursor: grab;
+}
+
+.result-container > .canvas-annotation-frame--zoomed:active {
+  cursor: grabbing;
+}
+
+.result-img {
+  transform-origin: center center;
+  transition: transform 120ms ease;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.viewer-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--bg) 74%, transparent);
+  color: var(--text);
+  box-shadow: 0 2px 8px var(--shadow-soft);
+  backdrop-filter: blur(14px);
+}
+
+.viewer-control-btn {
+  min-width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding: 0 var(--sp-2);
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--surface-2) 84%, transparent);
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.viewer-control-btn--label {
+  min-width: 48px;
+  color: var(--text-dim);
+}
+
+.viewer-control-btn:hover:not(:disabled),
+.viewer-control-btn:focus-visible:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.viewer-control-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+/* wp6: 44px hit area */
+.viewer-control-btn { position: relative; }
+.viewer-control-btn::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: var(--touch-min); height: var(--touch-min); transform: translate(-50%, -50%); }
+
+/* With a pointer, the zoom pill and the result's favorite toggle appear with the image's hover or focus, like the drag handle;
+   an active favorite stays visible. Touch screens keep them shown. */
+@media (hover: hover) {
+  .result-preview-frame .viewer-controls,
+  .result-preview-frame .favorite-star--result:not(.is-active) { opacity: 0; transition: opacity 150ms ease; }
+  .result-preview-frame:hover .viewer-controls,
+  .result-preview-frame:focus-within .viewer-controls,
+  .result-preview-frame:hover .favorite-star--result,
+  .result-preview-frame:focus-within .favorite-star--result { opacity: 1; }
+}

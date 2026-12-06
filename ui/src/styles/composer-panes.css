@@ -1,0 +1,203 @@
+/* Pane geometry only. Host allocation stays in sidebar/dock/sheet styles. */
+
+.composer__prompt-panes,
+.composer__prompt-pane {
+  display: contents;
+}
+.composer__prompt-panes--dual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.composer__prompt-panes--dual .composer__prompt-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--text-muted);
+  border-radius: var(--r-md);
+  clip-path: inset(0 round var(--r-md));
+  background: var(--surface-2);
+}
+.composer__prompt-pane-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font: 600 var(--fs-caption)/var(--lh-tight) var(--font);
+}
+.composer__prompt-hint {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font: 500 var(--fs-caption)/var(--lh-body) var(--font);
+}
+.composer__prompt-stack {
+  position: relative;
+  min-width: 0;
+}
+.composer__prompt-panes--dual .composer__prompt-stack {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.composer__textarea {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border: none;
+  padding: var(--sp-1) 2px;
+  background: transparent;
+  min-height: var(--composer-textarea-min-height);
+  max-height: var(--composer-textarea-max-height);
+  line-height: var(--lh-body);
+  resize: none;
+  overflow-y: auto;
+}
+.composer__textarea:focus {
+  border: none;
+  box-shadow: none;
+}
+.composer__textarea:focus-visible {
+  border: none;
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+/* NAI prompt content is a peer editing surface: positive and undesired panes
+   keep equal geometry while provider gating remains in the React component. */
+.negative-prompt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.negative-prompt--classic {
+  padding: 10px;
+  border: 1px solid var(--text-muted);
+  border-radius: var(--r-md);
+  clip-path: inset(0 round var(--r-md));
+  background: var(--surface-2);
+}
+
+.negative-prompt__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font: 600 var(--fs-caption)/var(--lh-tight) var(--font);
+}
+
+.negative-prompt__textarea {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: var(--composer-textarea-min-height, 80px);
+  box-sizing: border-box;
+  resize: vertical;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-family: inherit;
+  line-height: var(--lh-body);
+}
+
+.negative-prompt--classic .negative-prompt__textarea {
+  padding: var(--sp-1) 2px;
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-body);
+  max-height: var(--composer-textarea-max-height, none);
+  resize: none;
+  overflow-y: auto;
+}
+
+.negative-prompt__textarea:focus {
+  outline: none;
+}
+
+.negative-prompt__textarea:focus-visible {
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.negative-prompt__textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.negative-prompt__hint {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font: 500 var(--fs-caption)/var(--lh-body) var(--font);
+}
+
+.composer--bottom .composer__textarea {
+  flex: 0 1 auto;
+  min-height: var(--composer-textarea-min-height);
+  max-height: var(--composer-textarea-max-height);
+  padding: 6px var(--sp-1);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+}
+
+.composer--bottom .composer__prompt-panes--dual {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  grid-auto-rows: minmax(min-content, auto);
+}
+
+.composer--bottom .composer__prompt-panes--dual > .composer__prompt-pane,
+.composer--bottom .composer__prompt-panes--dual > .negative-prompt {
+  min-height: 0;
+}
+
+
+@media (min-width: 801px) {
+  .composer--sidebar .composer__prompt-panes--dual {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .composer--sidebar .composer__prompt-stack {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .composer--sidebar .composer__textarea {
+    height: 100% !important;
+    min-height: 0;
+    max-height: none;
+    flex: 1 1 auto;
+  }
+  /* NAI dual panes: the sidebar min-height token above is sized for the
+     single positive field, so both grid items get one reset scoped to the
+     dual grid instead. Rows keep their content minimum (label + floor + hint)
+     and the grid scrolls when the sidebar is too short, so nothing is ever
+     clipped by the pane's clip-path or stacked over the toolbar. */
+  .composer--sidebar .composer__prompt-panes--dual {
+    grid-auto-rows: minmax(min-content, 1fr);
+    overflow-y: auto;
+  }
+  .composer--sidebar .composer__prompt-panes--dual > .composer__prompt-pane,
+  .composer--sidebar .composer__prompt-panes--dual > .negative-prompt {
+    min-height: 0;
+  }
+  .composer--sidebar .composer__prompt-panes--dual .composer__textarea,
+  .composer--sidebar .composer__prompt-panes--dual .negative-prompt__textarea {
+    height: 100% !important;
+    min-height: 72px;
+    max-height: none;
+    flex: 1 1 auto;
+  }
+}
+
+@container (max-width: 719px) {
+  .composer__prompt-panes--dual {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Enabled draft guidance is readable in both themes, independent of UA opacity. */
+.composer__textarea:not(:disabled)::placeholder,
+.negative-prompt__textarea:not(:disabled)::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}

@@ -1,0 +1,59 @@
+/* The save node and the generators that feed it (U6b). No corner radii here: radii are frozen by tests/ui-radius-scale-contract. */
+
+/* The preview a generator opens while it feeds a save node is a peek, not the full preview: results are read in the save
+   node, so the generator must not grow by a whole preview and cover what sits beside and below it. */
+.image-node .image-node__preview--peek { height: min(var(--node-preview-h, 240px), 120px); }
+
+/* "Saved" state under the slides; empty until something is saved. */
+.image-save-node__done { color: var(--text-muted); font-size: var(--fs-caption); line-height: var(--lh-tight); }
+.image-save-node__done:empty { display: none; }
+
+/* The count picker: its checking and failed states sit under the picker, not beside it. */
+.node-batch-results__limit-failed { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); }
+/* The prompt the shown image was sent with (U3c): two lines, then the whole text when opened. */
+.image-save-node__prompt { display: grid; gap: 2px; }
+.image-save-node__prompt p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin: 0; overflow: hidden; color: var(--text-dim); font-size: var(--fs-caption); line-height: var(--lh-tight); overflow-wrap: anywhere; }
+.image-save-node__prompt.is-open p { display: block; max-height: 160px; overflow-y: auto; }
+.image-save-node__prompt button { justify-self: start; min-height: 24px; padding: 0; border: 0; background: transparent; color: var(--text-muted); font-size: var(--fs-caption); text-decoration: underline; cursor: pointer; }
+
+/* Node output review: one scroll owner for its output list and selected result detail. */
+.node-output-review-panel { position: fixed; right: 276px; bottom: 64px; z-index: 40; max-height: min(62vh, 560px); padding: 0 var(--sp-2); background: var(--surface); border: 1px solid var(--border-strong); box-shadow: 0 8px 24px var(--shadow-soft); }
+.node-output-review-panel.is-open { width: min(340px, calc(100vw - 24px)); padding-bottom: var(--sp-2); }
+/* Opened while several nodes are selected, it stands on the batch bar instead of over its right end. */
+body:has(.node-batch-bar) .node-output-review-panel { bottom: 104px; }
+/* The panel is drawn over the app (it is a child of the body) and a toast stands on it, so the panel says how far up the toast must stand: `--node-review-bar-h`
+   is on the body while the panel is there, and the toast host adds it to its bottom edge (theme/toastHost.ts), the toast's usual `--sp-6` edge included (the sums below take that edge off the panel's px offset, in the same unit). The panel shut is
+   its touch-min toggle and a 1px border on each side; open it is the panel's own height (its max-height). Phones say it again in the block below. */
+@media (min-width: 681px) {
+  body:has(.node-output-review-panel) { --node-review-bar-h: calc(var(--touch-min) + 2px + 64px - var(--sp-6) + var(--sp-2)); }
+  body:has(.node-output-review-panel.is-open) { --node-review-bar-h: calc(64px - var(--sp-6) + min(62vh, 560px) + var(--sp-2)); }
+  body:has(.node-batch-bar):has(.node-output-review-panel) { --node-review-bar-h: calc(var(--touch-min) + 2px + 104px - var(--sp-6) + var(--sp-2)); }
+  body:has(.node-batch-bar):has(.node-output-review-panel.is-open) { --node-review-bar-h: calc(104px - var(--sp-6) + min(62vh, 560px) + var(--sp-2)); }
+}
+.node-output-review-panel__toggle { width: 100%; min-height: var(--touch-min); padding: 0; border: 0; background: transparent; color: var(--text-dim); text-align: left; }
+.node-output-review-panel__toggle[aria-expanded="true"] { color: var(--text); }
+.node-output-review-panel__toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.node-output-review { display: grid; gap: var(--sp-1); min-height: 0; font: inherit; }
+.node-output-review__body { display: grid; grid-template-columns: 1fr; gap: var(--sp-1); max-height: min(44vh, 440px); min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.node-output-review__list, .node-output-review__detail { display: grid; gap: var(--sp-1); min-width: 0; }
+.node-output-review__item { display: flex; align-items: center; gap: var(--sp-1); border-bottom: 1px solid var(--border); }
+.node-output-review__item input[type="checkbox"] { width: 24px; height: 24px; flex: 0 0 24px; margin: 0; }
+.node-output-review__item button { flex: 1 1 auto; min-width: 0; min-height: 24px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.node-output-review__item button[aria-current="true"] { background: var(--control-hover); }
+.node-output-review__detail { padding: var(--sp-1); background: var(--surface-2); }
+.node-output-review__detail small { overflow-wrap: anywhere; }
+.node-output-review__detail img { object-fit: contain; }
+.node-output-review__save { min-height: 24px; }
+@media (max-width: 680px) {
+  /* Above the tab bar, and out of the way of the batch bar and of an open sheet. */
+  .node-output-review-panel { right: 12px; bottom: calc(var(--mobile-nav-h) + var(--sp-2)); max-height: none; }
+  body:has(.node-batch-bar) .node-output-review-panel, body:has(.node-studio-sidebar[data-open]) .node-output-review-panel { display: none; }
+  /* On a phone the toast's usual edge is the tab bar plus 8px, and the panel stands on the same line: the bar shut is its toggle and a gap above it; open it is that and its body.
+     Out of the way (a batch bar or a sheet is up) the panel is not drawn and the toast has its usual edge. */
+  body:has(.node-output-review-panel) { --node-review-bar-h: calc(var(--touch-min) + 2px + var(--sp-2)); }
+  body:has(.node-output-review-panel.is-open) { --node-review-bar-h: calc(var(--touch-min) + 2px + var(--sp-2) + 30vh + var(--sp-2)); }
+  body:has(.node-batch-bar):has(.node-output-review-panel), body:has(.node-studio-sidebar[data-open]):has(.node-output-review-panel) { --node-review-bar-h: 0px; }
+  .node-output-review__body { max-height: 30vh; }
+  .node-output-review__item input[type="checkbox"] { width: var(--touch-min); height: var(--touch-min); flex-basis: var(--touch-min); }
+  .node-output-review__item button, .node-output-review__save { min-height: var(--touch-min); }
+}

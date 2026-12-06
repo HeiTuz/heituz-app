@@ -1,0 +1,16 @@
+{
+  "targetDirectMarginBps": 1500,
+  "usdKrw": 1500,
+  "vatBps": 1000,
+  "pgBps": 330,
+  "imageStorageKrw": 5,
+  "videoStorageKrw": 20,
+  "plans": [
+    {
+      "id": "beta",
+      "grossPriceKrw": 9900,
+      "baseCredits": 100,
+      "bonusCredits": 0
+    }
+  ]
+}

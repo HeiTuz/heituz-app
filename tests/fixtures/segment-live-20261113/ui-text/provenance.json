@@ -1,0 +1,6 @@
+{
+  "what": "KIE segment-map이 2026-11-13 실호출(L1)에서 돌려준 실제 조각과 그 manifest. 조각 위치는 서버의 정합기가 찾은 값이다.",
+  "source": "앱 자체 화면(워크플로 캔버스) 캡처. 사람 사진 아님.",
+  "frame": "segmentFrame(source.png) = 1024x569 JPEG 디코드",
+  "note": "이 폴더는 시험 입력이다. 값을 바꾸지 않는다."
+}

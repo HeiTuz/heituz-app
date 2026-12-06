@@ -1,0 +1,59 @@
+{
+  "schema": "imggen2.retouch-assets.v1",
+  "package": {
+    "name": "@mediapipe/tasks-vision",
+    "version": "1.1.0",
+    "integrity": "sha512-ZJqh0wMKOINorfSffvDAxzyO1//c+FiG3IkzOdNDnLqvBB3DbMfj0bB/tys2SNf9S914sgoIbIpF4HTOi336cg==",
+    "license": "Apache-2.0"
+  },
+  "files": [
+    {
+      "path": "models/face_landmarker.task",
+      "bytes": 3758596,
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "sourceUrl": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task",
+      "description": "MediaPipe FaceLandmarker (float16): face detector + FaceMesh V2 + blendshape; 478 landmarks",
+      "modelCard": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf",
+      "license": "Apache-2.0",
+      "licenseVerified": "2026-10-16: official model cards for Face Mesh V2, BlazeFace Short Range and Blendshape V2"
+    },
+    {
+      "path": "models/pose_landmarker_full.task",
+      "bytes": 9398198,
+      "sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad",
+      "sourceUrl": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task",
+      "description": "MediaPipe PoseLandmarker full (float16): BlazePose GHUM 3D; 33 landmarks",
+      "modelCard": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf",
+      "license": "Apache-2.0",
+      "licenseVerified": "2026-10-16: official BlazePose GHUM 3D model card, page 2"
+    },
+    {
+      "path": "models/selfie_multiclass_256x256.tflite",
+      "bytes": 16371837,
+      "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+      "sourceUrl": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite",
+      "description": "MediaPipe SelfieMulticlass 256x256 (float32): classes background, hair, body-skin, face-skin, clothes, others",
+      "modelCard": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Multiclass%20Segmentation.pdf",
+      "license": "Apache-2.0",
+      "licenseVerified": "2026-10-16: official Multiclass Segmentation model card, page 1"
+    },
+    {
+      "path": "wasm/vision_wasm_module_internal.js",
+      "bytes": 335431,
+      "sha256": "70eff3956521b7de058d7173a4935c95e4a223c26ea624b9f5a936d3a043dcb0",
+      "sourceUrl": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.1.0.tgz",
+      "description": "MediaPipe Tasks Vision wasm runtime, ES-module build, copied from the npm package wasm/ folder",
+      "modelCard": null,
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "wasm/vision_wasm_module_internal.wasm",
+      "bytes": 12997272,
+      "sha256": "ee03b14a878e6c3c053a1bfa62e166dc45244be54dc0bbe61c578f710b771f6a",
+      "sourceUrl": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.1.0.tgz",
+      "description": "MediaPipe Tasks Vision wasm runtime, ES-module build, copied from the npm package wasm/ folder",
+      "modelCard": null,
+      "license": "Apache-2.0"
+    }
+  ]
+}

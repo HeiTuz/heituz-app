@@ -1,0 +1,131 @@
+{
+ "title": "Several parents",
+ "nodes": [
+  {
+   "id": "a",
+   "x": 0,
+   "y": 0,
+   "data": {
+    "serverNodeId": "srv_a"
+   }
+  },
+  {
+   "id": "b",
+   "x": 0,
+   "y": 320,
+   "data": {
+    "serverNodeId": "srv_b"
+   }
+  },
+  {
+   "id": "c",
+   "x": 0,
+   "y": 640,
+   "data": {
+    "serverNodeId": "srv_c"
+   }
+  },
+  {
+   "id": "t",
+   "x": 360,
+   "y": 0,
+   "data": {
+    "prompt": "edit a, use b and c"
+   }
+  },
+  {
+   "id": "u",
+   "x": 360,
+   "y": 320,
+   "data": {
+    "prompt": "reversed arrival"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "source": "a",
+   "target": "t",
+   "data": {
+    "sourceHandle": "source-right",
+    "targetHandle": "target-left"
+   }
+  },
+  {
+   "id": "e2",
+   "source": "b",
+   "target": "t",
+   "data": {
+    "sourceHandle": "source-bottom",
+    "targetHandle": "target-top"
+   }
+  },
+  {
+   "id": "e3",
+   "source": "c",
+   "target": "t",
+   "data": {
+    "sourceHandle": "source-right",
+    "targetHandle": "target-left"
+   }
+  },
+  {
+   "id": "e4",
+   "source": "c",
+   "target": "u",
+   "data": {
+    "sourceHandle": "source-right",
+    "targetHandle": "target-left"
+   }
+  },
+  {
+   "id": "e5",
+   "source": "a",
+   "target": "u",
+   "data": {
+    "sourceHandle": "source-top",
+    "targetHandle": "target-bottom"
+   }
+  }
+ ],
+ "expected": {
+  "edges": {
+   "e1": [
+    "source",
+    0
+   ],
+   "e2": [
+    "refs",
+    0
+   ],
+   "e3": [
+    "refs",
+    1
+   ],
+   "e4": [
+    "source",
+    0
+   ],
+   "e5": [
+    "refs",
+    0
+   ]
+  },
+  "nodes": {
+   "t": {
+    "parent": "srv_a",
+    "extras": [
+     "srv_b",
+     "srv_c"
+    ]
+   },
+   "u": {
+    "parent": "srv_c",
+    "extras": [
+     "srv_a"
+    ]
+   }
+  }
+ }
+}

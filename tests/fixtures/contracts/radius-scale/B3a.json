@@ -1,0 +1,51 @@
+[
+  {
+    "file": "ui/src/styles/capability-facts.css",
+    "atRule": null,
+    "selector": ".capability-chip",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/capability-facts.css",
+    "atRule": null,
+    "selector": ".capability-facts__panel",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-run.css",
+    "atRule": null,
+    "selector": ".form-steps__step",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-run.css",
+    "atRule": null,
+    "selector": ".form-classic-badge",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-run.css",
+    "atRule": null,
+    "selector": ".mpw-switch__action",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-run.css",
+    "atRule": null,
+    "selector": ".mpw-blocked",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-run.css",
+    "atRule": null,
+    "selector": ".run-steps__step",
+    "expected": "var(--r-md)",
+    "important": false
+  }
+]

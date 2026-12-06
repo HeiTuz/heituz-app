@@ -1,0 +1,10 @@
+{
+  "name": "heituz-cloud",
+  "private": true,
+  "type": "module",
+  "description": "HeiTuz 베타 서버: 루트에 고정된 의존성과 격리 시험을 공유한다.",
+  "scripts": {
+    "build": "npm --prefix .. run build:cloud",
+    "start": "node ../dist/cloud/cloud/main.js"
+  }
+}

@@ -1,0 +1,64 @@
+/* The library on a phone (800px and narrower): both tabs show a wall of squares, three to a row (four from 600px, a tablet) and 3px apart, edge to edge like a
+   photo app, with only a passive favourite marker on marked tiles. The actions of a result (edit again, favourite, delete, ...) are in the viewer and its
+   details; the thumbnail itself is the touch target. The numbers are lib/libraryGridMetrics.ts's: the virtual lists place their
+   rows from them. Nothing outside the query changes desktop grids: the two rules outside it hide the passive phone markers
+   (the picked check and the favourite star) from the desktop gallery and shelf. */
+.library-tile-check { display: none; }
+.library-tile-favorite { display: none; }
+
+@media (max-width: 800px) {
+  /* The grids: results by session (plain grid), results by date (virtual rows) and the shelf. */
+  .library .gallery__group { padding: 0 0 var(--sp-2); }
+  .library .gallery__group-header { padding: 10px var(--sp-3) 6px; }
+  .library .gallery__virtual-row { padding: 0; }
+  .library .gallery__group-header--virtual { height: 36px; /* px-keep: libraryGridMetrics PHONE_HEADER */ box-sizing: border-box; margin: 0; padding: 0 var(--sp-3); align-items: center; }
+  .library .gallery__grid,
+  .library .gallery__grid--virtual { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; /* px-keep: libraryGridMetrics PHONE_GAP */ padding: 0; }
+  .library .assets-grid-scroll { padding: 0; }
+  .library .assets-grid-row { gap: 3px; }
+
+  /* A tile is the picture, square, filling its cell: no border to inset it, no lift on a touch that leaves the hover stuck. */
+  .library .gallery__tile { width: 100%; border: 0; }
+  .library .gallery__tile:hover { transform: none; }
+  .library .gallery__tile--active { box-shadow: none; }
+
+  /* Interactive controls and provenance chips stay off the tiles; the favourite marker below is passive. */
+  .library .gallery__chain-overlay,
+  .library .gallery__tile-wrap .favorite-star,
+  .library .gallery__delete,
+  .library .gallery__tile-wrap .provenance-chip,
+  .library .gallery__parent-slot,
+  .library .assets-grid-scroll .assets-tile .favorite-star,
+  .library .assets-grid-scroll .assets-tile .asset-element-toggle,
+  .library .assets-grid-scroll .assets-tile__delete,
+  .library .assets-grid-scroll .assets-tile__preview-hint,
+  .library .assets-grid-scroll .assets-tile__meta { display: none; }
+
+  /* A tile the user picked (a long press, or the one the viewer was last on): a ring, and a check mark (`library-tile-check`). The first tile that is only the
+     default stays plain. */
+  .library .gallery__tile--picked::after,
+  .library .assets-tile.is-picked .assets-tile__media::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--accent); pointer-events: none; }
+  .library .gallery__tile--picked::after { border-radius: inherit; }
+  .library .assets-tile.is-picked .assets-tile__media::after { border-radius: inherit; }
+  .library .library-tile-check {
+    position: absolute; z-index: 2; top: 7px; left: 7px; display: grid; width: 22px; height: 22px; place-items: center;
+    background: var(--accent); color: var(--accent-ink); border-radius: var(--r-pill); pointer-events: none;
+  }
+  .library .library-tile-favorite {
+    position: absolute; z-index: 2; right: 7px; bottom: 7px; display: grid; width: 22px; height: 22px; place-items: center;
+    border-radius: var(--r-pill); background: var(--chip-scrim); color: var(--on-scrim); pointer-events: none;
+  }
+  .library .library-tile-favorite svg { width: 14px; height: 14px; fill: currentColor; }
+  .library .assets-tile.is-selected .assets-tile__media { box-shadow: none; }
+
+  /* The focus ring sits inside the tile, one ring in from the edge so a picked tile's ring stays visible under it. */
+  .library .gallery__tile:focus-visible,
+  .library .assets-grid-scroll .assets-tile:focus-visible .assets-tile__media { outline: 3px solid var(--text); outline-offset: -6px; }
+  .library .assets-grid-scroll .assets-tile:focus-visible { outline: none; }
+}
+
+/* A tablet (600px up to 800px, 768px being the one checked) holds four squares a row; lib/libraryGridMetrics.ts's TABLET_COLUMNS and TABLET_MIN_WIDTH say the same. */
+@media (min-width: 600px) and (max-width: 800px) {
+  .library .gallery__grid,
+  .library .gallery__grid--virtual { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

@@ -1,0 +1,90 @@
+/* The photo-edit screen: no sidebar, like the library; the workspace takes the column after the nav rail. */
+.app[data-ui-mode="photo-edit"] { grid-template-columns: var(--nav-rail-w) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100dvh; overflow: hidden; }
+.photo-edit { grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; height: 100dvh; background: var(--bg); color: var(--text); overflow: hidden; }
+@media (max-width: 800px) {
+  .app[data-ui-mode="photo-edit"] { grid-template-columns: minmax(0, 1fr); }
+  .photo-edit { grid-column: 1; padding-bottom: calc(var(--mobile-nav-h) + var(--preview-banner-h, 0px)); }
+}
+
+/* Picking a photo: the "continue" card and the file zone side by side, then the recent results (they reuse home's tile rules). */
+.photo-edit-picker { height: 100%; overflow-y: auto; padding: max(var(--sp-6), var(--chrome-head-drop)) var(--sp-8) var(--sp-8); }
+.photo-edit-picker::before { margin-inline: calc(-1 * var(--sp-8)); }
+.photo-edit-picker__inner { display: grid; gap: var(--sp-6); width: min(100%, 1120px); margin: 0 auto; }
+/* The screen's title is the shell's PageHeader. After the editor is left it takes the focus by script, with no ring (as the heading did before). */
+.photo-edit .page-header__title:focus { outline: none; }
+.photo-edit-picker .page-header { padding-top: 0; }
+.photo-edit-picker h2 { margin-bottom: var(--sp-4); font: 600 var(--fs-heading)/var(--lh-body) var(--font); }
+.photo-edit-picker__top { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-4); }
+.photo-edit-picker__current, .photo-edit-picker__drop { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.photo-edit-picker__current { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: var(--sp-4); min-height: 128px; padding: var(--sp-4); color: inherit; text-align: start; cursor: pointer; }
+.photo-edit-picker__thumb { display: block; width: 112px; height: 112px; overflow: hidden; background: var(--surface-2); }
+.photo-edit-picker__thumb img, .photo-edit-picker__thumb .home-recent-card__fallback { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.photo-edit-picker__current-copy { display: grid; gap: var(--sp-1); min-width: 0; }
+.photo-edit-picker__current-copy strong { font: 600 var(--fs-heading-sm)/var(--lh-body) var(--font); }
+.photo-edit-picker__current-copy span { overflow: hidden; color: var(--text-muted); font: 400 var(--fs-body)/var(--lh-body) var(--font); text-overflow: ellipsis; white-space: nowrap; }
+.photo-edit-picker__drop { display: grid; border-style: dashed; border-color: var(--border-strong); }
+.photo-edit-picker__drop.is-dragging { border-color: var(--accent); }
+.photo-edit-picker__drop-button { display: grid; place-content: center; gap: var(--sp-2); width: 100%; min-height: 128px; padding: var(--sp-4); border: 0; background: transparent; color: inherit; text-align: center; cursor: pointer; }
+.photo-edit-picker__drop-button:disabled { cursor: progress; opacity: 0.7; }
+.photo-edit-picker__drop-button strong { font: 600 var(--fs-heading-sm)/var(--lh-body) var(--font); }
+.photo-edit-picker__drop-button span { color: var(--text-muted); font: 400 var(--fs-body)/var(--lh-body) var(--font); word-break: keep-all; }
+/* The empty recent row also says what the screen offers and that it needs no account: three short lines, no icons. */
+.photo-edit-picker .home-recent-empty { display: grid; gap: var(--sp-2); }
+.photo-edit-picker__intro { display: flex; flex-wrap: wrap; gap: 2px var(--sp-3); margin: 0; padding: 0; list-style: none; color: var(--text-muted); font: 400 var(--fs-small)/var(--lh-body) var(--font); }
+.photo-edit-picker__beta { margin: var(--sp-1) 0; }
+.photo-edit-picker__intro-note { margin: 0; color: var(--text); font: 500 var(--fs-body)/var(--lh-body) var(--font); word-break: keep-all; }
+@media (max-width: 800px) {
+  .photo-edit-picker { padding: var(--sp-5) var(--sp-4) var(--sp-8); }
+  .photo-edit-picker::before { margin-inline: calc(-1 * var(--sp-4)); }
+}
+
+/* The editor: a top row, the stage, and the canvas's own retouch panel as a card beside them (below them on a phone). The panel's
+   canvas placement (absolute, or fixed on narrow screens) is undone here and only inside .photo-edit, so the canvas keeps its own. */
+.photo-edit-editor { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto auto minmax(0, 1fr); height: 100%; min-height: 0; }
+/* The head: the shell's title, then one row that says what is being edited (the photo's name) and holds the tools (ToolHeader). */
+.photo-edit-editor .photo-edit-editor__page { grid-area: 1 / 1; padding: var(--sp-3) var(--sp-4) 0 max(var(--sp-4), var(--chrome-head-inset)); }
+.photo-edit-editor .photo-edit-editor__head { grid-area: 2 / 1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); min-width: 0; padding: var(--sp-1) var(--sp-4) 0; }
+.photo-edit-editor__head .tool-header__title { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; font-size: var(--fs-heading-sm); text-overflow: ellipsis; white-space: nowrap; }
+.photo-edit-editor__head .tool-header__tools { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+.photo-edit .canvas-retouch { grid-area: 1 / 2 / -1 / 3; position: static; z-index: auto; width: auto; min-height: 0; max-height: none; margin: var(--sp-3); }
+.photo-edit .canvas-retouch__body { display: block; }
+/* The canvas turns its sheet see-through while a slider is held so the photo underneath can be watched. Here the card sits beside
+   the photo, not over it, so that would only blank the card: put the plate back (these selectors outrank the canvas ones). */
+.photo-edit .canvas-retouch:has(input[type="range"]:active) { border-color: var(--tint-14); background: var(--canvas-plate); box-shadow: 0 16px 36px var(--shadow-strong); backdrop-filter: blur(14px); }
+.photo-edit .canvas-retouch:has(input[type="range"]:active) * { visibility: visible; }
+.photo-edit .canvas-retouch__key:has(input[type="range"]:active), .photo-edit .canvas-retouch__slider:has(input[type="range"]:active) { background: none; box-shadow: none; backdrop-filter: none; }
+
+.photo-edit-editor__zoom { display: flex; gap: var(--sp-2); margin-inline-start: auto; }
+/* The phone bottom-sheet toggle: desktop never shows it, the folded sheet keeps its header and footer so "apply" stays reachable. */
+.photo-edit-editor__sheet-toggle { display: none; }
+.photo-edit-stage { grid-area: 3 / 1; display: flex; min-width: 0; min-height: 0; margin: var(--sp-2) var(--sp-4) var(--sp-4); overflow: auto; container-type: size; background: var(--surface-2); }
+.photo-edit-stage__frame { position: relative; flex: none; margin: auto; }
+.photo-edit-stage__img { display: block; width: 100%; height: auto; }
+.photo-edit-stage__frame--fit .photo-edit-stage__img { width: auto; max-width: 100cqw; max-height: 100cqh; }
+.photo-edit-stage__frame--stretched .photo-edit-stage__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+@media (max-width: 800px) {
+  .photo-edit-editor { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+  /* The phone keeps the photo half the screen: the screen's title and the photo's name stay for a screen reader (the tab bar names the screen and the
+     photo is on show), the tools are the head, and the zoom buttons take a row of their own. */
+  .photo-edit-editor .photo-edit-editor__page, .photo-edit-editor__head .tool-header__title { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .photo-edit-editor .photo-edit-editor__head { --container-padding-inline-start: var(--sp-2); padding: var(--sp-1) var(--sp-3) 0; }
+  .photo-edit-editor__head .tool-header__tools { padding-block: 0; }
+  .photo-edit-editor__head [role="toolbar"], .photo-edit-editor__head [role="toolbar"] > div { flex-wrap: wrap; }
+  .photo-edit-editor__head [role="toolbar"] > div { flex: 1 1 100%; }
+  .photo-edit-editor__head button { min-height: var(--touch-min); min-width: var(--touch-min); }
+  .photo-edit-editor__zoom { flex: 1 1 100%; margin-inline-start: 0; }
+  .photo-edit-editor__zoom > * { flex: 1 1 0; }
+  .photo-edit-stage { margin: var(--sp-1) var(--sp-3) var(--sp-4); }
+  .photo-edit-editor__sheet-toggle { display: flex; grid-area: 4 / 1; justify-content: center; align-items: center; min-height: var(--touch-min); margin: var(--sp-2) var(--sp-3) 0; }
+  .photo-edit .canvas-retouch { grid-area: 5 / 1; max-height: min(50dvh, 420px); margin: var(--sp-2); }
+}
+/* The folded bottom sheet hides the scrolling body; header and footer stay so "apply" remains reachable. */
+@media (max-width: 800px) {
+  .photo-edit .photo-edit-editor[data-sheet="closed"] .canvas-retouch__body { display: none; }
+}
+
+.retouch-preset__list { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.retouch-preset { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); }
+.retouch-preset__name { flex: 1 1 100%; min-width: 0; overflow: hidden; color: var(--text); font-size: var(--fs-small); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.retouch-preset__save, .retouch-preset__edit { display: flex; flex: 1 1 100%; align-items: center; gap: var(--sp-1); }
+.retouch-preset__name-input { flex: 1; min-width: 0; }

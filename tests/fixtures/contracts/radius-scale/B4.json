@@ -1,0 +1,324 @@
+[
+  {
+    "file": "ui/src/styles/canvas-viewer.css",
+    "atRule": null,
+    "selector": ".api-key-input",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-viewer.css",
+    "atRule": null,
+    "selector": ".settings-action-btn",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-viewer.css",
+    "atRule": null,
+    "selector": ".settings-close",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-viewer.css",
+    "atRule": null,
+    "selector": ".settings-shell",
+    "expected": "var(--r-3xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/library-mobile-grid.css",
+    "atRule": "media (max-width: 800px)",
+    "selector": ".library .library-tile-check",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/library-mobile-grid.css",
+    "atRule": "media (max-width: 800px)",
+    "selector": ".library .library-tile-favorite",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/library-mobile-grid.css",
+    "atRule": "media (max-width: 800px)",
+    "selector": ".library .gallery__tile--picked::after",
+    "expected": "inherit",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/library-mobile-grid.css",
+    "atRule": "media (max-width: 800px)",
+    "selector": ".library .assets-tile.is-picked .assets-tile__media::after",
+    "expected": "inherit",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__discovery-actions input",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__discovery-candidate",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__dropzone",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__folder-file",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__folder-warning",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__results,\n.prompt-import-dialog__candidate-preview",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__score",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__source",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__warning",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-library-panel__drop-message",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-library-panel__drop-overlay",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-library-panel__filter-toggle",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-core.css",
+    "atRule": null,
+    "selector": ".prompt-library-panel__search input",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-detail.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__candidate",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-detail.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__empty",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-detail.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__hint-chip",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-detail.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__result-card",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-detail.css",
+    "atRule": null,
+    "selector": ".prompt-import-dialog__result-meta em,\n.prompt-import-dialog__preview-chips em,\n.prompt-import-dialog__preview-chips b",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-detail.css",
+    "atRule": null,
+    "selector": ".prompt-library-row",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-detail.css",
+    "atRule": null,
+    "selector": ".prompt-library-row__load,\n.prompt-library-row__delete",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-detail.css",
+    "atRule": null,
+    "selector": ".prompt-library-row__tag",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-extras.css",
+    "atRule": null,
+    "selector": ".save-prompt-popover",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-extras.css",
+    "atRule": null,
+    "selector": ".video-controls__pill",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/prompt-library-extras.css",
+    "atRule": null,
+    "selector": ".video-progress",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/provenance-chip.css",
+    "atRule": null,
+    "selector": ".provenance-chip",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/result-preview.css",
+    "atRule": null,
+    "selector": ".result-drag-handle",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/viewer-workflow.css",
+    "atRule": null,
+    "selector": ".result-container > .result-preview-frame",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/viewer-workflow.css",
+    "atRule": null,
+    "selector": ".viewer-control-btn",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/viewer-workflow.css",
+    "atRule": null,
+    "selector": ".viewer-controls",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/library-viewer.css",
+    "atRule": null,
+    "selector": ".library-controls__views",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/library-viewer.css",
+    "atRule": null,
+    "selector": ".library-controls__button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/library-viewer.css",
+    "atRule": null,
+    "selector": ".library-viewer__step",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/library-viewer.css",
+    "atRule": null,
+    "selector": ".library-strip__more",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/library-viewer.css",
+    "atRule": null,
+    "selector": ".library-strip__thumb",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/library-viewer.css",
+    "atRule": null,
+    "selector": ".library-info__close",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/library-viewer.css",
+    "atRule": null,
+    "selector": ".assets-workspace__detail-delete",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/ui-results.css",
+    "atRule": null,
+    "selector": ".gallery__edited-chip",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/ui-results.css",
+    "atRule": null,
+    "selector": ".library-compare__media",
+    "expected": "var(--r-md)",
+    "important": false
+  }
+]

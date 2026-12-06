@@ -1,0 +1,153 @@
+/* The frame of the conversation area around the transcript: the header row, the account strip, the run row, the composer,
+   and the dialogs that open over it. */
+.agent-chat-header {
+  flex: 0 0 auto;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.agent-chat-header button {
+  min-height: var(--control-h-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.agent-chat-header button:hover:not(:disabled),
+.agent-chat-header button[aria-expanded="true"] {
+  border-color: var(--border);
+  background: var(--control-bg);
+  color: var(--text);
+}
+
+.agent-chat-header button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.agent-chat-header button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The conversation list button carries the title, so it takes the row's spare width and the title is cut, not the buttons. */
+.agent-chat-header__sessions {
+  min-width: 0;
+  padding: 0 var(--sp-2);
+}
+
+.agent-chat-header__sessions strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: var(--fs-body-lg);
+}
+
+.agent-chat-header__actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 2px;
+}
+
+.agent-chat-header__actions button {
+  width: 36px;
+}
+
+/* Shown only while the conversation's account is not connected. */
+.agent-account-banner {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  color: var(--text);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+}
+
+.agent-composer {
+  position: relative;
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.agent-composer textarea {
+  width: 100%;
+  min-height: 74px;
+  max-height: 160px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  color: var(--text);
+  padding: 10px;
+  font: inherit;
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+}
+
+.agent-composer textarea:not(:disabled)::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.agent-composer textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* Attach, the count chips and send share one row and wrap where a phone has no room for all three. */
+.agent-composer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.agent-composer__actions button {
+  min-width: 36px;
+  height: var(--control-h-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border-radius: var(--r-md);
+}
+
+.agent-composer__actions button.is-active {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--text);
+}
+
+.agent-composer__actions .agent-composer__send {
+  margin-left: auto;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+  border-radius: var(--r-md);
+  padding: 0 var(--sp-4);
+}
+
+.agent-composer__actions .agent-composer__send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

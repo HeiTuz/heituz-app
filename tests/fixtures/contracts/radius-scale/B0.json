@@ -1,0 +1,121 @@
+[
+  {
+    "file": "ui/src/styles/controls.css",
+    "atRule": null,
+    "selector": ".ctl-duration__range::-moz-range-thumb",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/controls.css",
+    "atRule": null,
+    "selector": ".ctl-duration__range::-moz-range-track",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/controls.css",
+    "atRule": null,
+    "selector": ".ctl-duration__range::-webkit-slider-runnable-track",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/controls.css",
+    "atRule": null,
+    "selector": ".ctl-duration__range::-webkit-slider-thumb",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/controls.css",
+    "atRule": null,
+    "selector": ".ctl-duration__range:focus-visible",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/controls.css",
+    "atRule": null,
+    "selector": ".ctl-select__trigger",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/controls.css",
+    "atRule": null,
+    "selector": ".foil-hover::after",
+    "expected": "inherit",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/favorite-star.css",
+    "atRule": null,
+    "selector": ".favorite-star.favorite-star",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-controls.css",
+    "atRule": null,
+    "selector": ".count-picker__input",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-controls.css",
+    "atRule": null,
+    "selector": ".generate-btn",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-controls.css",
+    "atRule": null,
+    "selector": ".generate-btn__count",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-controls.css",
+    "atRule": null,
+    "selector": ".generate-row__readiness",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-controls.css",
+    "atRule": null,
+    "selector": ".multimode-toggle__button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-controls.css",
+    "atRule": null,
+    "selector": ".option-btn",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-controls.css",
+    "atRule": null,
+    "selector": ".prompt-area",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-controls.css",
+    "atRule": null,
+    "selector": ".size-picker__preview",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/form-controls.css",
+    "atRule": null,
+    "selector": ".size-picker__ratio,\n.size-picker__replace,\n.count-picker__step,\n.size-picker__save",
+    "expected": "var(--r-sm)",
+    "important": false
+  }
+]

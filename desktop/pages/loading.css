@@ -1,0 +1,72 @@
+/* Loading screen shown in the main window until the local server answers.
+   Colours follow the studio's dark tokens (ui/src/index.css :root) rather than the shared desktop shell palette. */
+:root {
+  --bg: #0b0b0b;
+  --panel: #141414;
+  --border: #272727;
+  --text: #f4f4f4;
+  --muted: #919191;
+}
+.boot {
+  height: 100%;
+  padding: 0 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.boot__logo { width: 72px; height: 72px; border-radius: 16px; }
+.boot__title { margin: 20px 0 0; font-size: 20px; font-weight: 600; }
+.boot__status { margin: 6px 0 0; color: var(--text); font-size: 14px; }
+.boot__bar {
+  width: min(220px, 100%);
+  height: 3px;
+  margin-top: 22px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.boot__bar span { display: block; width: 100%; height: 100%; background: var(--text); transform-origin: left; }
+.boot[data-state="starting"] .boot__bar span,
+.boot[data-state="running"] .boot__bar span { width: 40%; }
+.boot[data-state="running"] .boot__bar span { width: 100%; }
+.boot[data-state="error"] .boot__bar,
+.boot[data-state="stopped"] .boot__bar { display: none; }
+.boot__detail {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  max-width: min(420px, 100%);
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.boot .error-box { margin-top: 18px; }
+.boot .actions { margin-top: 16px; justify-content: center; }
+.boot__foot {
+  position: fixed;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boot[data-state="starting"] .boot__bar span { animation: boot-slide 1.4s ease-in-out infinite; }
+  .boot[data-state="running"] .boot__bar span { transition: width .25s ease-out; }
+}
+@keyframes boot-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+
+/* The .drag strip exists wherever the shell has no native caption: macOS
+   hiddenInset (traffic lights float over it) and Windows hidden, where the
+   overlay caption buttons occupy the top-right ~140px of the same row. */
+.drag { display: none; }
+:root[data-platform="darwin"] .drag,
+:root[data-platform="win32"] .drag { display: block; }
+:root[data-platform="darwin"] .boot,
+:root[data-platform="win32"] .boot { height: calc(100% - 40px); }
+:root[data-platform="win32"] .drag { margin-right: 140px; }

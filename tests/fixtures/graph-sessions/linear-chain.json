@@ -1,0 +1,81 @@
+{
+ "title": "Linear chain",
+ "nodes": [
+  {
+   "id": "a",
+   "x": 0,
+   "y": 0,
+   "data": {
+    "serverNodeId": "srv_a",
+    "prompt": "first",
+    "status": "ready",
+    "imageUrl": "/generated/srv_a.png"
+   }
+  },
+  {
+   "id": "b",
+   "x": 360,
+   "y": 0,
+   "data": {
+    "serverNodeId": "srv_b",
+    "prompt": "second",
+    "status": "ready"
+   }
+  },
+  {
+   "id": "c",
+   "x": 720,
+   "y": 0,
+   "data": {
+    "prompt": "third",
+    "status": "empty"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "source": "a",
+   "target": "b",
+   "data": {
+    "sourceHandle": "source-right",
+    "targetHandle": "target-left"
+   }
+  },
+  {
+   "id": "e2",
+   "source": "b",
+   "target": "c",
+   "data": {
+    "sourceHandle": "source-right",
+    "targetHandle": "target-left"
+   }
+  }
+ ],
+ "expected": {
+  "edges": {
+   "e1": [
+    "source",
+    0
+   ],
+   "e2": [
+    "source",
+    0
+   ]
+  },
+  "nodes": {
+   "a": {
+    "parent": null,
+    "extras": []
+   },
+   "b": {
+    "parent": "srv_a",
+    "extras": []
+   },
+   "c": {
+    "parent": "srv_b",
+    "extras": []
+   }
+  }
+ }
+}

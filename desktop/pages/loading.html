@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' file:; script-src 'self'" />
+  <title>HeiTuz</title>
+  <link rel="stylesheet" href="desktop.css" />
+  <link rel="stylesheet" href="loading.css" />
+</head>
+<body>
+  <div class="drag" aria-hidden="true"></div>
+  <main class="boot">
+    <img class="boot__logo" src="brand-mark.svg" alt="" width="72" height="72" />
+    <h1 class="boot__title">HeiTuz</h1>
+    <p class="boot__status" id="tag" role="status" aria-live="polite"></p>
+    <div class="boot__bar" id="bar" aria-hidden="true"><span></span></div>
+    <p class="boot__detail" id="detail"></p>
+    <div id="error" class="error-box" hidden></div>
+    <div class="actions" id="actions" hidden>
+      <button id="restart" class="primary"></button>
+      <button id="logs"></button>
+      <button id="settings"></button>
+    </div>
+  </main>
+  <footer class="boot__foot" id="foot"></footer>
+  <script src="loading.js"></script>
+</body>
+</html>

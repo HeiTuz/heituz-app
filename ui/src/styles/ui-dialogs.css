@@ -1,0 +1,222 @@
+/* The frame inside every dialog of the redesign (components/ui Modal): a title, a body, and one row of actions at the bottom right.
+   The Modal draws the box (frame, fill, shadow, scrim); these classes lay out what is inside it. App tokens only, no radius, no colour. */
+
+.ui-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-3);
+}
+
+.ui-dialog__title {
+  margin: 0;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  overflow-wrap: anywhere;
+}
+
+/* A title with nothing beside it keeps the same gap to the body as one with a close button. */
+.ui-dialog > .ui-dialog__title { margin: 0 0 var(--sp-3); }
+
+.ui-dialog__body {
+  display: grid;
+  gap: var(--sp-3);
+  min-height: 0;
+  color: var(--text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.ui-dialog__body p { margin: 0; }
+
+.ui-dialog__hint {
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+}
+
+/* The row of actions: the main one is primary, the rest secondary, all one size. They wrap on a narrow dialog instead of shrinking. */
+.ui-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin: var(--sp-4) 0 0;
+}
+
+/* A dialog taller than the window scrolls its body, so the title above it and the actions below it stay in sight. */
+.ui-dialog {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.ui-dialog > .ui-dialog__body--scroll { overflow: auto; }
+
+/* ConfirmDialog-style label and value pairs (the size a request asked for, the size it gets). */
+.ui-dialog__pairs {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  font-family: var(--mono);
+}
+
+.ui-dialog__pair {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  background: var(--surface-2);
+}
+
+.ui-dialog__pair dt { color: var(--text-dim); }
+.ui-dialog__pair dd { margin: 0; color: var(--text); }
+
+/* A phone: the action buttons share the row's width, so each is a target a thumb can find. */
+@media (max-width: 480px) {
+  .ui-dialog__actions > * { flex: 1 1 auto; }
+}
+
+/* The title row of a dialog that also holds a mark or a close button, and the heading that sits in it. */
+.ui-dialog__head .ui-dialog__title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+
+/* A label and its value on one line each, the labels in a column of their own (a request's time, id and counts). */
+.ui-dialog__grid {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--sp-2) var(--sp-3);
+  align-items: baseline;
+  margin: 0;
+}
+
+.ui-dialog__grid > dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+.ui-dialog__label {
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.03em;
+}
+
+.ui-dialog__mono {
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  word-break: break-all;
+}
+
+/* Text the user wrote or got back, kept as typed: wrapped, scrolling past a screenful of it. */
+.ui-dialog__text {
+  max-height: 40vh;
+  overflow-y: auto;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  background: var(--surface-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+.ui-dialog__section { display: grid; gap: var(--sp-2); }
+
+.ui-dialog__tags { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+
+.ui-dialog__tag {
+  padding: 3px var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+}
+
+/* The destructive action sits apart from the rest of the row, at the start. */
+.ui-dialog__actions > .ui-dialog__apart { margin-inline-end: auto; }
+
+/* A dialog with a long body (the result's details): the body is the part that scrolls, between the title row and the actions. */
+.ui-dialog--tall { max-height: min(80dvh, 720px); }
+.ui-dialog--tall > .ui-dialog__body { flex: 1 1 auto; }
+
+.metadata-modal__heading { display: grid; gap: var(--sp-1); min-width: 0; }
+.metadata-modal__heading .ui-dialog__hint { margin: 0; overflow-wrap: anywhere; }
+
+/* The result's own actions (restore the settings, use it as a reference) sit in the dialog's action row. */
+.ui-dialog .metadata-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  border-top: 0;
+}
+
+/* A dialog that is mostly its own content (the prompt import): no padding of the frame, a bar above and below, and the content between them
+   keeps the spacing of its own parts. */
+.ui-dialog--flush { max-height: 75dvh; overflow: hidden; }
+
+/* What sits between the bars scrolls; the bars stay where they are. */
+.ui-dialog__scroll { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+
+.ui-dialog__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.ui-dialog__bar--end {
+  justify-content: flex-end;
+  border-bottom: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* The prompt import's rows: a labelled field with the button that acts on it, and a search line. */
+.ui-import__row,
+.ui-import__search {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4) var(--sp-3);
+}
+
+.ui-import__row > :first-child,
+.ui-import__search > :first-child { flex: 1 1 auto; min-width: 0; }
+
+.ui-import__search { padding: 0; }
+.ui-import__tabs { padding: 0 var(--sp-4) var(--sp-3); }
+.ui-import__error { margin: 0 var(--sp-4) var(--sp-3); }
+
+/* A frame-sized width a stylesheet gave the old dialog's box would overflow the Modal's padding: inside a Modal the content is as wide as the Modal. */
+.ui-dialog.metadata-restore { width: auto; max-width: 100%; }
+
+/* A phone: an action is a 44px target. */
+@media (max-width: 480px) {
+  .ui-dialog__actions > button { min-height: var(--touch-min); }
+}
+
+/* The restore's preview (the image and what the file recorded) is a card: a 12px corner round a hairline. */
+.ui-dialog.metadata-restore .metadata-restore__preview {
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+}
+
+/* The result's details: a section's heading sits one level under the dialog's title (the section rules in toast-modal.css name an h4). */
+.metadata-modal__section h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.ui-dialog__grid + .ui-dialog__section { margin-top: var(--sp-3); }

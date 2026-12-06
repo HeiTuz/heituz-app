@@ -1,0 +1,26 @@
+/* The "changed" mark of a node (DirtyBadge): a dot and a word. Colour only adds to it. */
+.dirty-badge {
+  flex: 0 0 auto;
+  padding: 0 6px;
+  border: 1px solid var(--state-warning);
+  border-radius: var(--r-xs);
+  color: var(--text);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.dirty-badge::before {
+  content: "● ";
+  color: var(--state-warning-text);
+}
+.dirty-badge[data-mark="unknown"] {
+  border-style: dashed;
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.dirty-badge[data-mark="unknown"]::before {
+  content: "○ ";
+  color: var(--text-muted);
+}

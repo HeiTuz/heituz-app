@@ -1,0 +1,18 @@
+[package]
+name = "retouch-core"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.96"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+# The web save-path PNG encoder (plan 8.2 V4): the exact png 0.18.1 configuration that reproduced the
+# web save PNG byte for byte (scripts/retouch-golden/packSaveV4.mjs measurement note, 2026-11-27).
+png = "=0.18.1"
+
+[features]
+# Diagnosis only: fuse `a * b + c` sites with `mul_add` to reproduce Node arm64 V8 bit for bit. Off by default.
+v8-arm64-fma = []

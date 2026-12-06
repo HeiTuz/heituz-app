@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 이상. 원본 사본은 클라우드 백업에서만 빼고 기기 간 이전에는 그대로 둔다(device-transfer를 적지 않으면 전부 포함). -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="edits/originals" />
+    </cloud-backup>
+</data-extraction-rules>

@@ -1,0 +1,166 @@
+/* "Talk to create" on a phone: the widths where the app shows its tab bar along the bottom edge (800px and under, the same
+   line as `data-mobile`). One column, results as wide as the screen, 44px tap targets. Loaded after the other agent-*
+   sheets so equal-specificity rules win. There is no layout between this one and the desktop's. */
+@media (max-width: 680px) {
+  .in-flight-cancel { min-width: var(--touch-min); min-height: var(--touch-min); }
+}
+
+@media (max-width: 800px) {
+  /* A notched phone held upright, when the app runs without the browser's own bar. */
+  .agent-chat-header,
+  .agent-result-viewer .agent-stage__header {
+    padding-top: max(var(--sp-2), env(safe-area-inset-top));
+  }
+
+  .agent-chat-header button,
+  .agent-stage__header button,
+  .agent-composer__actions button {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+  }
+
+  /* Attach, the count chips and send stay on one row at any width and in any language: send is the arrow alone, and where
+     the row has no room for the chips' label it goes whole (a label cut to two letters says less than none; the group
+     keeps its name for a screen reader). On the narrowest phones the chips scroll sideways. */
+  .agent-composer__send span { display: none; }
+
+  .agent-composer__actions {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
+    container-type: inline-size;
+  }
+
+  .agent-composer__actions .agent-composer__send { padding: 0; }
+
+  .agent-count-chips {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .agent-count-chips__label {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .agent-count-chips button { flex: 0 0 auto; }
+
+  @container (max-width: 348px) {
+    .agent-count-chips__label { display: none; }
+  }
+
+  .agent-composer { padding: var(--sp-2) var(--sp-3); }
+
+  /* Shorter than on a desktop, so the conversation keeps the screen, and 16px so focusing it does not zoom the page. */
+  .agent-composer textarea {
+    min-height: 52px;
+    resize: none;
+    font-size: var(--fs-heading-sm);
+  }
+
+  .agent-sessions__search input { font-size: var(--fs-heading-sm); }
+
+  .agent-composer--locked { flex-wrap: wrap; }
+
+  .agent-message-list,
+  .agent-first-run {
+    padding: var(--sp-3);
+  }
+
+  .agent-message { max-width: 96%; }
+
+  /* A reply takes the whole width, without the step marker's column, so its result is as wide as the screen. */
+  .agent-message--assistant-run {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .agent-run__step { grid-template-columns: minmax(0, 1fr); }
+
+  .agent-run__step-marker { display: none; }
+
+  .agent-progress-card,
+  .agent-failure-card {
+    max-width: none;
+  }
+
+  /* As wide as a phone's screen; on the widest of these screens a result stops growing at 560px. */
+  .agent-result-card {
+    max-width: 560px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agent-result-card--single { grid-template-columns: minmax(0, 1fr); }
+
+  .agent-result-card .agent-result-thumb--large img,
+  .agent-result-card .agent-result-thumb--large video {
+    max-height: 62dvh;
+  }
+
+  .agent-result-bar--compact { max-width: 560px; }
+
+  /* The viewer's row: the caption and the buttons keep clear of the screen's rounded sides. */
+  .agent-stage__caption,
+  .agent-result-viewer .agent-result-bar,
+  .agent-stage__filmstrip {
+    padding-inline: max(var(--sp-3), env(safe-area-inset-left)) max(var(--sp-3), env(safe-area-inset-right));
+  }
+
+  /* The conversation list is a sheet on a phone: its controls are full touch targets. */
+  .agent-sessions__create,
+  .agent-sessions__search {
+    min-height: var(--touch-min);
+  }
+
+  .agent-session-row__actions {
+    padding-right: var(--sp-2);
+  }
+
+  /* Touch has no hover to reveal the row's menu button with, so it is always there at full size. */
+  .agent-session-row__actions > button {
+    width: var(--touch-min);
+    height: var(--touch-min);
+  }
+
+  /* A full touch target; the fold's marker is drawn by the browser only on a list item, so it is kept as one. */
+  .agent-settings__advanced summary {
+    min-height: var(--touch-min);
+    padding: 0;
+    line-height: var(--touch-min);
+  }
+
+  /* The shared controls reach 44px at 680px (control-shapes.css); the settings sheet opens up to 800px. The web search switch is the astryx one: its
+     box takes the height. */
+  .agent-settings .ctl-select__trigger,
+  .agent-settings__search {
+    min-height: var(--touch-min);
+  }
+
+  .agent-panel__head button,
+  .agent-composer--locked button {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+  }
+
+  .agent-workspace__boot-error button,
+  .agent-message-list__jump,
+  .agent-progress-card__stop,
+  .agent-failure-card__actions button,
+  .agent-message__note button,
+  .agent-result-actions__action,
+  .agent-result-actions__more,
+  .agent-edit-target,
+  .agent-session-row__menu button,
+  .agent-video-preview__error button,
+  .agent-video-preview__toolbar a {
+    min-height: var(--touch-min);
+  }
+
+  .agent-failure-card__details summary {
+    min-height: var(--touch-min);
+    display: flex;
+    align-items: center;
+  }
+}

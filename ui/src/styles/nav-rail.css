@@ -1,0 +1,161 @@
+/* Phase 030 — Left navigation rail (desktop) / bottom tab bar (mobile).
+   The desktop rail is the astryx SideNav (components/shell/DesktopNav, rows and width in ui-shell.css): this file keeps the root's box and the phone bar. */
+
+/* The bottom tab bar's height: 6px top padding, a 44px touch target, the bottom padding (the safe area where there is one) and
+   the 1px top border. The touch target is the touch token, so the bar grows with it when the root font size does. Whatever sticks to the bottom of a phone screen sits above it by this much. */
+:root {
+  --mobile-nav-h: calc(6px + var(--touch-min) + 1px + max(6px, env(safe-area-inset-bottom)));
+}
+
+.nav-rail {
+  display: flex;
+  flex-direction: column;
+  width: 52px;
+  height: 100dvh;
+  padding: var(--sp-2) 0;
+  background: var(--bg);
+  border-right: 1px solid var(--hairline-soft);
+  z-index: 100;
+  /* On desktop create-workspace.css sets the width to --nav-rail-w (ui-shell.css: the icon strip, or the open rail) in every
+     workspace; the 52px here is only what is left where that rule does not reach (the phone bar sets its own box). */
+  overflow: visible;
+}
+
+/* A phone tab (and a row of the "More" sheet): the icon, its label and, on the "needs a check" item, a count. */
+.nav-rail__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-lg);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.nav-rail__btn:hover {
+  color: var(--text);
+  background: var(--control-hover);
+}
+
+.nav-rail__btn.is-active {
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+}
+
+/* The label is always in the row (the phone has no hover); the screen reader reads the button's own name. */
+.nav-rail__label {
+  font-size: var(--fs-small);
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+}
+
+/* ── Mobile: bottom tab bar ── */
+
+.nav-rail--mobile {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  flex-direction: row;
+  width: auto;
+  box-sizing: border-box;
+  height: var(--mobile-nav-h);
+  padding:
+    6px
+    max(8px, env(safe-area-inset-right))
+    max(6px, env(safe-area-inset-bottom))
+    max(8px, env(safe-area-inset-left));
+  border-right: none;
+  border-top: 1px solid var(--hairline-soft);
+  background: var(--bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  z-index: 160;
+  overflow-x: auto;
+  /* Six tabs spread across the bar; each tab's own padding is the space between them. No gap: at 320px (Korean labels) even
+     a 4px gap pushed the last tab 5px off. Where they still do not fit the row starts at the left edge and scrolls,
+     as the focused or current tab is brought into view. */
+  justify-content: space-between;
+  gap: 0;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+
+/* Touch has no hover, so the tab bar shows its labels permanently. min-width/min-height
+   keep the 44px touch target that the old fixed 44x44 box guaranteed. */
+.nav-rail--mobile .nav-rail__btn {
+  flex-direction: column;
+  gap: 2px;
+  width: auto;
+  min-width: var(--touch-min);
+  height: auto;
+  min-height: var(--touch-min);
+  padding: var(--sp-1) 6px;
+  flex: 0 0 auto;
+}
+
+.nav-rail--mobile .nav-rail__label {
+  color: inherit;
+  font-size: var(--fs-caption);
+}
+
+@media (max-width: 800px) {
+  .nav-rail:not(.nav-rail--mobile) {
+    display: none;
+  }
+}
+
+/* Mobile: hide desktop rail, show mobile tab bar */
+@media (min-width: 801px) {
+  .nav-rail--mobile {
+    display: none;
+  }
+}
+
+/* The "needs a check" item: a count on the corner of the icon. The count is also in the button's accessible name. */
+.nav-rail__badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--sp-1);
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 var(--fs-caption)/var(--lh-body) var(--font);
+  text-align: center;
+  pointer-events: none;
+}
+
+
+/* The phone bar's "More" sheet (ui/Sheet, a bottom sheet over the page). Its rows are the rail's own buttons, laid out as full-width rows;
+   the sheet's own corners, scrim and layer are astryx's. */
+.nav-more-sheet .nav-rail__btn {
+  justify-content: flex-start;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-body-lg);
+}
+
+.nav-more-sheet .nav-rail__label {
+  color: inherit;
+  font-size: var(--fs-body-lg);
+}
+
+.nav-more-sheet .nav-rail__badge {
+  top: 50%;
+  right: var(--sp-3);
+  translate: 0 -50%;
+}
+
+.nav-more-sheet__close {
+  width: 100%;
+  min-height: var(--touch-min);
+  margin-top: var(--sp-2);
+}

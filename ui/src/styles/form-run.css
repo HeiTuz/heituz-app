@@ -1,0 +1,230 @@
+/* The create form as one template: its sections, the dashed middle step, and the note that a request leaves the template. */
+.form-template {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+}
+.form-template__name {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+.form-template__version {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+.form-card {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.form-card__title {
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.form-detail__hint { margin-left: var(--sp-2); color: var(--text-muted); font-weight: 400; }
+.form-detail > summary,
+.form-steps__summary {
+  cursor: pointer;
+  min-height: 24px;
+  padding-block: 3px;
+  box-sizing: border-box;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.form-steps {
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline-soft);
+}
+.form-steps__list {
+  display: grid;
+  gap: 6px;
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.form-steps__step {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  font-size: var(--fs-small);
+}
+.form-steps__step[data-skipped="true"] {
+  border-style: dashed;
+  color: var(--text-muted);
+}
+.form-steps__step small {
+  font-size: var(--fs-caption);
+}
+.form-steps__hash {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--mono, monospace);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+.form-classic-badge {
+  margin: 0 0 var(--sp-2);
+  padding: 6px 10px;
+  border: 1px solid var(--state-warning);
+  border-radius: var(--r-md);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+.generate-row__blocked {
+  margin: 0 0 6px;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.generate-row__reason {
+  margin: 0 0 6px;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.mpw-switch__header { display: flex; align-items: center; gap: var(--sp-2); }
+.mpw-switch {
+  display: grid;
+  gap: 6px;
+  margin: var(--sp-2) 0 0;
+}
+.mpw-switch__choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+.mpw-switch__hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.mpw-switch__action {
+  min-height: var(--touch-min);
+  padding: var(--sp-2) 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+/* MPW is on and has no usable account: why the run is stopped, and the ways out, each a full-size button. */
+.mpw-blocked {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-2);
+  padding: var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.mpw-blocked__reason {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--text);
+  word-break: keep-all;
+}
+.mpw-blocked__list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--text);
+  word-break: keep-all;
+}
+.mpw-blocked__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.mpw-switch__action:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.form-connect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+/* The step bar above the result: where each step of the form's run is, and what it used once it has settled. */
+.run-steps {
+  margin: 0 0 var(--sp-2);
+}
+.run-steps__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.run-steps__step {
+  display: flex;
+  flex: 1 1 220px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-2);
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  font-size: var(--fs-small);
+}
+.run-steps__step[data-state="bypassed"],
+.run-steps__step[data-state="skipped"],
+.run-steps__step[data-state="canceled"] {
+  border-style: dashed;
+  color: var(--text-muted);
+}
+.run-steps__step[data-state="running"],
+.run-steps__step[data-state="awaiting"] {
+  border-color: var(--state-info);
+}
+.run-steps__step[data-state="done"] {
+  border-color: var(--state-success);
+}
+.run-steps__step[data-state="unknown"] {
+  border-color: var(--state-warning);
+}
+.run-steps__step[data-state="failed"] {
+  border-color: var(--state-error);
+}
+.run-steps__name {
+  font-weight: 600;
+}
+.run-steps__state,
+.run-steps__charge {
+  color: var(--text-dim);
+}
+.run-steps__refined {
+  flex-basis: 100%;
+  min-width: 0;
+}
+.run-steps__refined > summary {
+  cursor: pointer;
+  min-height: 24px;
+  padding-block: 3px;
+  box-sizing: border-box;
+  color: var(--text-dim);
+}
+.run-steps__refined > p {
+  margin: var(--sp-1) 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}

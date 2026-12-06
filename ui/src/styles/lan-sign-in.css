@@ -1,0 +1,36 @@
+.lan-sign-in {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-6) var(--sp-4);
+  color: var(--text);
+  background: var(--bg);
+}
+.lan-sign-in__panel {
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  display: grid;
+  gap: var(--sp-4);
+  padding: 28px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+}
+.lan-sign-in__panel h1 { margin: 0; font-size: var(--fs-title-lg); line-height: var(--lh-tight); text-wrap: balance; }
+.lan-sign-in__panel p { margin: 0; color: var(--text-dim); font-size: var(--fs-body-lg); line-height: var(--lh-body); word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+.lan-sign-in__panel .lan-sign-in__brand { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-body); color: var(--text-muted); }
+.lan-sign-in__mark { width: 18px; height: 18px; color: var(--text); }
+.lan-sign-in__panel label { margin-top: var(--sp-1); font-size: var(--fs-body-lg); font-weight: 600; }
+.lan-sign-in__panel input {
+  width: 100%; min-width: 0; min-height: var(--touch-min); padding: 10px var(--sp-3);
+  border: 1px solid var(--text-muted); border-radius: var(--r-lg);
+  background: var(--surface-2); color: var(--text); font: inherit;
+}
+.lan-sign-in__panel button { min-height: var(--touch-min); border-radius: var(--r-lg); font: inherit; cursor: pointer; }
+.lan-sign-in__submit { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 600 !important; }
+.lan-sign-in__retry { border: 1px solid var(--border-strong); background: transparent; color: var(--text); }
+.lan-sign-in__panel button:disabled { cursor: default; opacity: .55; }
+.lan-sign-in__panel :is(input, button):focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.lan-sign-in__panel .lan-sign-in__error { border-inline-start: 3px solid var(--text-muted); padding-inline-start: var(--sp-3); color: var(--text); }
+@media (max-width: 390px) { .lan-sign-in__panel { padding: var(--sp-5); } }

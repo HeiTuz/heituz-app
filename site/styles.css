@@ -1,0 +1,29 @@
+:root { color-scheme: light dark; --bg: #f2f2f6; --surface: #eaeaef; --text: #14141a; --dim: #5b5b66; --line: #d0d0d8; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0b0b0f; --surface: #14141a; --text: #f2f2f6; --dim: #a3a3ad; --line: #2c2c36; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; word-break: keep-all; }
+a { color: inherit; }
+.top, footer, main { width: min(1040px, 100%); margin: 0 auto; padding-inline: 24px; }
+.top { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; font-size: 18px; }
+nav { display: flex; gap: 8px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; color: var(--dim); text-decoration: none; }
+nav a:hover { color: var(--text); }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.hero { padding-block: 56px 40px; max-width: 680px; }
+h1 { margin: 0 0 16px; font-size: clamp(32px, 6vw, 52px); line-height: 1.2; letter-spacing: -0.02em; }
+.hero p { margin: 0 0 12px; font-size: 18px; color: var(--dim); }
+.hero .status { color: var(--text); font-size: 15px; font-weight: 600; }
+.shot { margin: 0; border: 1px solid var(--line); overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; }
+.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; padding-block: 56px; }
+h2 { margin: 0 0 6px; font-size: 18px; }
+.features p { margin: 0; color: var(--dim); }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 24px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+footer p { margin: 0; }
+.doc { max-width: 720px; padding-block: 32px 64px; }
+.doc .status { color: var(--dim); }
+.doc section { margin-top: 32px; }
+.doc ul { margin: 8px 0 0; padding-left: 20px; }
+.doc li { margin-bottom: 8px; }
+@media (max-width: 640px) { .features { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; } .hero { padding-block: 32px 28px; } .hero p { font-size: 16px; } }

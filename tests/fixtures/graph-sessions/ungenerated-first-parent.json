@@ -1,0 +1,86 @@
+{
+ "title": "First parent has no result yet",
+ "nodes": [
+  {
+   "id": "a",
+   "x": 0,
+   "y": 0,
+   "data": {}
+  },
+  {
+   "id": "b",
+   "x": 0,
+   "y": 320,
+   "data": {
+    "serverNodeId": "srv_b"
+   }
+  },
+  {
+   "id": "c",
+   "x": 0,
+   "y": 640,
+   "data": {
+    "serverNodeId": "srv_b"
+   }
+  },
+  {
+   "id": "t",
+   "x": 360,
+   "y": 0,
+   "data": {}
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "source": "a",
+   "target": "t",
+   "data": {
+    "sourceHandle": "source-right",
+    "targetHandle": "target-left"
+   }
+  },
+  {
+   "id": "e2",
+   "source": "b",
+   "target": "t",
+   "data": {
+    "sourceHandle": "source-right",
+    "targetHandle": "target-left"
+   }
+  },
+  {
+   "id": "e3",
+   "source": "c",
+   "target": "t",
+   "data": {
+    "sourceHandle": "source-right",
+    "targetHandle": "target-left"
+   }
+  }
+ ],
+ "expected": {
+  "edges": {
+   "e1": [
+    "source",
+    0
+   ],
+   "e2": [
+    "refs",
+    0
+   ],
+   "e3": [
+    "refs",
+    1
+   ]
+  },
+  "nodes": {
+   "t": {
+    "parent": null,
+    "extras": [
+     "srv_b"
+    ]
+   }
+  }
+ }
+}

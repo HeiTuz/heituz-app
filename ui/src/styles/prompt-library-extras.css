@@ -1,0 +1,155 @@
+/* Save Prompt Popover */
+.save-prompt-popover {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(360px, 90vw);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: 0 20px 60px var(--shadow-strong);
+  z-index: 100;
+  padding: var(--sp-5);
+}
+.save-prompt-popover__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: var(--fs-body);
+  margin-bottom: 10px;
+}
+.save-prompt-popover__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: var(--sp-3);
+}
+.save-prompt-popover__footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── Prompt Library v2.0 (Vertical List) ── */
+.prompt-library-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.1s;
+  min-height: var(--touch-min);
+}
+.prompt-library-row:hover {
+  background: var(--bg);
+}
+.prompt-library-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.prompt-library-row__title {
+  font-weight: 600;
+  font-size: var(--fs-body);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.prompt-library-row__preview {
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.prompt-library-row__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-left: var(--sp-3);
+  flex-shrink: 0;
+}
+/* The star is an SVG (FavoriteStarIcon), so it needs an explicit box and stroke/fill
+   treatment; font-size no longer sizes it. Outline when off, filled when on. */
+.prompt-library-row__star svg,
+.prompt-library-panel__filter-toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.prompt-library-row__star--on svg,
+.prompt-library-panel__filter-toggle.active svg {
+  fill: currentColor;
+}
+.prompt-library-panel__filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.prompt-library-row__star--on {
+  color: var(--state-warning-text);
+}
+.prompt-library-row__chevron {
+  font-size: var(--fs-body-lg);
+  color: var(--text-dim);
+}
+
+/* Prompt Library Panel Add Button: the kit draws the buttons; the add button is a square, the import button hugs its words. */
+.prompt-library-panel__add { width: var(--control-h-sm); min-width: var(--control-h-sm); padding: 0; }
+.prompt-library-panel__import { white-space: nowrap; }
+.prompt-library-panel__file-input {
+  display: none;
+}
+
+/* Grok video generation controls + progress */
+.video-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.video-controls .option-row {
+  flex-wrap: wrap;
+}
+.video-controls__pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.video-controls__pill {
+  flex: 1;
+  padding: 3px var(--sp-2);
+  font-size: var(--fs-caption);
+  color: var(--text-dim);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  text-align: center;
+  background-image: url("data:image/svg+xml,%3Csvg width='8' height='5' viewBox='0 0 8 5' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l3 3 3-3' stroke='%23888' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  padding-right: var(--sp-5);
+}
+.video-progress {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: var(--sp-1) 10px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  border: 0.5px solid var(--border);
+  font-size: var(--fs-body);
+  font-variant-numeric: tabular-nums;
+  z-index: 5;
+}

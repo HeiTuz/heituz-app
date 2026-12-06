@@ -1,0 +1,261 @@
+/* R7 foldable groups, key sliders, the view bar and the landmark overlay of the retouch panel. */
+
+.canvas-retouch-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.canvas-retouch__viewbar {
+  display: flex;
+  gap: var(--sp-1);
+}
+
+.canvas-retouch__group {
+  border-bottom: 1px solid var(--tint-12);
+}
+
+.canvas-retouch__group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.canvas-retouch__group-toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-h);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 750;
+  text-align: left;
+  cursor: pointer;
+}
+
+.canvas-retouch__group-caret {
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid currentcolor;
+  transition: transform 0.12s;
+}
+
+.canvas-retouch__group--open > .canvas-retouch__group-head .canvas-retouch__group-caret {
+  transform: rotate(90deg);
+}
+
+.canvas-retouch__group-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--state-info);
+}
+
+.canvas-retouch__group-reset {
+  min-width: 30px;
+  min-height: 24px;
+  padding: 0;
+}
+
+.canvas-retouch__group-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: 2px 0 10px;
+}
+
+.canvas-retouch__group-body[hidden] {
+  display: none;
+}
+
+.canvas-retouch__key {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 58px;
+  grid-template-areas: "label link num" "range range range";
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 2px;
+}
+
+.canvas-retouch__key-head {
+  grid-area: label;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.canvas-retouch__key-label {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.canvas-retouch__key > .canvas-retouch__link {
+  grid-area: link;
+}
+
+.canvas-retouch__key > .canvas-retouch__field {
+  grid-area: num;
+}
+
+.canvas-retouch__key-range {
+  grid-area: range;
+  width: 100%;
+  min-height: 24px;
+  margin: 0;
+  accent-color: var(--state-info);
+}
+
+.canvas-retouch__link {
+  min-width: 26px;
+  min-height: 22px;
+  padding: 0;
+}
+
+@media (max-width: 1179px) {
+  .canvas-retouch__group-toggle,
+  .canvas-retouch__group-reset,
+  .canvas-retouch__link {
+    min-height: var(--touch-min);
+  }
+
+  .canvas-retouch__group-reset,
+  .canvas-retouch__link {
+    min-width: var(--touch-min);
+  }
+}
+
+/* The two-column body of mid-width sheets would split a foldable group; groups stack in one column instead. */
+@media (min-width: 601px) and (max-width: 1179px) {
+  .canvas-retouch__body:has(.canvas-retouch__group) {
+    display: block;
+  }
+}
+
+
+/* Phones: one row that scrolls sideways, with a fade on the edge that has more tabs. */
+@media (max-width: 600px) {
+  .canvas-retouch__tab {
+    padding-inline: 6px;
+  }
+
+  .canvas-retouch__tabs[data-more-after] {
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+
+  .canvas-retouch__tabs[data-more-before] {
+    mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
+  }
+
+  .canvas-retouch__tabs[data-more-before][data-more-after] {
+    mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  }
+}
+
+/* Short windows (960x600): smaller controls and a taller sheet leave room for sliders below the header. */
+@media (max-width: 1179px) and (max-height: 700px) {
+  .canvas-retouch {
+    max-height: min(58dvh, 420px);
+  }
+
+  .canvas-retouch__chip,
+  .canvas-retouch__tab,
+  .canvas-retouch__close,
+  .canvas-retouch__reset,
+  .canvas-retouch__group-toggle,
+  .canvas-retouch__group-reset,
+  .canvas-retouch__link {
+    min-height: 34px;
+  }
+
+  .canvas-retouch__close,
+  .canvas-retouch__reset {
+    min-width: 34px;
+  }
+
+  .canvas-retouch__header {
+    padding-block: var(--sp-1);
+  }
+
+  .canvas-retouch__footer {
+    padding-block: var(--sp-1);
+  }
+}
+
+
+
+/* Sheet layout (below 1180px) covers most of the photo. While a slider is held, the sheet turns see-through and only the
+   held row stays, so the change can be watched on the photo underneath. Layout is untouched (visibility only), so nothing jumps. */
+@media (max-width: 800px), (min-width: 801px) and (max-width: 1179px) and (min-height: 701px) {
+  .canvas-retouch:has(input[type="range"]:active) {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .canvas-retouch:has(input[type="range"]:active) .canvas-retouch__body {
+    box-shadow: none;
+  }
+
+  .canvas-retouch:has(input[type="range"]:active) * {
+    visibility: hidden;
+  }
+
+  .canvas-retouch .canvas-retouch__key:has(input[type="range"]:active),
+  .canvas-retouch .canvas-retouch__key:has(input[type="range"]:active) *,
+  .canvas-retouch .canvas-retouch__slider:has(input[type="range"]:active),
+  .canvas-retouch .canvas-retouch__slider:has(input[type="range"]:active) * {
+    visibility: visible;
+  }
+
+  .canvas-retouch__key:has(input[type="range"]:active),
+  .canvas-retouch__slider:has(input[type="range"]:active) {
+    background: var(--canvas-plate);
+    box-shadow: 0 6px 18px var(--shadow-strong);
+    backdrop-filter: blur(14px);
+  }
+}
+
+/* Short landscape windows (801-1179 wide, 700 high or less): a bottom sheet leaves the photo about 110x145 at 960x600, while a
+   right-hand dock leaves more than twice that, so the panel docks like the wide layout, a little narrower. */
+@media (min-width: 801px) and (max-width: 1179px) and (max-height: 700px) {
+  .canvas--retouch-open .result-container {
+    padding-right: 300px;
+  }
+
+  .canvas--retouch-open .result-img {
+    max-height: none;
+  }
+
+  .canvas-retouch {
+    position: fixed;
+    top: 60px;
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: auto;
+    z-index: 150;
+    width: 280px;
+    max-height: none;
+  }
+
+  .canvas-retouch__body,
+  .canvas-retouch__body:has(.canvas-retouch__group) {
+    display: block;
+  }
+}

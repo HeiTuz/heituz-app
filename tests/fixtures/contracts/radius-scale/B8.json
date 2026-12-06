@@ -1,0 +1,205 @@
+[
+  {
+    "file": "ui/src/styles/canvas-accordion.css",
+    "atRule": null,
+    "selector": ".gen-provider-model .ctl-select__trigger",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-accordion.css",
+    "atRule": null,
+    "selector": ".image-model-select__item",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-accordion.css",
+    "atRule": null,
+    "selector": ".image-model-select__menu",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-accordion.css",
+    "atRule": null,
+    "selector": ".image-model-select__trigger--pill",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-accordion.css",
+    "atRule": null,
+    "selector": ".image-model-select--settings select",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-accordion.css",
+    "atRule": null,
+    "selector": ".vertex-json-textarea",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-annotations.css",
+    "atRule": null,
+    "selector": ".canvas__drop-hint",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-annotations.css",
+    "atRule": null,
+    "selector": ".canvas__drop-overlay",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-annotations.css",
+    "atRule": null,
+    "selector": ".canvas-memo",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-annotations.css",
+    "atRule": null,
+    "selector": ".canvas-save-state",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-annotations.css",
+    "atRule": null,
+    "selector": ".canvas-style-trigger__swatch",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-annotations.css",
+    "atRule": null,
+    "selector": ".canvas-style-trigger__width",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-annotations.css",
+    "atRule": null,
+    "selector": ".canvas-toolbar",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-annotations.css",
+    "atRule": null,
+    "selector": ".canvas-toolbar__bg input[type=\"color\"]",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-annotations.css",
+    "atRule": null,
+    "selector": ".canvas-toolbar__spinner",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-annotations.css",
+    "atRule": null,
+    "selector": ".canvas-toolbar__split-button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-background-cleanup.css",
+    "atRule": null,
+    "selector": ".canvas-toolbar__cleanup-panel",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-background-cleanup.css",
+    "atRule": null,
+    "selector": ".canvas-viewport-minimap",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-retouch.css",
+    "atRule": null,
+    "selector": ".canvas-retouch-layer",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-retouch.css",
+    "atRule": null,
+    "selector": ".canvas-retouch-brush-cursor",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-retouch.css",
+    "atRule": null,
+    "selector": ".canvas-retouch",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-retouch.css",
+    "atRule": null,
+    "selector": ".canvas-retouch__chip, .canvas-retouch__tab, .canvas-retouch__apply, .canvas-retouch__close, .canvas-retouch__field input, .canvas-retouch__curve, .canvas-retouch__histogram",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-retouch-groups.css",
+    "atRule": null,
+    "selector": ".canvas-retouch__group-dot",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/photo-edit.css",
+    "atRule": null,
+    "selector": ".photo-edit-picker__current, .photo-edit-picker__drop",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-retouch-tools.css",
+    "atRule": null,
+    "selector": ".canvas-retouch-local-handle",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-retouch-tools.css",
+    "atRule": null,
+    "selector": ".canvas-retouch-local-handle::before",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-retouch-tools.css",
+    "atRule": null,
+    "selector": ".canvas-retouch__row select",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-retouch-sidebar.css",
+    "atRule": null,
+    "selector": ".canvas-retouch__rail-tab",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/canvas-mode.css",
+    "atRule": null,
+    "selector": ".canvas-mode-topbar .canvas-mode-topbar__head",
+    "expected": "var(--r-md)",
+    "important": false
+  }
+]

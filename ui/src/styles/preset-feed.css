@@ -1,0 +1,106 @@
+/* Style presets from the feed: home's section, the presets screen (#presets) and the details dialog. Colours, radii and type come from the tokens. */
+
+/* Home section: "more", the cards. The cards are .home-preset (studio-home.css) with a square cover picture. */
+.home-presets__more,
+.preset-screen__back,
+.preset-button,
+.preset-screen__search,
+.preset-screen__select {
+  min-height: var(--touch-min);
+  padding: var(--sp-2) 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text-dim);
+  font: 500 var(--fs-small)/var(--lh-tight) var(--font);
+  cursor: pointer;
+}
+.home-presets__more { white-space: nowrap; }
+.home-presets__more:hover,
+.preset-screen__back:hover,
+.preset-button:hover:not(:disabled) { background: var(--control-hover); color: var(--text); }
+.preset-button:disabled { cursor: default; opacity: .6; }
+.home-presets__more:focus-visible,
+.preset-screen__back:focus-visible,
+.preset-button:focus-visible,
+.preset-screen__search:focus-visible,
+.preset-screen__select:focus-visible { outline: 2px solid var(--focus-ring-strong); outline-offset: 2px; }
+.home-presets--feed .home-presets__grid,
+.preset-screen .home-presets__grid { margin-top: var(--sp-4); }
+.home-presets__loading { margin-top: 18px; color: var(--text-muted); font: 400 var(--fs-body)/var(--lh-body) var(--font); }
+.home-presets__item { min-width: 0; }
+.home-presets__item > .home-preset { width: 100%; height: 100%; }
+/* Thumbnails are squares cropped around the centre; the details dialog shows the picture at its own ratio. */
+/* A stretched button centres its content: start from the top so every picture in a row lines up. */
+.home-preset--feed { display: flex; flex-direction: column; justify-content: flex-start; }
+.home-preset--feed .home-preset__visual { flex: none; width: 100%; aspect-ratio: 1 / 1; }
+.home-preset--feed .home-preset__visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-preset__fallback { display: grid; place-items: center; width: 100%; height: 100%; box-sizing: border-box; padding: var(--sp-3); color: var(--text-muted); font: 400 var(--fs-small)/var(--lh-body) var(--font); text-align: center; }
+.home-preset__text { min-width: 0; }
+/* The chip and date stay on one row: a long family name shortens instead of pushing the date down. */
+.home-preset--feed .home-preset__caption small time { flex: none; }
+.home-preset--feed .preset-chip { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-preset--feed .home-preset__caption { align-items: flex-start; }
+.home-preset--feed .home-preset__caption strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; word-break: keep-all; overflow-wrap: break-word; }
+@media (max-width: 800px) { .home-preset--feed .home-preset__caption strong { -webkit-line-clamp: 3; } }
+.home-preset--feed .home-preset__caption small { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--sp-1) var(--sp-2); }
+.preset-chip { display: inline-block; max-width: 100%; padding: 1px var(--sp-2); border: 1px solid var(--border); border-radius: var(--r-pill); color: var(--text-dim); font: 400 var(--fs-caption)/var(--lh-body) var(--font); overflow-wrap: anywhere; }
+
+/* The presets screen. */
+.preset-screen { display: grid; gap: var(--sp-4); padding-bottom: var(--sp-6); }
+.preset-screen__header { display: flex; align-items: center; gap: var(--sp-4); }
+.preset-screen__header h1:focus { outline: none; }
+.preset-screen__header h1 { margin: 0; font: 600 var(--fs-title-lg)/var(--lh-tight) var(--font); word-break: keep-all; }
+.preset-screen__panel { display: grid; gap: var(--sp-4); min-width: 0; }
+.preset-screen__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.preset-screen__search { flex: 1 1 260px; max-width: 420px; box-sizing: border-box; background: var(--surface-2); color: var(--text); cursor: text; font-weight: 400; font-size: var(--fs-body); }
+.preset-screen__select { flex: 0 1 280px; min-width: 0; box-sizing: border-box; background: var(--surface-2); color: var(--text); font-weight: 400; font-size: var(--fs-body); }
+.preset-screen__count { margin: 0; color: var(--text-muted); font: 400 var(--fs-small)/var(--lh-body) var(--font); }
+.preset-screen__state { display: grid; justify-items: start; gap: var(--sp-3); padding: var(--sp-6) 0; color: var(--text-muted); font: 400 var(--fs-body)/var(--lh-body) var(--font); }
+.preset-screen__state p { margin: 0; }
+.preset-screen__more { justify-self: center; margin-top: var(--sp-2); }
+
+/* The details: a drawer from the side on a desktop, a sheet on a phone (ui/Drawer, ui/Sheet). The class on the root only carries the picture height; the title, the body and the
+   actions are the content, and the content area of both scrolls, so the actions stay in view at the foot of it. */
+.preset-detail { --preset-row-h: min(40dvh, 360px); }
+.preset-detail__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin: 0 0 var(--sp-3); overflow: hidden; font: 600 var(--fs-heading)/var(--lh-body) var(--font); overflow-wrap: anywhere; }
+/* The body keeps its rows at their content height (max-content): with the phone's sideways-scrolling picture row (overflow-x: auto, which makes a grid track's minimum 0) auto rows would be squeezed to fit instead of the content scrolling. */
+.preset-detail__body { display: grid; grid-auto-rows: max-content; gap: var(--sp-4); min-height: 0; }
+/* The pictures at their own ratio, never cropped. --r is a picture's width over its height (the preset's ratio until the file says
+   otherwise). Portrait and square pictures sit in one row of equal height (each takes a width in proportion to --r, so the row always
+   fills the dialog); landscape ones go two to a row, since four across would be too small to read. Phones scroll one row sideways.
+   --preset-row-h caps a picture's height (its max-width is that height times --r), so on a short window the pictures do not take the whole body. */
+.preset-detail__images { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.preset-detail__images li { flex: var(--preset-image-ratio, .8) 1 0%; min-width: 0; max-width: calc(var(--preset-row-h) * var(--preset-image-ratio, .8)); aspect-ratio: var(--preset-image-ratio, .8); overflow: hidden; border-radius: var(--r-md); background: var(--surface-2); }
+.preset-detail__images--wide li { flex: 1 1 calc(50% - 5px); }
+.preset-detail__images img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.preset-detail__meta { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-8); margin: 0; }
+.preset-detail__meta dt { color: var(--text-muted); font: 400 var(--fs-caption)/var(--lh-body) var(--font); }
+.preset-detail__meta dd { margin: 2px 0 0; font: 500 var(--fs-body)/var(--lh-body) var(--font); }
+.preset-detail__heading { margin: 0 0 6px; font: 600 var(--fs-body)/var(--lh-body) var(--font); }
+.preset-detail__prompt { padding: var(--sp-3) 14px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: 400 var(--fs-small)/1.7 var(--font); white-space: pre-wrap; overflow-wrap: anywhere; }
+.preset-detail__actions { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-2); margin-top: var(--sp-4); padding-block: var(--sp-3); background: var(--surface); }
+.preset-detail__actions > :first-child { margin-inline-end: auto; }
+/* The post it came from is a link that opens the system browser: drawn as the secondary button beside it. */
+.preset-detail__source { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-h); padding: 0 var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-lg); color: var(--text); font: 500 var(--fs-small)/1 var(--font); text-decoration: none; }
+.preset-detail__source:hover { background: var(--control-hover); }
+.preset-detail__source:focus-visible { outline: 2px solid var(--focus-ring-strong); outline-offset: 2px; }
+
+@media (max-width: 800px) {
+  .preset-detail { --preset-row-h: min(340px, 44dvh); }
+  .preset-detail__btn, .preset-detail__source { min-height: var(--touch-min); }
+  .preset-detail__images,
+  .preset-detail__images--wide { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .preset-detail__images:focus-visible { outline: 2px solid var(--focus-ring-strong); outline-offset: 2px; }
+  .preset-detail__images li,
+  .preset-detail__images--wide li { flex: none; width: min(78%, calc(var(--preset-row-h) * var(--preset-image-ratio, .8))); scroll-snap-align: start; }
+}
+@media (max-width: 540px) {
+  .preset-screen__header h1 { font-size: var(--fs-title); }
+  .preset-screen__search { max-width: none; }
+  .preset-screen__select { flex: 1 1 100%; }
+  .home-presets__more { padding-inline: 10px; }
+  .preset-detail__actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .preset-detail__actions > :first-child,
+  .preset-detail__actions > :last-child { grid-column: 1 / -1; }
+}

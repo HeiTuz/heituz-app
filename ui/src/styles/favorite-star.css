@@ -1,0 +1,99 @@
+.favorite-star.favorite-star {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  width: var(--control-h-lg);
+  height: var(--control-h-lg);
+  padding: 0;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 74%, transparent);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0.76;
+  box-shadow: 0 2px 8px var(--shadow-soft);
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.favorite-star svg {
+  width: 18px;
+  height: 18px;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.favorite-star:hover,
+.favorite-star:focus-visible,
+.favorite-star.is-active {
+  opacity: 1;
+}
+
+.favorite-star:hover {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+}
+
+.favorite-star.is-active {
+  color: var(--state-warning);
+}
+
+.favorite-star.is-active svg {
+  fill: currentColor;
+}
+
+.favorite-star:disabled {
+  cursor: wait;
+  opacity: 0.56;
+}
+
+.favorite-star--gallery {
+  top: 6px;
+  left: 6px;
+}
+
+.favorite-star--result {
+  top: 8px;
+  right: 8px;
+}
+
+.favorite-star--asset {
+  top: 7px;
+  left: 7px;
+}
+
+.gallery__tile-wrap:hover .favorite-star--gallery,
+.assets-tile:hover .favorite-star--asset,
+.assets-tile:focus-within .favorite-star--asset,
+.result-preview-frame:hover .favorite-star--result {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .favorite-star {
+    width: var(--touch-min);
+    height: var(--touch-min);
+    opacity: 0.92;
+  }
+
+  .assets-tile__delete,
+  .gallery__delete {
+    min-width: var(--touch-min);
+    width: var(--touch-min);
+    height: var(--touch-min);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorite-star {
+    transition: none;
+  }
+}
+
+/* A narrow viewport needs touch targets even with a mouse or trackpad. */
+@media (max-width: 680px) {
+  .favorite-star.favorite-star { width: var(--touch-min); height: var(--touch-min); }
+  .assets-tile__delete, .gallery__delete { min-width: var(--touch-min); width: var(--touch-min); height: var(--touch-min); }
+}

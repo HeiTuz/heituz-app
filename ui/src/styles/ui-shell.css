@@ -1,0 +1,135 @@
+/* The shell's own rules (plan v2 B1): the desktop rail's width and rows, the count on the create item, the common area's tray.
+   Class selectors and app tokens only; the astryx-drawn parts keep astryx's look. */
+
+/* ── Desktop rail width ──
+   The rail is the first grid column of every workspace, and each of them reads --nav-rail-w. The rail is an icon strip until it is opened
+   (app--rail-open), so the token follows the state; the old 132px and 104px (themes.css) are the open rail's text column, no longer a fixed width.
+   The strip is 48px in the browser and in the macOS window alike. In the macOS window the traffic lights and the strip's toggle (--chrome-strip-w,
+   top-strip.css) reach past a narrow rail into the screen's top-left corner. The three tokens below say how far, and every screen's head uses them
+   to stay clear of that corner (the same rule for all, no screen has a number of its own). They sit on every .app, the phone's too, where the
+   rail is a bar and they come out 0:
+   --chrome-strip-clear  how far the strip reaches past the rail: 0 in the browser and while the rail is open. Windows and Linux reach 22px
+                         while the update button shows (the strip is then 70px).
+   --chrome-head-inset   the left padding a head that sits in the screen's top row takes at least: `padding-left: max(its own, var(--chrome-head-inset))`.
+                         A head inside a panel that starts past the rail (the workflow's tab column) reads --chrome-head-drop instead.
+   --chrome-head-drop    the top padding a page (or a panel) that starts under the row takes at least: `padding-top: max(its own, var(--chrome-head-drop))`.
+                         Only the traffic lights make it non-zero: the update button's 22px is cleared by the pages' own side padding (40px, 32px). */
+.app {
+  --chrome-strip-clear: max(0px, calc(var(--chrome-strip-w) - var(--nav-rail-w)));
+  --chrome-head-inset: calc(var(--chrome-strip-clear) + var(--sp-2));
+  --chrome-head-drop: min(calc(var(--chrome-strip-clear) * 100), calc(var(--tl-inset) * 100), calc(var(--chrome-top-h) + var(--sp-2)));
+}
+.app:not([data-mobile="1"]) { --nav-rail-w: 48px; }
+.app:not([data-mobile="1"]).app--rail-open { --nav-rail-w: 232px; }
+
+/* ── Desktop rail rows ── */
+/* The bottom group (a check that waits, the account, settings) sits at the foot of the rail, whatever the height. */
+.nav-rail:not(.nav-rail--mobile) .nav-rail__bottom { margin-top: auto; }
+
+/* The count of images being made, on the create item's icon (S5). It is drawn and not named: the item keeps its name. */
+.nav-rail__icon { position: relative; }
+.nav-rail__progress {
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -9px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: var(--r-pill);
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--bg);
+  color: var(--bg);
+  font: 600 10px/14px var(--mono);
+  text-align: center;
+  pointer-events: none;
+}
+/* The phone tab draws the icon in a column under which the label sits; its count rides the same corner. */
+.nav-rail--mobile .nav-rail__progress { top: -5px; inset-inline-end: -8px; }
+
+/* ── The common area (R5) ──
+   A stack that floats over the screen's top edge: it takes no room, so no screen moves when a line appears. It is out of the way of
+   the strip's row (the toggle, the update dot) and of the rail, centred over the screen, and only its children take the pointer. */
+.shell-tray {
+  position: fixed;
+  top: calc(var(--chrome-top-h, 0px) + var(--sp-2));
+  left: var(--nav-rail-w);
+  right: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4);
+  pointer-events: none;
+}
+.shell-tray:empty { display: none; }
+.shell-tray > * { width: min(640px, 100%); pointer-events: auto; box-sizing: border-box; }
+/* A phone has no rail column and no strip row: the stack sits under the status bar and above nothing else. */
+.app[data-mobile="1"] .shell-tray { top: calc(env(safe-area-inset-top, 0px) + var(--sp-2)); left: 0; padding: 0 var(--sp-3); }
+
+/* The phone's update button floats in the same corner (update-indicator.css: 10px from the top, 44px high). While it is on screen the stack starts
+   under it, so neither covers the other and both can be pressed. (The button is mounted beside `.app`, not in it, hence `body:has`.) */
+body:has(.update-indicator-anchor--floating) .app[data-mobile="1"] .shell-tray { top: calc(env(safe-area-inset-top, 0px) + 10px + var(--touch-min) + var(--sp-2)); }
+
+.shell-notice-frame { overflow: hidden; border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 6px 20px var(--shadow-soft); }
+
+/* A chip: one short line and what can be done about it. */
+.shell-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: 0 6px 20px var(--shadow-soft);
+  font-size: var(--fs-small);
+}
+/* On the settings page the chip sits in the page's flow, above its head, so it covers neither the title nor the close button. */
+.shell-chip--inline { flex: 0 0 auto; margin: var(--sp-2) var(--sp-3) 0; }
+.shell-chip__text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell-chip--account { width: auto; align-self: flex-end; padding: 0; gap: 0; }
+.app[data-mobile="1"] .shell-tray > .shell-chip--account { width: auto; }
+.shell-chip__press {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0 var(--sp-3);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.shell-chip__balance { border-inline-start: 1px solid var(--border); font-family: var(--mono); }
+
+/* The phone's connect card: the title and the sentence on the left, the one button on the right (stacked where the width runs out). */
+.shell-connect-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-1) var(--sp-3);
+  align-items: center;
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: 0 6px 20px var(--shadow-soft);
+}
+.shell-connect-card > :nth-child(1), .shell-connect-card > :nth-child(2) { grid-column: 1; margin: 0; }
+.shell-connect-card > :nth-child(3) { grid-column: 2; grid-row: 1 / span 2; min-height: var(--touch-min); }
+
+/* ── Screen heads (PageHeader, ToolHeader): the title, one sentence, the actions; the tools in a toolbar under them. ── */
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-4) 0 var(--sp-3); }
+.page-header__text { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.page-header__actions { display: flex; align-items: center; gap: var(--sp-2); flex: none; }
+.tool-header { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-2) 0; }
+.tool-header__tools { margin-top: var(--sp-1); }
+
+/* ── Touch: the common area's buttons are tap targets on a phone ──
+   The kit's small button is 28px (its largest is 36px) and has no touch size, so the shell's own rule gives the continue chip's buttons, the
+   notice's action and its close button the 44px the HIG asks for. The chip and the notice grow in height with them, not in width, apart from the
+   icon-only close buttons, which become 44px squares. */
+@media (max-width: 680px) {
+  .shell-chip--continue button,
+  .shell-notice button { min-height: var(--touch-min); min-width: var(--touch-min); }
+}

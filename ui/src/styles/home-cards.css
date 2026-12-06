@@ -1,0 +1,132 @@
+/* Home: the account pill and balance chip, the connect card (shown while nothing is connected) and the card of requests waiting on a check. */
+.home-account-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h-lg);
+  padding: 6px var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--text-dim);
+  font: 500 var(--fs-small)/var(--lh-tight) var(--font);
+}
+.home-connect,
+.home-attention {
+  margin-top: var(--sp-6);
+}
+/* One slim strip, no heading: the label and its (i) on the left, the connect button and the plan link on the right. It wraps
+   below the label on a narrow width instead of overflowing. */
+.home-connect__card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+}
+.home-connect__lead,
+.home-connect__actions,
+.home-connect__plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+}
+.home-connect__lead {
+  min-width: 0;
+  /* The label and the one-line reason stack: the reason is shown, not hidden behind (i). */
+  display: grid;
+  gap: 2px;
+  flex: 1 1 320px;
+}
+.home-connect__reason {
+  margin: 0;
+  color: var(--text-muted);
+  font: 400 var(--fs-small)/var(--lh-body) var(--font);
+  word-break: keep-all;
+}
+.home-connect__actions {
+  gap: var(--sp-2) var(--sp-4);
+}
+.home-connect__title {
+  font: 500 var(--fs-body-lg)/var(--lh-body) var(--font);
+  color: var(--text);
+  word-break: keep-all;
+}
+/* The connect button in the blocked-run notice is the main way on; the others there stay plain. */
+.mpw-switch__action.mpw-switch__action--primary {
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.home-connect__link {
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font: 400 var(--fs-small)/var(--lh-body) var(--font);
+  text-align: start;
+  word-break: keep-all;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.home-connect__link:hover {
+  color: var(--text);
+}
+/* The sign-in suggestion: one quiet line, full width under the connect action, or alone in the account card. */
+.home-connect__nudge {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+  margin: 0;
+  color: var(--text-muted);
+  font: 400 var(--fs-small)/var(--lh-body) var(--font);
+  word-break: keep-all;
+}
+/* The nudge's actions are small ghost buttons (astryx draws them); on a phone they are 44px targets. */
+@media (max-width: 680px) {
+  .home-connect__nudge-action {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+  }
+}
+.home-connect__hint {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: 0;
+}
+.home-attention {
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+.home-attention__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.home-attention__heading h2 {
+  margin: 0;
+}
+.home-attention__list {
+  display: grid;
+  gap: var(--sp-3);
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 540px) {
+  .home-account-pill {
+    min-height: var(--touch-min);
+  }
+  .home-attention {
+    padding: 14px var(--sp-4);
+  }
+}

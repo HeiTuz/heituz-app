@@ -1,0 +1,48 @@
+/* The agent screen's overlays (plan v2 P4 B6): the conversation list (an astryx drawer from the left edge, a bottom sheet on a phone), the settings
+   (a popover under the gear, a bottom sheet on a phone) and the result viewer (a dialog). Class selectors only, app tokens only, no radius, no colour. */
+
+.agent-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-height: 40px;
+}
+
+.agent-panel__title {
+  margin: 0;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+}
+
+/* The list fills the panel: the header, the new-conversation button and the search box keep their height, the rows scroll. */
+.agent-session-drawer {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  gap: var(--sp-3);
+}
+
+/* The drawer starts at the window's left edge, under the traffic lights of the macOS window: its title starts clear of them. */
+.app--macos .agent-session-drawer .agent-panel__head {
+  padding-left: var(--tl-inset);
+}
+
+.agent-session-sheet .agent-session-drawer {
+  height: 100%;
+}
+
+/* The settings: a stack of the four settings under a title, in the popover's surface or in the sheet's. */
+.agent-settings {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+}
+
+.agent-settings-sheet .agent-settings {
+  padding: 0;
+}

@@ -1,0 +1,93 @@
+{
+  "name": "heituz",
+  "private": true,
+  "version": "3.29.0",
+  "packageManager": "npm@11.18.0",
+  "description": "HeiTuz: image production desktop app (Electron shell, local Express server, React UI).",
+  "type": "module",
+  "bin": {
+    "heituz": "bin/imggen2.js"
+  },
+  "scripts": {
+    "start": "node bin/imggen2.js serve",
+    "dev": "node scripts/dev.mjs",
+    "predev": "npm run build:server",
+    "prestart": "npm run build:server && npm run build:cli",
+    "dev:server": "tsx watch server.ts",
+    "ui:install": "npm --prefix ui ci",
+    "ui:dev": "cd ui && npm run dev",
+    "ui:build": "cd ui && npm run build",
+    "build": "npm run ui:build",
+    "test": "node scripts/run-tests.mjs",
+    "test:native-deps": "node -e \"require('better-sqlite3'); require('sharp'); require('@neplex/vectorizer')\"",
+    "test:provider-registry": "node scripts/generate-provider-types.mjs --check && node --experimental-strip-types --test tests/provider-registry-contract.test.ts tests/provider-registry-parity.test.ts",
+    "verify:chroma": "node scripts/verify-chroma.mjs",
+    "setup": "node bin/imggen2.js setup",
+    "lint": "eslint --max-warnings 0",
+    "lint:mobile": "eslint -c mobile/eslint.config.mjs 'mobile/app/**/*.{ts,tsx}'",
+    "audit:gate": "node scripts/audit-gate.mjs --audit-level high --omit dev && node scripts/audit-gate.mjs --prefix ui --audit-level high",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck:tests": "tsc --noEmit -p tsconfig.tests.json",
+    "typecheck:mobile": "tsc --noEmit -p mobile/engine-harness/tsconfig.preview.json",
+    "build:server": "tsc -p tsconfig.build.json",
+    "build:cloud": "tsc -p tsconfig.cloud.json",
+    "start:cloud": "node dist/cloud/cloud/main.js",
+    "build:cli": "tsc -p tsconfig.bin.json && node scripts/fix-shebangs.mjs"
+  },
+  "keywords": [
+    "image-generation",
+    "video-generation",
+    "local-first",
+    "mcp",
+    "ai-agent",
+    "visual-workflow",
+    "node-editor",
+    "openai",
+    "grok",
+    "gemini"
+  ],
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.1",
+    "@neplex/vectorizer": "0.1.0",
+    "@openai/codex": "0.158.0",
+    "better-sqlite3": "^13.0.3",
+    "dotenv": "^18.0.1",
+    "electron-updater": "6.8.9",
+    "express": "^5.1.0",
+    "google-auth-library": "^11.0.1",
+    "openai": "^7.4.0",
+    "sharp": "^0.35.3",
+    "trash": "^10.1.1",
+    "ulid": "^3.0.2",
+    "zod": "4.6.5"
+  },
+  "overrides": {
+    "fast-uri": "3.1.7"
+  },
+  "bundleDependencies": [
+    "zod"
+  ],
+  "allowScripts": {
+    "better-sqlite3": true,
+    "esbuild": true,
+    "fsevents": true
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.1",
+    "eslint": "10.11.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.12.0",
+    "node-gyp": "13.0.2",
+    "tsx": "^4.23.12",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "8.70.1",
+    "yaml": "2.9.1"
+  }
+}

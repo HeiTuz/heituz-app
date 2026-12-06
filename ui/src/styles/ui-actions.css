@@ -1,0 +1,4 @@
+/* P2a: the few rules the action primitives (ui/CommandPalette) need. App tokens only; no .astryx-* selectors (that is ui-astryx-adapt.css),
+   no border-radius (the theme gives radii), no colour literals. */
+.ui-command-item { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); width: 100%; min-width: 0; }
+.ui-command-item__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

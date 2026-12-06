@@ -1,0 +1,61 @@
+/* The create screen's own rules (plan v2 B3b): the head, the empty result and the "pick up where you left off" card, the base-image chips, the folded
+   "more" part of the form, the generate slot, and the phone's bar and prompt sheet. Class selectors and app tokens only. No radius or gradient is
+   declared here: those rows belong to the owned stylesheets and their shards (create-workspace.css). */
+
+/* ── The web-search switch: astryx draws its own field, so the old toggle-button frame (sidebar.css) does not wrap it ── */
+.web-search-toggle--label { padding: 0; border: 0; background: none; color: inherit; transition: none; }
+.web-search-toggle--label:hover { background: none; color: inherit; }
+
+/* ── Head ── */
+.create-workspace__header .page-header { align-items: center; flex-wrap: wrap; padding: var(--sp-3) 0; }
+.create-workspace__header .page-header__actions { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; }
+
+/* ── The result side before there is a result ── */
+.create-empty { margin: var(--sp-6) auto var(--sp-4); max-width: 560px; word-break: keep-all; }
+.create-recent { display: flex; align-items: center; gap: var(--sp-4); max-width: 720px; margin: 0 auto var(--sp-5); }
+.create-recent__picture { flex: none; width: 96px; height: 96px; object-fit: cover; background: var(--surface-3); }
+.create-recent__text { display: grid; justify-items: start; gap: var(--sp-2); min-width: 0; }
+.create-recent__title { margin: 0; font: 600 var(--fs-heading)/var(--lh-tight) var(--font); }
+.create-recent__body { margin: 0; color: var(--text-dim); font-size: var(--fs-small); line-height: var(--lh-body); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+/* ── What the next image starts from: the chips above the form ── */
+.create-basis { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-3); padding: 0; list-style: none; }
+.create-basis__item { min-width: 0; max-width: 100%; }
+/* On a phone the chip is a 44px row and its cross a 44px target (the kit draws the cross 16px, and its own press area is clipped by the chip). */
+@media (max-width: 800px) {
+  .create-basis__item > * { min-height: var(--touch-min); }
+  .create-basis__item button { width: var(--touch-min); height: var(--touch-min); margin-inline-end: calc(-1 * var(--sp-3)); }
+}
+.create-basis__thumb { display: block; width: 16px; height: 16px; object-fit: cover; }
+
+/* ── The form's folded part (before a first result) ── */
+.create-workspace__more { margin-top: var(--sp-3); }
+.create-workspace__readiness { margin-top: var(--sp-3); }
+
+/* ── The generate slot: a 36px button (the large control height); the cost line keeps a row of its own beside it ── */
+.create-workspace .generate-btn { min-height: var(--control-h-lg); padding-block: 0; font-size: var(--fs-body); }
+.generate-row--solo { grid-template-columns: minmax(0, 1fr); }
+.generate-row__cost { grid-column: 1 / -1; padding: 0 0 6px; }
+.generate-btn--entry { box-shadow: none; }
+.generate-row__reason--recheck { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.generate-row__reason--recheck p { margin: 0; }
+
+/* ── Phone: the bar under the result, and the sheet it opens ── */
+.create-bar {
+  position: sticky; bottom: calc(var(--mobile-nav-h) + var(--preview-banner-h, 0px)); z-index: 2;
+  display: grid; gap: var(--sp-2); padding: var(--sp-3) var(--sp-3);
+  border-top: 1px solid var(--hairline); background: var(--surface);
+}
+.create-bar__open { width: 100%; min-height: var(--touch-min); }
+.create-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding-bottom: var(--sp-2); }
+.create-sheet__title { margin: 0; font: 600 var(--fs-heading)/var(--lh-tight) var(--font); }
+.create-sheet__close { min-height: var(--touch-min); }
+/* In the sheet the form is the sheet's own content: no column, no divider; the footer (cost and generate) stays in view while the fields scroll under it. */
+.create-workspace__inputs--sheet { width: 100%; flex: none; border: 0; background: transparent; }
+.create-workspace__inputs--sheet .create-workspace__fields { overflow: visible; padding: 0 0 var(--sp-3); }
+.create-workspace__inputs--sheet .create-workspace__submit { position: sticky; bottom: 0; max-height: none; padding: var(--sp-3) 0 0; background: var(--surface); }
+
+@media (max-width: 800px) {
+  .create-recent { flex-direction: column; align-items: stretch; }
+  .create-recent__picture { width: 100%; height: auto; max-height: 220px; }
+}

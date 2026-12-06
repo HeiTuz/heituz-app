@@ -1,0 +1,17 @@
+/* The offline preview's notice on a phone. The toasts' place on a phone is not here: the astryx toast host says it (theme/toastHost.ts: above the tab bar
+   (--mobile-nav-h, nav-rail.css) and the preview strip (--preview-banner-h) below, and from the top on the create screen, whose generate button sticks to
+   the bottom, create-workspace.css). Loaded after toast-modal.css. */
+@media (max-width: 800px) {
+  /* The offline preview's notice (routes/offlinePreview.ts) is a fixed corner label on a desktop. Here it is a strip between the
+     page and the tab bar, and pages that stick something to the bottom stay above it by --preview-banner-h. The element's own
+     inline style sets the corner position, so the strip's overrides need !important. */
+  body:has(> .offline-preview-banner) { --preview-banner-h: 26px; }
+  .offline-preview-banner {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: var(--mobile-nav-h) !important;
+    box-sizing: border-box;
+    text-align: center;
+    z-index: 155 !important;
+  }
+}

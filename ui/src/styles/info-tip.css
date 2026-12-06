@@ -1,0 +1,18 @@
+/* InfoTip (controls/InfoTip.tsx): the (i) button and its panel are the astryx InfoTip (ui/overlay/InfoTip), drawn by the theme. What is left
+   is the line box that holds the button in a run of text. Other stylesheets address `.info-tip` to place it (node-polish.css), so the name stays.
+   There is no layer token here any more: the panel is in the top layer with every other overlay, which no stacking value can pass. */
+.info-tip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  vertical-align: middle;
+}
+/* The button (astryx's, 24px with the md icon) is the hit box; the negative margin keeps the line as tall as the 18px the (i) always took,
+   so the heading or label it sits beside does not grow. On a phone the button is 44px and ui-astryx-adapt.css gives it the margin that keeps the line at 18px (-13px at a 16px root); the two ranges
+   do not overlap, so neither rule depends on the order of the sheets. */
+@media (min-width: 681px) {
+  .info-tip .ui-info-tip > button { margin: -3px; }
+}
+/* TEMPORARY HOOK, to go when node-polish.css (B7) addresses the new button: that sheet coloured the old `.info-tip__button` on the node canvas's hint
+   (a dark scrim). The class is gone, so without this the (i) is dark grey on the scrim. The first selector is what B7 should take over. */
+.node-canvas__hint .info-tip .ui-info-tip > button { color: var(--on-scrim); }

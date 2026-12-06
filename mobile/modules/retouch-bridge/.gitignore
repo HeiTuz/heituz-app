@@ -1,0 +1,4 @@
+# Staged artifacts produced by scripts/prepare-staticlib.sh and prepare-staticlib-android.sh.
+lib/
+include/
+android/libs/

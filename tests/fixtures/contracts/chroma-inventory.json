@@ -1,0 +1,38 @@
+{
+  "ui/src/styles/functional-color.css": {
+    "count": 6,
+    "kind": "functional"
+  },
+  "ui/src/components/canvas-mode/retouch/HistogramView.tsx": {
+    "count": 3,
+    "kind": "functional"
+  },
+  "ui/src/hooks/canvasAnnotationHelpers.ts": {
+    "count": 9,
+    "kind": "user-content"
+  },
+  "ui/src/lib/canvas/annotationRenderer.ts": {
+    "count": 3,
+    "kind": "user-content"
+  },
+  "ui/src/lib/canvas/svgExport.ts": {
+    "count": 3,
+    "kind": "user-content"
+  },
+  "ui/src/styles/canvas-annotations.css": {
+    "count": 3,
+    "kind": "user-content"
+  },
+  "ui/src/lib/retouch/overlayDraw.ts": {
+    "count": 3,
+    "kind": "analysis-overlay"
+  },
+  "ui/src/components/assetgen/BackgroundPresetPicker.tsx": {
+    "count": 1,
+    "kind": "chroma-key"
+  },
+  "desktop/scripts/make-icons.mjs": {
+    "count": 2,
+    "kind": "app-icon"
+  }
+}

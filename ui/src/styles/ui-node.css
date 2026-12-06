@@ -1,0 +1,30 @@
+/* The workflow node's own surface (plan v2 B7b): the heading with its billing badge, the footer's one status, one main action and two menus.
+   Class selectors only, app tokens only. A status here is the StatusMark of the feedback kit (icon + words + line shape), so no rule below
+   colours text by state. The 44px phone targets for every button on a node are the rule in workflow-node.css (`.image-node button`). */
+
+/* Heading: the billing badge (who pays for a run) is the heading's own slot. */
+.image-node__billing { flex: 0 0 auto; display: inline-flex; align-items: center; }
+
+/* Footer: the status takes the line, the actions sit under it on the right; a narrow node wraps them. */
+.image-node__footer { align-items: center; }
+.image-node__status .ui-status-mark { max-width: 100%; min-width: 0; }
+.image-node__status .ui-status-mark__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* An error is read in full: touch has no tooltip for the rest of the sentence. */
+.image-node--error .image-node__status .ui-status-mark__label { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+
+/* The fix a blocked node offers on the spot: the sentence, then the button that does it. */
+.image-node__error-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); }
+.image-node__retry { flex: 0 0 auto; }
+
+.image-node__actions { align-items: center; }
+.image-node__menu-scope { display: inline-flex; }
+.image-node__generate { min-width: var(--touch-min); }
+
+/* The folded "defaults for new nodes" of the properties panel: its title reads like the section headings above it. */
+.node-inspector__defaults-title { font-size: var(--fs-body-lg); font-weight: 600; }
+
+/* The branch dialog's variants: one fieldset each, a select per choice (it keeps its own wrapper class, as the template picker does). */
+.node-branch-dialog fieldset { display: grid; gap: var(--sp-2); margin: 0; padding: var(--sp-3); }
+/* A variant is read whole: the list scrolls, a variant is never squeezed to fit the dialog's height (the template cards clip to their picture, the variants do not). */
+.node-branch-dialog .node-template-picker__sections { grid-auto-rows: max-content; }
+.node-branch-dialog .node-template-picker__card { overflow: visible; }

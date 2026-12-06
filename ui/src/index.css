@@ -1,0 +1,381 @@
+@layer reset, theme, base, app-base, astryx-base, astryx-theme, components, utilities;
+@import "tailwindcss";
+@import "./styles/jetbrains-mono.css";
+
+/* The three global rules (this reset, the control text below and the focus ring) live in the app-base layer, values unchanged.
+   Unlayered they would outrank every astryx component layer and flatten its padding and font; layered they still beat preflight
+   (base) and lose to every unlayered app rule, which they never competed with: no other class-less rule sets these properties. */
+@layer app-base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+:root {
+  --bg: #0b0b0b;
+  --surface: #141414;
+  --surface-2: #1d1d1d;
+  --surface-3: #272727;
+  --border: #272727;
+  --border-strong: #3e3e3e;
+  /* The two squares of the checkerboard drawn under a transparent picture; apart enough to be seen under a dark one, whichever theme. */
+  --checker-a: var(--surface-3);
+  --checker-b: var(--border-strong);
+  --text: #f4f4f4;
+  --text-dim: #b7b7b7;
+  --text-muted: #919191;
+  --text-faint: #565656;
+  --canvas-muted: #343434;
+  --accent: #f0f0f0;
+  --accent-bright: #fff;
+  --accent-soft: rgba(210, 210, 210, 0.1);
+  --accent-ink: #0b0b0b;
+  --accent-shadow: rgba(255, 255, 255, 0.1);
+  /* The focus ring is the ink: it holds 3:1 on every surface and on a photo it is told from the selection by its 2px gap (see :focus-visible). */
+  --focus-ring: var(--text);
+  --focus-ring-strong: var(--text);
+  --hairline: rgba(255, 255, 255, 0.16);
+  --hairline-soft: rgba(255, 255, 255, 0.04);
+  --control-bg: rgba(255, 255, 255, 0.03);
+  --control-hover: rgba(255, 255, 255, 0.08);
+  /* Foreground tint ladder: white in dark mode, ink in light mode. Use for
+     hover washes, hairlines, and subtle fills that must flip with the theme. */
+  --tint-02: rgba(255, 255, 255, 0.02);
+  --tint-03: rgba(255, 255, 255, 0.03);
+  --tint-04: rgba(255, 255, 255, 0.04);
+  --tint-05: rgba(255, 255, 255, 0.05);
+  --tint-06: rgba(255, 255, 255, 0.06);
+  --tint-08: rgba(255, 255, 255, 0.08);
+  --tint-10: rgba(255, 255, 255, 0.1);
+  --tint-12: rgba(255, 255, 255, 0.12);
+  --tint-14: rgba(255, 255, 255, 0.14);
+  --tint-16: rgba(255, 255, 255, 0.16);
+  --tint-18: rgba(255, 255, 255, 0.18);
+  --tint-20: rgba(255, 255, 255, 0.2);
+  --tint-26: rgba(255, 255, 255, 0.26);
+  --tint-32: rgba(255, 255, 255, 0.32);
+  --tint-50: rgba(255, 255, 255, 0.5);
+  --tint-72: rgba(255, 255, 255, 0.72);
+  --tint-78: rgba(255, 255, 255, 0.78);
+  --scrim: rgba(0, 0, 0, 0.6);
+  --scrim-strong: rgba(0, 0, 0, 0.78);
+  --caption-scrim: rgba(0, 0, 0, 0.85);
+  --chip-scrim: rgba(0, 0, 0, 0.75);
+  --on-scrim: #f7f7f7;
+  --shadow-soft: rgba(0, 0, 0, 0.4);
+  --shadow-strong: rgba(0, 0, 0, 0.5);
+  /* Radius scale (UI/UX round 2, wp2). Single source of truth: these eight
+     steps are defined here and nowhere else. No component or theme block may
+     redefine them, and no raw px border-radius may reappear —
+     tests/ui-radius-scale-contract.test.ts enforces both. */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-xl: 12px;
+  --r-2xl: 16px;
+  --r-3xl: 20px;
+  --r-pill: 999px;
+  --font: "JetBrains Mono", "Pretendard Variable", system-ui, monospace;
+  --font-display: "JetBrains Mono", "Pretendard Variable", system-ui, monospace;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+  /* Type scale (frontend cleanup 2026-10-14). Every UI text size is one of these steps; --mono stays for
+     machine values only (numbers, code, paths, keys, shortcuts). Display sizes (home hero, brand) are separate. */
+  --fs-caption: 0.6875rem;
+  --fs-small: 0.75rem;
+  --fs-body: 0.8125rem;
+  --fs-body-lg: 0.875rem;
+  --fs-heading-sm: 1rem;
+  --fs-heading: 1.125rem;
+  --fs-title: 1.25rem;
+  --fs-title-lg: 1.625rem;
+  --lh-tight: 1.3;
+  --lh-body: 1.45;
+  /* Spacing scale: gaps and paddings use these steps. */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  /* Shared control geometry: buttons, inputs, selects, tabs and chips. */
+  --control-h: 2rem;
+  --control-h-sm: 1.75rem;
+  --control-h-lg: 2.25rem;
+  --control-pad-x: 0.75rem;
+  /* Touch floor: a finger's size, not a text size. It follows the root font size upward (2.75rem) but stops at 44px when the root is
+     smaller. Used for every touch-target size and for offsets that clear a touch-sized box. */
+  --touch-min: max(44px, 2.75rem);
+  /* Typography rule (UI/UX round 2): --mono is reserved for MACHINE VALUES —
+     status chips, aspect ratios, resolutions, shortcuts, token counts, ids.
+     Human-language labels of any rank use --font. When a control mixes both
+     (segmented toggles), the OPTION VALUES may be mono but the row label is
+     kept on the label token; all three tokens now share JetBrains Mono. */
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-line: rgba(255, 255, 255, 0.1);
+  --paper: #161616;
+  --paper-edge: #1e1e1e;
+  --skeleton-shimmer: linear-gradient(90deg, var(--surface-2) 25%, color-mix(in srgb, var(--text) 10%, var(--surface-2)) 50%, var(--surface-2) 75%);
+  /* Canvas-mode stage surfaces: the stage keeps its own plate system so
+     floating chrome stays legible over arbitrary artwork in both themes. */
+  --canvas-stage-bg: #0d0d0d;
+  --canvas-dot: rgba(255, 255, 255, 0.18);
+  --canvas-topscrim: rgba(0, 0, 0, 0.7);
+  --canvas-plate: rgba(14, 14, 14, 0.97);
+  --canvas-plate-soft: rgba(14, 14, 14, 0.78);
+  --canvas-plate-strong: rgba(14, 14, 14, 0.92);
+  --canvas-plate-mid: rgba(14, 14, 14, 0.88);
+  color-scheme: dark;
+}
+
+/* Studio light theme: neutral paper surfaces, ink text, and a flipped
+   tint ladder so hover washes and hairlines read as ink instead of white.
+   Contrast targets: body text >= 4.5:1, muted text >= 4.5:1 on --bg. */
+:root[data-theme="light"] {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f3f3f3;
+  --surface-3: #e9e9e9;
+  --border: #dedede;
+  --border-strong: #a7a7a7;
+  --text: #252525;
+  --text-dim: #494949;
+  --text-muted: #666666;
+  --text-faint: #787878;
+  --canvas-muted: #c9c9c9;
+  --accent: #252525;
+  --accent-bright: #000;
+  --accent-soft: rgba(40, 40, 40, 0.08);
+  --accent-ink: #ffffff;
+  --accent-shadow: rgba(15, 15, 15, 0.12);
+  --hairline: #d8d8d8;
+  --hairline-soft: #e6e6e6;
+  --control-bg: #f4f4f4;
+  --control-hover: #ebebeb;
+  --tint-02: rgba(21, 21, 21, 0.02);
+  --tint-03: rgba(21, 21, 21, 0.03);
+  --tint-04: rgba(21, 21, 21, 0.04);
+  --tint-05: rgba(21, 21, 21, 0.05);
+  --tint-06: rgba(21, 21, 21, 0.06);
+  --tint-08: rgba(21, 21, 21, 0.08);
+  --tint-10: rgba(21, 21, 21, 0.1);
+  --tint-12: rgba(21, 21, 21, 0.12);
+  --tint-14: rgba(21, 21, 21, 0.14);
+  --tint-16: rgba(21, 21, 21, 0.16);
+  --tint-18: rgba(21, 21, 21, 0.18);
+  --tint-20: rgba(21, 21, 21, 0.2);
+  --tint-26: rgba(21, 21, 21, 0.26);
+  --tint-32: rgba(21, 21, 21, 0.32);
+  --tint-50: rgba(21, 21, 21, 0.5);
+  --tint-72: rgba(21, 21, 21, 0.72);
+  --tint-78: rgba(21, 21, 21, 0.78);
+  --scrim: rgba(20, 20, 20, 0.45);
+  --scrim-strong: rgba(20, 20, 20, 0.62);
+  --caption-scrim: rgba(20, 20, 20, 0.78);
+  --chip-scrim: rgba(20, 20, 20, 0.68);
+  --on-scrim: #ffffff;
+  --shadow-soft: rgba(31, 31, 31, 0.16);
+  --shadow-strong: rgba(31, 31, 31, 0.24);
+  --glass: rgba(21, 21, 21, 0.04);
+  --glass-line: #dedede;
+  --paper: #ffffff;
+  --paper-edge: #fafafa;
+  --canvas-stage-bg: #e9e9e9;
+  --canvas-dot: rgba(0, 0, 0, 0.12);
+  --canvas-topscrim: rgba(242, 242, 242, 0.85);
+  --canvas-plate: rgba(250, 250, 250, 0.97);
+  --canvas-plate-soft: rgba(250, 250, 250, 0.8);
+  --canvas-plate-strong: rgba(250, 250, 250, 0.92);
+  --canvas-plate-mid: rgba(250, 250, 250, 0.88);
+  color-scheme: light;
+}
+
+/* Site-texture layers: corner glow + film-grain noise (behind all content).
+   Opaque surfaces (panels, viewers, canvas) naturally cover them, so media
+   review areas stay clean. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.04), transparent 34%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+}
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shared control text (frontend cleanup 2026-10-14): every control starts from the body face at the body step.
+   Component rules may change size or weight; machine values opt into --mono explicitly. */
+@layer app-base {
+  button,
+  input,
+  select,
+  textarea,
+  summary {
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    letter-spacing: normal;
+  }
+}
+fieldset > legend {
+  padding: 0 var(--sp-1);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+:root[data-theme="light"] body::before,
+:root[data-theme="light"] body::after { display: none; }
+
+/* astryx prose neutralisation. The astryx theme paints bare h1-h6, p, small, code and pre through @scope in its `reset` layer, and
+   the theme root sits on <html>, so that reaches the whole app. Measured on nine screens plus a fixture, the properties that
+   actually changed were line-height (all ten tags), color (h1-h6, p, small) and font-size (p); font-family and font-weight are
+   listed too because they match today only by the theme mapping both to the same app tokens. This layer sits above `reset` and
+   below every astryx component layer, so astryx components keep their own sizes while bare app elements inherit as before. */
+@layer app-base {
+  :where(h1, h2, h3, h4, h5, h6, p, small, code, pre) { line-height: inherit; }
+  :where(h1, h2, h3, h4, h5, h6, p, small) { color: inherit; }
+  :where(h1, h2, h3, h4, h5, h6, p) { font-family: inherit; }
+  :where(p, small) { font-weight: inherit; }
+  :where(p) { font-size: inherit; }
+}
+
+/* Phase 020: unified keyboard focus ring (site :focus-visible grammar). */
+@layer app-base {
+  :focus-visible {
+    outline: 2px solid var(--focus-ring-strong);
+    outline-offset: 2px;
+    /* The 2px gap between the element and the ring is the page colour, so the ink ring reads on a photo as well as on a surface. */
+    box-shadow: 0 0 0 2px var(--bg);
+    border-radius: var(--r-xs);
+  }
+}
+
+/* Global reduced-motion safety net (WP2). Individual stylesheets still declare their
+   own, more specific rules; this only catches surfaces that forget to.
+
+   Generation spinners are exempt via [data-motion-essential]: they carry state, not
+   decoration. Freezing them would make "running" and "stalled" look identical. Those
+   elements must also expose a textual status so motion is never the only signal. */
+@media (prefers-reduced-motion: reduce) {
+  *:not([data-motion-essential]):not([data-motion-essential] *),
+  *:not([data-motion-essential]):not([data-motion-essential] *)::before,
+  *:not([data-motion-essential]):not([data-motion-essential] *)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@import "./styles/themes.css";
+@import "./styles/state-tokens.css";
+@import "./styles/state-marks.css";
+@import "./styles/functional-color.css";
+@import "./styles/controls.css";
+@import "./styles/nav-rail.css";
+@import "./styles/sidebar.css";
+@import "./styles/form-controls.css";
+@import "./styles/hold.css";
+@import "./styles/run-plan-dialog.css";
+@import "./styles/form-run.css";
+@import "./styles/result-restore.css";
+@import "./styles/capability-facts.css";
+@import "./styles/info-tip.css";
+@import "./styles/canvas-viewer.css";
+@import "./styles/canvas-accordion.css";
+@import "./styles/right-panel.css";
+@import "./styles/control-shapes.css";
+@import "./styles/progress-composer.css";
+@import "./styles/gallery-modal.css";
+@import "./styles/provider-controls.css";
+@import "./styles/provenance-chip.css";
+@import "./styles/element-mention.css";
+@import "./styles/toast-modal.css";
+@import "./styles/toast-mobile.css";
+@import "./styles/onboarding.css";
+@import "./styles/responsive-layout.css";
+@import "./styles/responsive-mobile.css";
+@import "./styles/node-workspace.css";
+@import "./styles/node-polish.css";
+@import "./styles/node-canvas-extras.css";
+@import "./styles/template-setup.css";
+@import "./styles/node-image-preview.css";
+@import "./styles/dirty-badge.css";
+@import "./styles/port-shapes.css";
+@import "./styles/prompt-library-core.css";
+@import "./styles/prompt-library-detail.css";
+@import "./styles/prompt-library-extras.css";
+@import "./styles/top-strip.css";
+@import "./styles/node-studio-shell.css";
+@import "./styles/settings-finish.css";
+
+.node-studio-empty-overlay { position: absolute; z-index: 4; inset: 0; display: grid; place-items: safe center; padding: 72px var(--sp-4) var(--sp-6); overflow-y: auto; pointer-events: none; }
+.node-studio-empty-overlay > * { pointer-events: auto; }
+.node-studio-toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-1); max-width: calc(100% - 24px); margin: var(--sp-3) !important; position: relative; z-index: 11; }
+.node-studio-toolbar button, .node-element-tray button { min-height: var(--control-h); padding: 0 var(--control-pad-x); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); color: var(--text); font-size: var(--fs-body); font-weight: 500; white-space: nowrap; cursor: pointer; }
+.node-studio-toolbar button.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.node-studio-toolbar select { min-height: var(--control-h); max-width: 180px; }
+.node-studio-toolbar button:disabled, .node-element-tray button:disabled { cursor: not-allowed; opacity: .5; }
+.node-studio-element-panel { width: 230px; margin-top: 60px !important; }
+.node-element-tray { max-height: min(380px, calc(100vh - 200px)); overflow: auto; padding: 10px; border: 1px solid var(--border); border-radius: var(--r-xl); background: var(--surface); backdrop-filter: blur(10px); color: var(--text); box-shadow: 0 10px 30px var(--shadow-soft); }
+.node-element-tray header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-2); }.node-element-tray header span, .node-element-tray p { color: var(--text-muted); font-size: var(--fs-caption); }
+.node-element-tray__list { display: grid; gap: 7px; }.node-element-tray__item { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 7px; align-items: center; padding: 6px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-caption); }.node-element-tray__item img, .node-element-tray__placeholder { width: 34px; height: 34px; border-radius: var(--r-sm); background: var(--surface-3); object-fit: cover; }.node-element-tray__item > span:not(.node-element-tray__placeholder) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }.node-element-tray__item button { grid-column: 1 / -1; width: 100%; }
+.node-studio-dialog-backdrop { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; padding: var(--sp-4); background: color-mix(in srgb, #070707 72%, transparent); }
+.node-studio-dialog-backdrop fieldset { display: grid; gap: var(--sp-2); margin: 0; padding: var(--sp-3); }.node-studio-dialog-backdrop select { width: 100%; padding: 9px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); }
+.node-studio-status { position: absolute; z-index: 5; inset-inline: 50%; bottom: 18px; width: max-content; max-width: calc(100% - 32px); transform: translateX(-50%); color: var(--text-muted); font-size: var(--fs-small); pointer-events: none; }
+@media (max-width: 680px) { .node-studio-element-panel { width: calc(100% - 24px); margin-top: 86px !important; }.node-element-tray { max-height: 118px; }.node-element-tray__list { display: flex; overflow-x: auto; }.node-element-tray__item { flex: 0 0 150px; }.node-studio-toolbar { max-width: calc(100vw - 100px); }.node-studio-empty-overlay { align-items: start; padding-top: 250px; overflow-y: auto; }.node-studio-dialog-backdrop { align-items: end; padding: 10px; }.node-studio-dialog-backdrop .node-template-picker { max-height: calc(100dvh - 20px); } }
+
+@media (min-width: 681px) {
+  .node-canvas .node-batch-bar.react-flow__panel.top.center {
+    top: 64px;
+    left: 15px;
+    right: 15px;
+    margin: 0;
+    transform: none;
+    max-width: none;
+    overflow-x: auto;
+  }
+  .node-canvas:has(.node-batch-bar) .node-studio-element-panel { margin-top: 128px !important; }
+  .node-canvas:has(.node-batch-bar) .node-canvas__add-root { display: none; }
+}
+
+@media (max-width: 680px) {
+  .node-studio-toolbar {
+    position: absolute;
+    inset: 12px 12px auto;
+    margin: 0;
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .node-studio-toolbar button { min-height: var(--touch-min); }
+  .node-canvas .node-batch-bar.react-flow__panel.top.center {
+    top: 112px;
+    left: 12px;
+    right: 12px;
+    margin: 0;
+    transform: none;
+    max-width: none;
+    overflow-x: auto;
+  }
+  .node-studio-element-panel { margin-top: 170px !important; }
+  /* The same Add image action is already reachable in the toolbar. */
+  .node-canvas__add-root { display: none; }
+}

@@ -1,0 +1,169 @@
+# Two-package layout: this directory is the dev package (Electron toolchain),
+# the repository root is the app package (server + production node_modules).
+# Build:  npm run prepare:app && npm run dist   (from desktop/)
+appId: com.heituz.desktop
+productName: HeiTuz
+copyright: Copyright © 2026 HeiTuz
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+
+directories:
+  app: ..
+  buildResources: build
+  output: dist
+
+extraMetadata:
+  main: desktop/main.mjs
+  # Electron on Linux uses this as the window's app_id / WM_CLASS, and electron-builder writes it (without .desktop)
+  # as StartupWMClass. It matches linux.executableName, which names the installed .desktop file, so the desktop
+  # links running windows to that entry.
+  desktopName: heituz-desktop.desktop
+  imggen2:
+    distribution: product
+
+# npmRebuild runs @electron/rebuild over the app's native modules. It does not make the better-sqlite3 binary the app
+# loads: better-sqlite3 is a Node-API addon (ABI-stable across Node and Electron) whose lib/binding.js loads
+# prebuilds/<platform>-<arch>.node from the package, and its binding.gyp compiles nothing while `node lib/binding.js`
+# finds a prebuild on the build machine. Native binaries for the target platform come from node_modules as installed;
+# build/verify-native-binaries.mjs (afterPack) fails a package that lacks them.
+npmRebuild: true
+nodeGypRebuild: false
+buildDependenciesFromSource: false
+# The server runs as a plain Node child process (ELECTRON_RUN_AS_NODE) with a
+# real cwd and ESM imports, so the app tree must stay on disk, not in an asar.
+asar: false
+
+files:
+  - package.json
+  - LICENSE
+  - THIRD_PARTY_NOTICES.md
+  - server.js
+  - config.js
+  - bin/**/*.js
+  - lib/**/*.js
+  - "!lib/mpw/dev/**"
+  - "!lib/dev/liveProbeBuild.js"
+  - routes/**/*.js
+  - shared/**/*.js
+  - ui/dist/**
+  - assets/brand/mark.svg
+  # The MPW payload (pinned by lib/mpw/pinned.ts, written by scripts/sync-mpw.mjs). The Claude lane hands the CLI this
+  # directory with --plugin-dir, so it ships as loose files like the rest of the app (asar: false). Dot directories
+  # (.claude-plugin, .codex-plugin) are part of it; electron-builder matches with dot: true.
+  - resources/mpw/**
+  - desktop/main.mjs
+  - desktop/preload.cjs
+  - desktop/lib/**
+  - desktop/mcp-proxy/**
+  - desktop/pages/**
+  # lib/icons.mjs regenerates missing icons at boot via this script; its only artwork input is
+  # assets/brand/mark.svg (shipped above).
+  - desktop/scripts/make-icons.mjs
+  - desktop/build/icon.png
+  - desktop/build/tray*.png
+  - desktop/build/*.ico
+  - "!desktop/node_modules"
+  - "!desktop/dist"
+  - "!ui/node_modules"
+  - "!**/*.ts"
+  - "!**/*.map"
+  - "!**/*.tsbuildinfo"
+  - "!node_modules/typescript/**"
+  - "!node_modules/tsx/**"
+  - "!node_modules/node-gyp/**"
+  - "!node_modules/@types/**"
+
+# Generates the gitignored app/tray icons before packaging so every build path
+# (npm run dist, npx electron-builder, CI) ships a real icon set.
+beforeBuild: build/ensure-icons.mjs
+
+# Runs before electron-builder signs the bundle, awaiting its imported keychain
+# before resolving the sidecar identity. With asar:false the whole
+# production node_modules tree ships as loose files, and electron-builder does
+# not sign Mach-O binaries it did not place there. Seven of them have no file
+# extension (codex, rg, zsh, macos-trash, esbuild), so notarization rejects the
+# upload unless they are signed here first.
+# after-pack.mjs first fails the build if any production dependency is absent from the
+# packaged node_modules, the product marker is missing, or the target platform's native binaries are absent
+# (verify-native-binaries.mjs), then runs sign-extra-binaries.mjs.
+afterPack: build/after-pack.mjs
+
+# No `publish` block and no updater channel: the app never checks for, downloads or installs
+# updates until HeiTuz has its own release channel (desktop/lib/updater.mjs is disabled too).
+
+# Notices for bundled third-party code (upstream MIT licence text) ship next to the app.
+extraResources:
+  - from: ../THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
+  - from: ../LICENSE
+    to: LICENSE
+
+mac:
+  category: public.app-category.graphics-design
+  icon: build/icon.png
+  target:
+    - target: dmg
+      arch: [arm64]
+    - target: zip
+      arch: [arm64]
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  # Distribution is Apple Silicon only for now; re-adding x64 here is what widens
+  # both packaging and verification, since the verifier derives its architecture
+  # list from this target set.
+  #
+  # PR previews explicitly disable signing/notarization. Trusted CI requires
+  # forceCodeSigning, distribution signing and notarization, then verifies every
+  # declared architecture installer. Local builds retain the explicit notarize opt-in.
+  # Required CI signing inputs:
+  #   CSC_LINK, CSC_KEY_PASSWORD (Developer ID Application .p12)
+  #   APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID  (notarytool)
+  notarize: false
+  extendInfo:
+    LSUIElement: false
+    NSCameraUsageDescription: HeiTuz does not use the camera.
+
+dmg:
+  contents:
+    - { x: 130, y: 220 }
+    - { x: 410, y: 220, type: link, path: /Applications }
+
+win:
+  icon: build/icon.ico
+  # One NSIS installer per architecture; the release publishes x64 and arm64
+  # installers and a merged latest.yml that lets electron-updater pick its own
+  # arch. No zip: every shipped Windows package is an NSIS install, which is
+  # what the in-app updater assumes.
+  #
+  # No arch list: a configured `arch:` overrides the --x64/--arm64 flag, which
+  # is how each CI matrix leg pins the architecture of the runner it is on.
+  target:
+    - nsis
+  # Authenticode signing: set WIN_CSC_LINK / WIN_CSC_KEY_PASSWORD in CI. When
+  # they are absent the build ships unsigned and the release notes say so.
+
+nsis:
+  # A multi-arch build must still produce HeiTuz-<v>-win-<arch>.exe per arch;
+  # a combined "all architectures" installer would not match the release
+  # asset contract the download page expects.
+  buildUniversalInstaller: false
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: HeiTuz
+  deleteAppDataOnUninstall: false
+
+linux:
+  # Without it electron-builder uses the root package name, heituz: the deb would install /usr/bin/heituz (a link to
+  # the Electron binary) over the heituz CLI. It also names the .desktop file and the hicolor icon (Icon=).
+  executableName: heituz-desktop
+  icon: build/icon.png
+  category: Graphics
+  synopsis: Local-first visual generation studio
+  maintainer: HeiTuz
+  # No arch list, same reason as win: each CI leg passes --x64 or --arm64.
+  target:
+    - AppImage
+    - deb
+    - tar.gz

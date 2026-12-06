@@ -1,0 +1,18 @@
+.node-inspector { display: grid; gap: var(--sp-4); min-width: 0; }
+.node-inspector section { display: grid; gap: var(--sp-3); min-width: 0; }
+.node-inspector h3 { margin: 0; font-size: var(--fs-body-lg); }
+.node-inspector p { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
+.node-inspector__prompt { display: grid; gap: var(--sp-2); }
+.node-inspector textarea { width: 100%; min-height: 80px; resize: vertical; }
+/* The layers node's settings drawn in the inspector: one column that fits the panel, in the same field look and the same small-capitals labels as the inspector's other controls. */
+.node-inspector .layers-node__options { grid-template-columns: minmax(0, 1fr); }
+.node-inspector .layers-node__options > label:not(.layers-node__toggle) { font-weight: 500; text-transform: uppercase; }
+.node-inspector .layers-node__options :is(textarea, select, input[type="number"]) { padding: 5px var(--sp-2); border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--control-bg); color: var(--text); font: inherit; font-size: var(--fs-small); line-height: var(--lh-tight); text-transform: none; }
+.node-inspector .layers-node__options label.layers-node__toggle { font-size: var(--fs-small); }
+.node-inspector .layers-node__options small { overflow-wrap: anywhere; }
+.app[data-ui-mode="node"] .right-panel-body { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; min-height: 0; }
+.app[data-ui-mode="node"] .right-panel-body > [role="tabpanel"] { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.app[data-ui-mode="node"] .right-panel-tabs { min-width: 0; }
+@media (max-width: 800px) {
+  .node-inspector select, .node-inspector button, .node-inspector .layers-node__options label.layers-node__toggle { min-height: var(--touch-min); }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "file": "index.css",
+    "count": 1,
+    "category": "state",
+    "note": "--skeleton-shimmer definition"
+  },
+  {
+    "file": "index.css",
+    "count": 1,
+    "category": "decorative",
+    "note": "body::before tint"
+  }
+]

@@ -1,0 +1,86 @@
+/* Settings > Desktop app: the rows that used to live in the native settings window. */
+
+.desktop-settings__field {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.kakaotalk-settings,
+.kakaotalk-settings__setup {
+  display: grid;
+  gap: var(--sp-2);
+  width: 100%;
+  min-width: 0;
+}
+.kakaotalk-settings p { margin: 0; overflow-wrap: anywhere; }
+.settings-row:has(.kakaotalk-settings) p { word-break: keep-all; overflow-wrap: anywhere; }
+.kakaotalk-settings code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.kakaotalk-settings > .settings-btn { justify-self: start; }
+
+/* The field's box (a ui/TextInput or ui/Select) draws its own border, height and focus ring; this only sets how wide it is. */
+.desktop-settings__input {
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--r-lg);
+}
+
+.desktop-settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.settings-row__control > .desktop-settings__actions {
+  width: auto;
+}
+
+.desktop-settings__detail {
+  overflow-wrap: anywhere;
+}
+
+.desktop-settings__value-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.desktop-settings__value {
+  flex: 1 1 14em;
+  min-width: 0;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  user-select: text;
+}
+
+.settings-row p.desktop-settings__note {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
+/* Saved values wait for a server restart (a restart question was cancelled, or the change has not been applied yet). */
+.desktop-settings__pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-md);
+  font-size: var(--fs-small);
+}
+
+.desktop-settings__info {
+  margin: var(--sp-2) 2px 0;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+  overflow-wrap: anywhere;
+}

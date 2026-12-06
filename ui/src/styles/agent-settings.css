@@ -1,0 +1,62 @@
+/* The settings (account, quality, ratio, web search; their frame is the popover's or the sheet's, see ui-agent.css) and the count chips beside the composer. */
+
+.agent-settings__fields {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+/* The summary keeps its disclosure marker: it is what says there is more behind it. */
+.agent-settings__advanced summary {
+  padding: var(--sp-1) 0;
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.agent-settings__advanced[open] summary {
+  margin-bottom: var(--sp-2);
+}
+
+.agent-settings__note {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+}
+
+.agent-count-chips {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.agent-count-chips__label {
+  margin-right: 2px;
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+/* The account is not connected: the way to connect it stands where the composer would be. */
+.agent-composer--locked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  color: var(--text);
+  font-size: var(--fs-body);
+}
+
+.agent-composer--locked button {
+  flex: 0 0 auto;
+  min-height: var(--control-h-lg);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

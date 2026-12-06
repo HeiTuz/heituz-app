@@ -1,0 +1,29 @@
+/* Shared control geometry, imported after every file that draws these controls so that
+   the height rule and the phone touch rule live in one place. Screen-specific selectors
+   (two or more classes) keep their own sizes and add their own phone rules beside them. */
+
+/* ---- Height: --control-h for single controls, --control-h-sm for dense rows.
+   :where() keeps the default at zero specificity so a component's own taller height
+   (the labelled search toggle's 36px, say) is not flattened by it. ---- */
+:where(.ctl-select__trigger, .action-btn, .settings-action-btn) {
+  min-height: var(--control-h);
+}
+:where(.option-btn) {
+  min-height: var(--control-h-sm);
+}
+
+/* ---- Phone: every control drawn here is a 44px touch target; settings buttons fill the row.
+   The switch, toggle button and segmented control are astryx's now; their phone rule is in ui-astryx-adapt.css. ---- */
+@media (max-width: 680px) {
+  .ctl-select__trigger,
+  .action-btn,
+  .settings-action-btn,
+  .option-btn,
+  .ctl-duration__head .option-btn.ctl-duration__auto {
+    min-height: var(--touch-min);
+  }
+  .settings-action-btn {
+    width: 100%;
+  }
+}
+.output-compression-control input { width: 100%; min-height: var(--control-h-lg); accent-color: var(--accent); }

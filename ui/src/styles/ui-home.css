@@ -1,0 +1,43 @@
+/* B5 home: the head (a phone puts its account chip there), the account and credit card, and the four cards of "what would you like to do?".
+   App tokens only. The chip keeps its 44px press targets (ui-shell.css); in the head it needs no shadow because it is not floating over anything. */
+.home-studio__head { padding-top: 0; }
+/* The head's title leads the section headings (18px) the frozen ladder gives every h2 of the home screen. */
+.home-studio__head .page-header__title { font-size: var(--fs-title-lg); line-height: var(--lh-tight); }
+.home-studio__head .page-header__actions .shell-chip--account { box-shadow: none; }
+
+/* The account and credit card: what is connected, and the balance as a button that opens the credit block of the settings. */
+.home-account { margin-top: var(--sp-2); }
+.home-account__card { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.home-connect[data-account-state="creditsOnly"] { flex-wrap: wrap; }
+
+/* "What would you like to do?": Create runs the full width, the other three ways are cards of one size under it. */
+.home-what { margin-top: var(--sp-6); }
+.home-what > h2 { margin: 0 0 var(--sp-4); }
+.home-what__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+.home-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-3); min-height: 148px; text-align: start; }
+.home-card--create { grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 0; }
+.home-card__icon { display: inline-grid; flex: none; place-items: center; color: var(--text-dim); }
+.home-card__text { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; flex: 1 1 auto; }
+.home-card__title { color: var(--text); font-size: var(--fs-body-lg); line-height: var(--lh-tight); word-break: keep-all; }
+.home-card__body { color: var(--text-muted); font-size: var(--fs-body); line-height: var(--lh-body); word-break: keep-all; }
+.home-card__badge { margin-top: auto; }
+.home-card--create .home-card__badge { margin-top: 0; }
+/* The first move once an account is connected: a heavier edge and a larger title. Shape, not colour, says which one it is. */
+.home-card.is-primary { border: 2px solid var(--text); }
+.home-card.is-primary .home-card__title { font-size: var(--fs-title); }
+
+/* Asset generation is not on the rail: a quiet link under the cards. */
+.home-what__more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); margin: var(--sp-3) 0 0; }
+.home-what__asset-hint { color: var(--text-muted); font-size: var(--fs-small); }
+
+@media (max-width: 800px) {
+  .home-what__grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  .home-card { flex-direction: row; align-items: center; min-height: 0; }
+  .home-card__badge, .home-card--create .home-card__badge { margin-top: 0; flex: none; }
+  .home-what__asset-link { min-height: var(--touch-min); }
+}
+
+/* Phone: the buttons of the account and credit card, the connect card and the waiting-requests card are 44px targets. */
+@media (max-width: 800px) {
+  .home-connect__action, .home-account-balance, .home-attention__all { min-height: var(--touch-min); }
+}

@@ -1,0 +1,16 @@
+/* The layers node (Seedream 5.5 layer decomposition): its settings. The list of its result files is split-node.css's. */
+.layers-node { display: grid; gap: var(--sp-2); }
+/* minmax(0, 1fr): a long option text (the size select) shrinks inside its column instead of widening the node past its 280px card. */
+.layers-node__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.layers-node__options label { display: grid; align-content: start; gap: var(--sp-1); min-width: 0; font-size: var(--fs-caption); color: var(--text-muted); }
+.layers-node__options :is(select, textarea, input[type="number"]) { width: 100%; min-width: 0; box-sizing: border-box; align-self: start; }
+.layers-node__options select, .layers-node__options input[type="number"] { min-height: var(--touch-min); }
+.layers-node__options textarea { min-height: 56px; resize: vertical; }
+.layers-node__wide { grid-column: 1 / -1; }
+/* While the request is open the settings cannot be changed: they read as dimmed, not as live fields. */
+.layers-node__options :is(select, textarea, input):disabled { opacity: .6; cursor: not-allowed; }
+.layers-node__options label.layers-node__toggle { display: flex; align-items: center; gap: var(--sp-2); color: var(--text); }
+.layers-node__options label.layers-node__toggle:has(input:disabled) { color: var(--text-muted); }
+.layers-node__toggle input { min-height: 0; margin: 0; accent-color: var(--accent); }
+.layers-node__result { display: grid; gap: var(--sp-2); }
+@media (min-width: 801px) { .layers-node__options select, .layers-node__options input[type="number"] { min-height: var(--control-h-sm); } }

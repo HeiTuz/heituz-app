@@ -1,0 +1,83 @@
+/* Pre-flight checklist panel for a loaded template (TemplateSetupPanel.tsx). The block and its buttons take their surface, border
+   and corners from the shared .mpw-blocked notice and .action-btn classes, so nothing here declares a radius. */
+.template-setup-panel {
+  width: min(320px, calc(100vw - 32px));
+  color: var(--text);
+  font-size: var(--fs-small);
+}
+
+/* Clears the tab column, and the open panel beside it. */
+.node-canvas .template-setup-panel.react-flow__panel { margin-left: 59px; }
+.node-canvas:has(.node-studio-sidebar[data-open]) .template-setup-panel.react-flow__panel { margin-left: 359px; }
+
+.template-setup-panel > .mpw-blocked {
+  margin: 0;
+  box-shadow: 0 8px 24px var(--shadow-soft);
+}
+
+.template-setup-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.template-setup-panel h2 {
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 650;
+}
+
+.template-setup-panel header .action-btn {
+  min-width: var(--control-h-sm);
+  min-height: var(--control-h-sm);
+  padding: 0 var(--sp-2);
+}
+
+.template-setup-panel .mpw-blocked > p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
+.template-setup-panel ul {
+  display: grid;
+  gap: var(--sp-1);
+  max-height: 40vh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+
+.template-setup-panel li .action-btn {
+  display: block;
+  width: 100%;
+  padding: var(--sp-1) var(--sp-2);
+  text-align: left;
+}
+
+.template-setup-panel li .action-btn strong {
+  font-weight: 650;
+}
+
+@media (max-width: 680px) {
+  /* Under the tab strip and the run bar, which take the top of the phone canvas. --tp-top is where the panel starts; the panel stops 16px above the bottom toggle row
+     (touch-min tall, 15px in from the canvas edge like every react-flow panel), scrolls inside that, and paints over the zoom controls so its buttons stay reachable on a short phone. */
+  .node-canvas .template-setup-panel.react-flow__panel {
+    --tp-top: 196px;
+    top: var(--tp-top);
+    max-height: calc(100% - var(--tp-top) - var(--touch-min) - 15px - var(--sp-4));
+    overflow-y: auto;
+    z-index: 6;
+    width: calc(100% - 24px);
+    margin: 0 var(--sp-3);
+  }
+  .node-canvas:has(.node-run-bar__status) .template-setup-panel.react-flow__panel { --tp-top: 220px; }
+  /* Choosing an entry selects its node, and the selection toolbox takes the row above the panel: the panel starts 8px under the toolbox, where ToolbarClamp measured its bottom
+     (250px = the 196px corner and the 54px toolbox, only until the first measure). */
+  .node-canvas:has(.node-selection-toolbox) .template-setup-panel.react-flow__panel { --tp-top: calc(var(--node-toolbox-bottom, 250px) + var(--sp-2)); }
+  .template-setup-panel header .action-btn { min-width: var(--touch-min); min-height: var(--touch-min); }
+  .template-setup-panel li .action-btn { min-height: var(--touch-min); }
+  .template-setup-panel ul { max-height: 24vh; }
+}

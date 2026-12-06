@@ -1,0 +1,189 @@
+.canvas-mode-topbar__stack {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.canvas-mode-topbar__shortcuts {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  font-weight: 650;
+}
+
+.canvas-viewport-minimap {
+  position: absolute;
+  right: 18px;
+  bottom: 78px;
+  z-index: 8;
+  width: 118px;
+  height: 86px;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--minimap-border, var(--tint-18));
+  border-radius: var(--r-md);
+  background: var(--minimap-bg, var(--canvas-plate-strong));
+  box-shadow: 0 16px 34px var(--shadow-strong);
+  cursor: pointer;
+}
+
+.canvas-viewport-minimap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.74;
+}
+
+.canvas-viewport-minimap__window {
+  position: absolute;
+  border: 2px solid var(--text);
+  background: color-mix(in srgb, var(--state-info) 12%, transparent);
+  box-shadow: 0 0 0 999px var(--minimap-mask, rgba(10, 10, 10, 0.58));
+  transform: translate(-50%, -50%);
+}
+
+.canvas-tool-picker {
+  display: inline-flex;
+}
+
+.canvas-background-cleanup-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.canvas-annotation-frame--cleanup-picking {
+  cursor: crosshair !important;
+}
+
+.canvas-annotation-frame--cleanup-mask {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--state-info) 26%, transparent);
+}
+
+.canvas-toolbar__zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 var(--sp-1);
+  border-left: 1px solid var(--border);
+}
+
+.canvas-toolbar__zoom-value {
+  min-width: 52px;
+  font-size: var(--fs-caption);
+}
+
+.canvas-toolbar__cleanup {
+  position: relative;
+  display: inline-flex;
+}
+
+.canvas-toolbar__cleanup-panel {
+  position: absolute;
+  right: 0;
+  bottom: 48px;
+  width: 278px;
+  padding: 10px;
+  border: 1px solid var(--tint-14);
+  border-radius: var(--r-md);
+  background: var(--canvas-plate);
+  box-shadow: 0 16px 36px var(--shadow-strong);
+  color: var(--text);
+  backdrop-filter: blur(14px);
+}
+
+.canvas-toolbar__cleanup-row,
+.canvas-toolbar__cleanup-actions,
+.canvas-toolbar__cleanup-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.canvas-toolbar__cleanup-row {
+  justify-content: space-between;
+  margin-bottom: var(--sp-2);
+}
+
+.canvas-toolbar__cleanup-title {
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.canvas-toolbar__cleanup-meta,
+.canvas-toolbar__cleanup-status {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+.canvas-toolbar__cleanup-slider {
+  margin-bottom: 9px;
+}
+
+.canvas-toolbar__cleanup-slider span,
+.canvas-toolbar__cleanup-slider output {
+  min-width: 34px;
+  font-size: var(--fs-caption);
+  font-weight: 650;
+  color: var(--text-dim);
+}
+
+.canvas-toolbar__cleanup-slider input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--state-info);
+}
+
+.canvas-toolbar__cleanup-actions {
+  margin-top: 7px;
+}
+
+.canvas-toolbar__cleanup-status {
+  margin-top: var(--sp-2);
+}
+
+.canvas-toolbar__cleanup-status--active {
+  color: var(--state-info-text);
+}
+
+.canvas-cleanup-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.canvas-cleanup-overlay__stroke {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.74;
+}
+
+.canvas-cleanup-overlay__stroke--remove {
+  stroke: var(--fx-cleanup-remove);
+}
+
+.canvas-cleanup-overlay__stroke--preserve {
+  stroke: var(--fx-cleanup-preserve);
+}
+
+.canvas-cleanup-cursor {
+  fill: var(--tint-05);
+  stroke: var(--text);
+  stroke-width: 1.4;
+  pointer-events: none;
+}
+
+/* wp6: 44px hit area */
+.canvas-toolbar__zoom-button { position: relative; }
+.canvas-toolbar__zoom-button::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: var(--touch-min); height: var(--touch-min); transform: translate(-50%, -50%); }

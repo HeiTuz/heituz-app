@@ -1,0 +1,115 @@
+/* The model picker and the create form's option chips (plan v2 B3a). Class selectors and app tokens only; the astryx-drawn parts keep astryx's look.
+   A list row is drawn the same in both sections ("my account", "credit models"): the same four slots in the same order, so a credit row is not larger
+   than an account row (invariant I6). A line that could wrap is one line with an ellipsis, so two rows of different words are the same height. */
+
+/* ── The lane and model selects ── */
+.gen-provider-model__select { min-width: 0; }
+
+.model-row {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  min-width: 0;
+  padding-block: 2px;
+  text-align: start;
+}
+.model-row__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.model-row__name {
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.model-row__badge { flex: none; }
+.model-row__value,
+.model-row__price {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+/* A row that cannot be asked at all says so in its price line ("coming soon"); the rest of the row is dimmed, not hidden. */
+.model-row[data-row-closed] .model-row__name,
+.model-row[data-row-closed] .model-row__value { color: var(--text-muted); }
+.model-row--plain .model-row__name { font-weight: 500; }
+/* The closed control is one line: a long name ends in an ellipsis instead of growing the control, and what follows the name (the chips as words) goes
+   to a line that is clipped when it does not fit whole, so a half-drawn fragment is never left behind. */
+.model-trigger {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.35em;
+  min-width: 0;
+  max-height: 1lh;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.model-trigger__label {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.model-trigger__sub {
+  flex: 0 0 auto;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+/* The list is wider than a narrow closed control, so a row's words are read in full. */
+[popover]:has(.model-row) { min-inline-size: min(300px, calc(100vw - 32px)); }
+/* On a phone the closed control is a 44px target (the popover is the bottom sheet there). */
+@media (max-width: 680px) {
+  .model-picker__control { min-height: var(--touch-min); }
+}
+
+/* ── The option chips under the model ── */
+.option-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  margin-top: var(--sp-2);
+  min-width: 0;
+}
+/* A chip is outlined so it reads as a control; it says the option and its value now, and its state is not drawn in colour. */
+.option-chip { box-shadow: inset 0 0 0 1px var(--control-edge); }
+.option-chip__name { font-weight: 600; }
+/* The slot adds no box of its own: the control inside keeps the layout it had. */
+.option-slot { display: contents; }
+
+/* ── The footer summary: each item that has a control is a button that moves focus to it ── */
+.generation-summary__item {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.generation-summary__item { text-decoration: underline dotted; text-underline-offset: 3px; }
+.generation-summary__item:hover { text-decoration-style: solid; }
+@media (max-width: 680px) {
+  .generation-summary__item { min-height: var(--touch-min); padding-inline: var(--sp-1); }
+}
+
+/* ── After a run that used credits: the step bar says it once, with the balance (RunCreditLine). The cost line's own copy of the same
+   sentence (CostLine's AfterRunLine, the credit surfaces' file) is the second one on the screen, so it is not drawn; it stays in the DOM. ── */
+.run-steps__credit {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.cost-line__after { display: none; }

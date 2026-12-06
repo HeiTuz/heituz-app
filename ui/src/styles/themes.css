@@ -1,0 +1,43 @@
+/* ============================================================================
+ * Canvas / minimap tokens — preserve graph contrast in both themes.
+ * ============================================================================ */
+:root {
+  --canvas-grid: #272727;
+  --minimap-mask: rgba(11, 11, 11, 0.7);
+  --minimap-node-fill: #f0f0f0;
+  --minimap-node-stroke: #1a1a1a;
+  --minimap-bg: #141414;
+  --minimap-border: #272727;
+}
+
+:root[data-theme="light"] {
+  --canvas-grid: #dedede;
+  --minimap-mask: rgba(242, 242, 242, 0.7);
+  --minimap-node-fill: #252525;
+  --minimap-node-stroke: #ffffff;
+  --minimap-bg: #f3f3f3;
+  --minimap-border: #dedede;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  /* Native checkboxes, radios and range sliders take the ink instead of the system blue. */
+  accent-color: var(--accent);
+}
+
+.app {
+  display: grid;
+  --gallery-rail-w: clamp(61px, 6vw, 95px);
+  /* The desktop rail shows its labels in every workspace; narrower between 801px and 1050px (the rail rules are in create-workspace.css). */
+  --nav-rail-w: 132px;
+  grid-template-columns: var(--nav-rail-w) 260px var(--gallery-rail-w) minmax(0, 1fr) auto;
+  height: 100dvh;
+  overflow: hidden;
+}
+@media (max-width: 1050px) and (min-width: 801px) {
+  .app { --nav-rail-w: 104px; }
+}

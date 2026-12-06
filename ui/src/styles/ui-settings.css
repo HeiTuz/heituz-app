@@ -1,0 +1,58 @@
+/* B9 settings: what the redesigned settings page needs beyond the shared rules. App tokens only; no .astryx-* selectors (that is
+   ui-astryx-adapt.css), no colour literals. The page-level rules (shell, content, rows) stay in canvas-viewer.css and settings-controls.css. */
+
+/* The tab bar sits in its own grid row above the content, so the content is the only thing that scrolls. It replaces the side nav
+   (desktop) and the chip row (phone): one row of five tabs at every width. */
+.settings-workspace .settings-layout {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.settings-tabbar-slot {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: var(--sp-2) 28px 0;
+}
+
+@media (max-width: 800px) {
+  .settings-tabbar-slot { padding-inline: var(--sp-4); }
+}
+
+@media (max-width: 600px) {
+  .settings-tabbar-slot {
+    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+  }
+}
+
+/* A jump lands the block a little below the top edge, as a section does. */
+.settings-workspace [id^="settings-account-"],
+.settings-workspace #settings-external-tools {
+  scroll-margin-top: var(--sp-6);
+}
+
+/* Touch: the tabs and the row buttons are tap targets, so they keep the 44px the HIG asks for on a phone. */
+@media (max-width: 680px) {
+  .settings-tabbar [data-tab-value] { min-height: var(--touch-min); }
+  .settings-workspace .settings-btn { min-height: var(--touch-min); }
+}
+
+/* The prompt-polishing accounts: ChatGPT and Grok told in one line each (their connection is the image accounts'), Claude Code under them. */
+.settings-workspace .prompt-accounts {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+.settings-workspace .prompt-accounts__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+}
+.settings-workspace .prompt-accounts__name {
+  min-width: 96px;
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+.settings-workspace .prompt-accounts__row .settings-row__microcopy { margin: 0; }

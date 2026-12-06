@@ -1,0 +1,281 @@
+.app[data-ui-mode="agent"] {
+  grid-template-columns: var(--nav-rail-w) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Two regions and nothing else: the conversation (420-520px) and, where the window has room for it, the results. */
+.agent-workspace {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.agent-workspace--two-pane {
+  grid-template-columns: clamp(420px, 36%, 520px) minmax(0, 1fr);
+}
+
+/* The window's top strip (the traffic lights, the navigation toggle) floats over the top-left corner and can reach past
+   the navigation rail (ui-shell.css): the header's first button starts clear of it. */
+.app .agent-chat-header {
+  padding-left: max(var(--sp-3), var(--chrome-head-inset));
+}
+
+/* On Windows the caption buttons sit over the top-right corner, which is the header's when the conversation is alone. */
+.app--windows .agent-workspace--single-pane .agent-chat-header {
+  padding-right: calc(var(--sp-3) + var(--wc-inset));
+}
+
+/* Alone on the screen the conversation has no neighbour to be divided from. */
+.agent-workspace--single-pane .agent-chat {
+  border-right: 0;
+}
+
+.app[data-ui-mode="agent"][data-mobile="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app[data-ui-mode="agent"][data-mobile="1"] .agent-workspace {
+  grid-column: 1;
+}
+
+/* The phone tab bar is `position: fixed; bottom: 0` at z-index 160, and the offline preview's strip sits right above it. A
+   full 100dvh workspace would put the composer's send button under them, so the workspace ends where they begin. */
+.app[data-ui-mode="agent"][data-mobile="1"] .agent-workspace {
+  height: calc(100dvh - var(--mobile-nav-h) - var(--preview-banner-h, 0px));
+}
+
+.agent-session-row__actions button,
+.agent-composer__actions button {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--control-bg);
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.agent-workspace--boot-error {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.agent-workspace__boot-error {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  place-self: center;
+  width: min(480px, calc(100vw - 32px));
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: var(--sp-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.agent-workspace__boot-error strong { font-size: var(--fs-body-lg); }
+
+.agent-workspace__boot-error span {
+  max-width: 100%;
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+
+.agent-workspace__boot-error button {
+  min-height: var(--control-h-lg);
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.agent-session-row__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.agent-chat {
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.agent-sessions__create {
+  width: 100%;
+}
+
+.agent-sessions__search {
+  min-height: 38px;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--text-dim);
+}
+
+.agent-sessions__search input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+}
+
+.agent-session-list {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: var(--sp-2);
+}
+
+.agent-session-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.agent-session-row.is-active {
+  border-color: var(--border-strong);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.agent-session-row > button:first-child {
+  min-width: 0;
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: var(--sp-2);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.agent-session-row__thumb {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text-faint);
+}
+
+.agent-session-row__body {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.agent-session-row__body strong,
+.agent-session-row__body span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-session-row__body strong {
+  font-size: var(--fs-body);
+}
+
+.agent-session-row__body span,
+.agent-session-row__badges {
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+}
+
+.agent-session-row__badges {
+  display: inline-flex;
+  gap: var(--sp-1);
+}
+
+
+.agent-session-row__actions {
+  position: relative;
+  padding-right: 6px;
+}
+
+.agent-session-row__actions > button {
+  width: var(--control-h);
+  height: var(--control-h);
+  display: grid;
+  place-items: center;
+}
+
+.agent-session-row__actions > button:hover,
+.agent-session-row__actions > button[aria-expanded="true"] {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.agent-session-row__actions button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* The row's menu: rename and delete, opened from the row's own button. */
+.agent-session-row__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 6px;
+  z-index: 3;
+  min-width: 148px;
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: 0 8px 24px var(--shadow-strong);
+}
+
+/* The last row's menu would open past the end of the list and be cut off there; it opens upwards instead. */
+.agent-session-row:last-child:not(:first-child) .agent-session-row__menu {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.agent-session-row__menu button {
+  min-height: var(--control-h-lg);
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.agent-session-row__menu button:hover,
+.agent-session-row__menu button:focus-visible {
+  background: var(--surface-2);
+}

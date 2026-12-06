@@ -1,0 +1,361 @@
+/* The conversation area: one header row, an account strip when the account is gone, the transcript, and the composer. The
+   strip and the progress row come and go, so the column is a flex stack and only the transcript takes the spare height. */
+.agent-chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+}
+
+/* The jump control sits outside the transcript log so that showing it does not
+   announce a button as new log content. The wrapper owns the grid row the list
+   used to occupy and provides the positioning context for that control. */
+.agent-message-list-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.agent-message-list {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--sp-4);
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  background: var(--bg);
+}
+
+.agent-message-list__jump {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  min-height: 34px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow-soft);
+}
+
+.agent-message {
+  max-width: min(720px, 92%);
+  display: grid;
+  gap: 6px;
+  padding: 10px var(--sp-3);
+  border: 1px solid transparent;
+  border-radius: var(--r-lg);
+  background: transparent;
+}
+
+.agent-message--user {
+  justify-self: end;
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+
+.agent-message--assistant-run {
+  gap: 10px;
+}
+
+.agent-run__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.agent-run__header > .agent-message__role {
+  flex: 0 0 auto;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.agent-run__header-tool {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.agent-run__header-tool .agent-message--tool {
+  max-width: none;
+}
+
+.agent-run__steps {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent-run__step {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  gap: var(--sp-2);
+  align-items: start;
+}
+
+.agent-run__step-marker {
+  width: 7px;
+  height: 7px;
+  margin-top: var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--text-faint);
+}
+
+.agent-run__step.is-streaming .agent-run__step-marker {
+  background: var(--text);
+  animation: agent-pulse 1s ease-in-out infinite;
+}
+
+.agent-run__step-body {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.agent-message--tool {
+  max-width: 520px;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.agent-message__tool-summary {
+  display: block;
+  min-width: 0;
+}
+
+/* A reply says what state it is in with words and an icon (a status mark in its header: in progress, or an error), never with its colour. The only
+   line it draws is the error's: a 2px bar on the leading edge, in ink, like every error status. */
+.agent-message.is-error {
+  border-color: var(--border-strong);
+  box-shadow: inset 2px 0 0 var(--text);
+}
+
+.agent-message.is-error p {
+  color: var(--text);
+}
+
+.agent-message__role {
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+
+.agent-message p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+}
+
+.agent-message__tool-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  height: var(--control-h);
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--control-bg);
+  color: var(--text-dim);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease,
+    color 0.14s ease;
+}
+
+.agent-message__tool-toggle:hover,
+.agent-message__tool-toggle:focus-visible {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.agent-message__tool-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.agent-message__tool-summary-line {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.agent-message__tool-status {
+  flex: 0 0 auto;
+}
+
+.agent-message__tool-summary-line svg {
+  flex: 0 0 auto;
+}
+
+.agent-message__tool-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: var(--fs-small);
+}
+
+.agent-message__tool-count {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+  white-space: nowrap;
+}
+
+.agent-message__tool-thumbs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sp-1);
+}
+
+.agent-result-thumb {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.agent-result-thumb:hover,
+.agent-result-thumb:focus-visible,
+.agent-result-thumb.is-selected {
+  border-color: var(--accent);
+}
+
+.agent-result-thumb:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.agent-result-thumb .agent-image-fallback {
+  opacity: 0.45;
+}
+
+.agent-result-thumb img,
+.agent-result-thumb video,
+.agent-result-thumb .agent-image-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.agent-result-thumb video {
+  pointer-events: none;
+}
+
+.agent-result-thumb--compact {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: var(--r-xs);
+}
+
+.agent-message__tool-details {
+  margin: var(--sp-1) 0 0 3px;
+  padding: var(--sp-2) 0 0 14px;
+  border-left: 1px solid var(--border);
+  display: grid;
+  gap: var(--sp-2);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.agent-tool-call-row__toggle {
+  min-height: var(--control-h-sm);
+  padding: var(--sp-1) 7px;
+}
+
+.agent-tool-call-details dd > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.agent-tool-call-details dd.is-expanded > span {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+.agent-tool-call-details dd > button {
+  margin-top: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-bright);
+  font: inherit;
+  font-size: var(--fs-caption);
+  cursor: pointer;
+}
+
+.agent-message__tool-details[hidden] {
+  display: none;
+}
+
+@keyframes agent-pulse {
+  0%,
+  100% {
+    transform: scale(0.82);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes agent-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.agent-image-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--text-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-run__step.is-streaming .agent-run__step-marker {
+    animation: none;
+  }
+}

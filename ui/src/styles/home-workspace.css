@@ -1,0 +1,237 @@
+.app[data-ui-mode="home"] {
+  grid-template-columns: var(--nav-rail-w) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.app[data-ui-mode="home"] > .sidebar { display: none; }
+
+/* Hero -------------------------------------------------------------------
+   The wordmark is a background layer, not a headline. It carries the brand
+   at a size the composer never has to compete with, and everything readable
+   sits above it. Sized so the composer still opens inside the first screen.
+*/
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(12px, 2vh, 24px) 0 clamp(12px, 1.8vh, 20px);
+}
+
+.home-hero__mark {
+  position: absolute;
+  z-index: -1;
+  top: clamp(-12px, -1vh, -4px);
+  left: -0.06em;
+  right: 0;
+  font: 700 176px / 0.78 var(--font-display);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 244, 244, 0.13);
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.home-hero__intro {
+  position: relative;
+  max-width: 30ch;
+}
+
+.home-hero__title {
+  margin: 0;
+  font: 700 34px / 1.08 var(--font-display);
+  font-family: var(--font);
+  text-wrap: balance;
+  word-break: keep-all;
+  color: var(--text);
+}
+
+.home-hero__lede {
+  margin: 10px 0 0;
+  max-width: 52ch;
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  text-wrap: balance;
+  /* Korean breaks mid-word without this: "합니 / 다." reads as a typo. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  color: var(--text-dim);
+}
+
+.home-hero__readiness {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 14px 0 0;
+  padding: 5px 11px 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--control-bg);
+  color: var(--text-muted);
+  font: 500 var(--fs-caption)/1 var(--font);
+}
+
+.home-hero__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.home-hero__dot.is-ready { background: var(--state-success); }
+
+
+/* Mode roster ------------------------------------------------------------
+   An index of destinations, not a feature grid. Rows rather than equal cards
+   so it never reads as the primary action; Generate keeps that role.
+*/
+
+.home-hero__mode-arrow {
+  align-self: center;
+  color: var(--text-faint);
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.home-workspace {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  min-height: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: clamp(32px, 5vw, 72px) clamp(20px, 4vw, 48px) 72px;
+  color: var(--text);
+  font-family: var(--font);
+}
+
+.home-workspace__inner {
+  width: min(100%, 1000px);
+  margin-inline: auto;
+}
+
+.home-workspace__recent { margin-top: var(--sp-8); }
+
+.home-workspace h2 {
+  font-size: var(--fs-title-lg);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+
+.home-workspace__recent > h2 { margin-bottom: var(--sp-4); }
+
+.home-recent-empty {
+  margin: 0;
+  padding: var(--sp-4) 18px;
+  border: 1px solid var(--glass-line, var(--border));
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  color: var(--text-muted);
+  line-height: var(--lh-body);
+  text-wrap: balance;
+}
+
+.home-recent-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.home-recent-card {
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--glass-line, var(--border));
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.home-recent-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.home-recent-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-recent-card__fallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 116px;
+  place-items: center;
+  padding: var(--sp-4);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  text-align: center;
+  font: 400 var(--fs-body)/var(--lh-body) var(--font);
+}
+
+/* Stepped type ladder (wp3). The wordmark, hero title, and section heading
+   used viewport-proportional clamp(), which made the same content render at a
+   different size on every window width. Steps change only at boundaries, so a
+   capture at one width is reproducible.
+
+   The mark uses 480/1024/1279 rather than the shared 480/768/1279: the old CSS
+   dropped from 150px at 768 to 100px at 769, and moving the boundary to 1024
+   cuts the worst deviation from the old curve from 44px to 25px without adding
+   a band. Ordering is load-bearing: these equal-specificity rules resolve by
+   source order, so 1279 precedes 1024, which precedes the 480 block below. */
+@media (max-width: 1279px) {
+  .home-hero__mark { font-size: 150px; }
+  .home-hero__title { font-size: 30px; }
+  .home-workspace h2 { font-size: 22px; } /* Between the title steps on purpose: the ladder contract keeps the 1279px jump at 4px or less. */
+}
+
+@media (max-width: 1024px) {
+  .home-hero__mark { font-size: 125px; }
+}
+
+@media (max-width: 768px) {
+  .home-workspace { padding: 28px var(--sp-5) 56px; }
+  .home-hero { padding: var(--sp-5) 0 18px; }
+  .home-recent-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Keep the square thumbnail unobscured on a phone; opening it still exposes all result actions. */
+  .home-recent-card .gallery__chain-overlay { opacity: 0; pointer-events: none; }
+  .home-recent-card:focus-within .gallery__chain-overlay { opacity: 1; pointer-events: auto; }
+}
+
+@media (max-width: 480px) {
+  .home-workspace { padding: var(--sp-5) 14px calc(44px + env(safe-area-inset-bottom)); }
+  .home-recent-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The hero shrinks so the composer stays inside the first screen on a
+     390x844 phone; the wordmark keeps the frame without owning it. */
+  .home-hero { padding: 14px 0 14px; }
+  .home-hero__mark { top: -2px; font-size: 100px; }
+  .home-hero__title { font-size: 28px; }
+  .home-hero__lede { margin-top: var(--sp-2); font-size: var(--fs-body-lg); }
+  .home-hero__readiness { margin-top: var(--sp-3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__mode-arrow { transition: none; }
+}
+
+
+.home-recent-card__open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.home-recent-card__open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}

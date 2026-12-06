@@ -1,0 +1,262 @@
+/* Node studio sidebar: an icon tab column that floats over the canvas and a panel that opens beside it.
+   Nothing here moves the canvas grid. The element tray keeps its own rules in index.css; the overrides
+   below carry four classes so they outrank its :has() and phone margins whatever the import order. */
+/* The column of tabs is 60px: an icon with its word under it. The canvas offsets below read the same width. */
+.node-canvas { --node-sidebar-tab-w: 60px; }
+.node-studio-sidebar {
+  position: absolute;
+  z-index: 12;
+  inset: 0 auto 0 0;
+  display: flex;
+  max-width: 100%;
+  pointer-events: none;
+}
+.node-studio-sidebar[data-open] { width: calc(var(--node-sidebar-tab-w) + 300px); }
+.node-selection-toolbox.node-canvas-menu { display: flex; flex-wrap: wrap; width: max-content; max-width: min(560px, calc(100vw - 24px)); }
+.node-selection-toolbox button { white-space: nowrap; }
+.node-run-bar__status { align-self: center; padding: 0 var(--sp-1); color: var(--text-dim); font-size: var(--fs-small); white-space: nowrap; }
+@media (max-width: 680px) { .node-run-bar__status { grid-column: 1 / -1; } }
+.node-canvas:has(.node-batch-bar) .node-canvas__hint { display: none; }
+.node-canvas .node-selection-toggle.react-flow__panel.bottom.left { margin-left: calc(var(--node-sidebar-tab-w) + 56px); }
+/* The toggle starts after the zoom/lock column, whose buttons are touch-min wide on a phone: 44px + 12px is the 56px it always had, and it grows with the column. */
+@media (max-width: 800px) {
+  .node-canvas .node-selection-toggle.react-flow__panel.bottom.left { margin-left: calc(var(--touch-min) + 12px); }
+  .node-selection-toggle button, .node-selection-toolbox button { min-height: var(--touch-min); }
+}
+.app[data-ui-mode="node"] { grid-template-columns: var(--nav-rail-w) minmax(0, 1fr) auto; }
+@media (min-width: 801px) {
+  .node-selection-toolbox.node-canvas-menu { --node-toolbar-shift: 0px; --node-toolbar-lift: 0px; --node-toolbar-max: calc(100vw - 24px); translate: var(--node-toolbar-shift) var(--node-toolbar-lift); max-width: min(560px, var(--node-toolbar-max)); }
+  .app[data-ui-mode="node"] .node-studio-sidebar__tabs { padding-top: var(--chrome-top-h); }
+  .app[data-ui-mode="node"].app--rp-collapsed .node-studio-toolbar { margin-right: calc(15px + 44px + var(--wc-inset)) !important; }
+}
+@media (min-width: 801px) and (max-width: 1180px) {
+  .app[data-ui-mode="node"] > .right-panel { position: fixed; inset: 0 0 0 auto; z-index: 40; width: 240px; }
+}
+@media (max-width: 800px) {
+  .app[data-ui-mode="node"] { grid-template-columns: minmax(0, 1fr); }
+}
+.node-studio-sidebar > * { pointer-events: auto; }
+.node-studio-sidebar__tabs {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--node-sidebar-tab-w);
+  padding: var(--sp-2) 0;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+.node-studio-sidebar__tabs-group { display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); }
+.node-studio-sidebar__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.node-studio-sidebar__tab:hover:not(:disabled) { background: var(--control-hover); color: var(--text); }
+.node-studio-sidebar__tab-label { max-width: 100%; overflow: hidden; font-size: var(--fs-caption); line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
+.node-studio-sidebar__tab.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.node-studio-sidebar__tab:focus-visible { outline: 2px solid var(--focus-ring-strong); outline-offset: 1px; }
+.node-studio-sidebar__tab:disabled { cursor: not-allowed; opacity: 0.5; }
+
+.node-studio-sidebar__panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding: max(var(--sp-3), var(--chrome-head-drop)) var(--sp-3) var(--sp-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-body);
+}
+.node-studio-sidebar__title { margin: 0; font-size: var(--fs-heading-sm); font-weight: 600; }
+.node-studio-sidebar__heading { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-small); font-weight: 600; }
+.node-studio-sidebar__quick { display: grid; gap: var(--sp-2); }
+.node-studio-sidebar__quick .node-studio-sidebar__heading { margin: 0; }
+.node-studio-sidebar__quick-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.node-studio-sidebar .node-command-palette__list { margin-top: var(--sp-2); }
+.node-studio-sidebar .node-command-palette__list h4 { margin: 0 var(--sp-1) var(--sp-1); color: var(--text-muted); font-size: var(--fs-caption); font-weight: 600; }
+.node-studio-sidebar__panel:focus-visible { outline-offset: -2px; }
+.node-studio-sidebar .node-command-palette__empty { margin: 0; }
+.node-studio-sidebar__drag-hint { margin: var(--sp-2) 0 0; color: var(--text-muted); font-size: var(--fs-caption); }
+.node-studio-sidebar .node-command-palette__list button:not(:disabled) { cursor: grab; }
+/* HTML5 drag does not start from a touch, so a touch screen does not advertise it. */
+@media (pointer: coarse) { .node-studio-sidebar__drag-hint { display: none; } }
+
+/* The right-click menu of the empty canvas; it opens at the pointer, so it is fixed to the window like the node search. */
+.node-canvas-menu {
+  position: fixed;
+  z-index: 50;
+  display: grid;
+  width: 208px;
+  padding: var(--sp-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: 0 18px 46px var(--shadow-soft);
+}
+.node-canvas-menu button {
+  min-height: var(--control-h);
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-body);
+  text-align: left;
+  cursor: pointer;
+}
+.node-canvas-menu button:hover, .node-canvas-menu button:focus-visible { background: var(--control-hover); }
+@media (pointer: coarse) { .node-canvas-menu button { min-height: var(--touch-min); } }
+.node-canvas-menu button:focus-visible { outline: 2px solid var(--focus-ring-strong); outline-offset: -2px; }
+.node-studio-sidebar .session-picker { margin: 0; }
+.node-studio-sidebar .node-mode-ref-warning { margin: 0; }
+.node-studio-sidebar__intro { margin: 0; line-height: var(--lh-body); }
+.node-studio-sidebar__tips { display: grid; list-style: disc; gap: var(--sp-2); margin: 0; padding-left: var(--sp-4); color: var(--text-muted); font-size: var(--fs-small); line-height: var(--lh-body); }
+.node-studio-sidebar__keys { display: grid; gap: var(--sp-2); margin: 0; }
+.node-studio-sidebar__keys > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-1) var(--sp-3); }
+.node-studio-sidebar__keys dt, .node-studio-sidebar__keys dd { margin: 0; }
+.node-studio-sidebar__keys dd { color: var(--text-muted); font-size: var(--fs-small); }
+.node-studio-sidebar kbd { padding: 1px var(--sp-2); border: 1px solid var(--border); border-radius: var(--r-xs); background: var(--surface-2); font: inherit; font-size: var(--fs-small); }
+
+/* The element tray, flattened: the panel is its frame now. */
+.node-canvas .node-studio-sidebar .node-studio-sidebar__panel .node-studio-element-panel { width: auto; margin: 0 !important; }
+.node-studio-sidebar .node-element-tray { max-height: none; padding: 0; overflow: visible; border: 0; background: none; backdrop-filter: none; box-shadow: none; }
+.node-studio-sidebar .node-element-tray__list { display: grid; overflow: visible; }
+.node-studio-sidebar .node-element-tray__item { flex: none; }
+
+/* The recent-results strip, wrapped into a grid inside the panel instead of a rail. */
+.node-studio-sidebar__history .history-strip.history-strip {
+  flex-direction: row;
+  flex-wrap: wrap;
+  max-height: 320px;
+  padding: 0;
+  overflow: hidden auto;
+  border: 0;
+  background: none;
+}
+.node-studio-sidebar__history .history-strip .history-thumb { width: 56px; height: 56px; min-height: 56px; max-height: none; }
+.node-studio-sidebar__history .history-strip .history-thumb--add { position: static; box-shadow: none; }
+
+/* A panel in front of the canvas hides the canvas hint instead of sitting behind it (the hint is outside the flow's layer). */
+.node-canvas:has(.node-studio-sidebar[data-open]) .node-canvas__hint { display: none; }
+
+/* The zoom controls, the batch bar and the empty-state cards start to the right of the tab column. */
+@media (min-width: 681px) {
+  .node-canvas:has(.node-studio-sidebar[data-open]) .node-studio-empty-overlay { padding-left: calc(var(--node-sidebar-tab-w) + 316px); }
+  .node-canvas:has(.node-studio-sidebar[data-open]) .react-flow__panel.bottom.left { margin-left: calc(var(--node-sidebar-tab-w) + 315px); }
+  .node-canvas:has(.node-studio-sidebar[data-open]) .node-selection-toggle.react-flow__panel.bottom.left { margin-left: calc(var(--node-sidebar-tab-w) + 356px); }
+  .node-canvas .node-studio-empty-overlay { padding-left: calc(var(--node-sidebar-tab-w) + 16px); }
+  /* The status line is centred over the part of the canvas that is not under the open panel. */
+  .node-canvas:has(.node-studio-sidebar[data-open]) .node-studio-status { margin-left: calc((var(--node-sidebar-tab-w) + 300px) / 2); }
+  .node-canvas .react-flow__panel.bottom.left { margin-left: calc(var(--node-sidebar-tab-w) + 15px); }
+  .node-canvas.node-canvas .node-batch-bar.react-flow__panel.top.center { left: calc(var(--node-sidebar-tab-w) + 15px); }
+}
+
+/* Phone: the tabs become a strip along the top edge and the panel a sheet rising from the bottom edge. */
+@media (max-width: 680px) {
+  .node-studio-sidebar__backdrop { position: absolute; inset: 52px 0 0; width: 100%; border: 0; background: var(--scrim); }
+  .node-studio-sidebar__tabs, .node-studio-sidebar__panel { z-index: 1; }
+  .node-studio-sidebar .session-btn, .node-studio-sidebar .session-current,
+  .node-studio-sidebar .settings-button, .node-studio-sidebar .gallery__chain-btn,
+  .node-studio-sidebar .ctl-select__trigger { min-width: var(--touch-min); min-height: var(--touch-min); }
+  .node-studio-sidebar input, .node-studio-sidebar summary, .node-template-picker input { min-height: var(--touch-min); }
+  /* The panels' own buttons (add a node, open or save a workflow) are astryx's 32px; the old .action-btn rule that lifted them is gone. */
+  .node-studio-sidebar__panel button { min-height: var(--touch-min); }
+  .node-studio-sidebar, .node-studio-sidebar[data-open] { inset: 0; display: block; width: auto; }
+  .node-studio-sidebar__tabs {
+    position: absolute;
+    inset: 0 0 auto;
+    flex-direction: row;
+    width: auto;
+    height: 52px;
+    padding: var(--sp-1) var(--sp-2);
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .node-studio-sidebar__tabs-group { flex: 5 1 0; flex-direction: row; gap: 0; }
+  .node-studio-sidebar__tabs-group + .node-studio-sidebar__tabs-group { flex: 1 1 0; }
+  .node-studio-sidebar__tab { flex: 1 1 0; width: auto; min-width: var(--touch-min); height: var(--touch-min); }
+  .node-studio-sidebar__tab-label { font-size: 10px; }
+  .node-studio-sidebar__panel {
+    position: absolute;
+    inset: auto 0 0;
+    max-height: min(70dvh, calc(100% - 52px));
+    border-top: 1px solid var(--border);
+    border-right: 0;
+  }
+  /* The toolbar keeps its 12px margin, so 48px puts it 60px down, clear of the strip. */
+  .node-canvas .node-studio-toolbar.react-flow__panel.top { top: 48px; }
+  .node-canvas.node-canvas .node-batch-bar.react-flow__panel.top.center { top: 164px; }
+}
+
+/* Wraps instead of scrolling sideways: the bar grows upward from its bottom edge, so no button is clipped or hidden behind the controls.
+   canvasFitPadding() keeps fitted nodes above it. */
+.node-canvas.node-canvas .node-batch-bar.react-flow__panel.top.center { top: auto; bottom: 52px; left: calc(var(--node-sidebar-tab-w) + 56px); right: 12px; flex-wrap: wrap; overflow: visible; }
+@media (min-width: 1181px) {
+  .node-canvas.node-canvas .node-batch-bar.react-flow__panel.top.center { right: 230px; }
+}
+@media (max-width: 560px) {
+  /* On a phone the counts take the first row and the buttons wrap beneath it, so no label is cut. */
+  .node-batch-bar .node-batch-bar__meta { order: -1; flex: 1 1 100%; }
+}
+@media (max-width: 800px) {
+  .node-canvas.node-canvas .node-batch-bar.react-flow__panel.top.center { top: auto; left: 56px; bottom: 64px; }
+  /* The place at the corner under the run bar; ToolbarClamp measures it and, when a selected node's heading lies under it, sets these two to a place beside that heading. */
+  .node-selection-toolbox.node-canvas-menu { position: fixed !important; top: var(--node-toolbox-top, 112px) !important; left: var(--node-toolbox-left, 12px) !important; transform: none !important; }
+}
+/* The phone run bar ends at 184px (its buttons, its two choices and the expected size, under the tab strip), and a status line adds one more: the toolbox and its delete stay below it. */
+@media (max-width: 680px) {
+  .node-selection-toolbox.node-canvas-menu { top: var(--node-toolbox-top, 196px) !important; }
+  .node-canvas:has(.node-run-bar__status) .node-selection-toolbox.node-canvas-menu { top: var(--node-toolbox-top, 220px) !important; }
+}
+
+/* ── The run bar (B7a): what Run makes, why it cannot, and how big the run is expected to be ─────────────────────────────────
+   The toolbar rules of index.css style every <button> in a `.node-studio-toolbar`; the bar's buttons are astryx's, so they go back to
+   the astryx drawing (`revert-layer` takes the cascade back to the layers). The select labels sit above the selects, in words. */
+.node-run-bar { flex-direction: column; align-items: flex-end; gap: 2px; padding: var(--sp-1) var(--sp-2); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+.node-run-bar__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-1) var(--sp-2); }
+.node-run-bar .node-run-bar__row button { all: revert-layer; }
+.node-run-bar__field { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.node-run-bar__label { color: var(--text-muted); font-size: var(--fs-caption); line-height: var(--lh-tight); }
+.node-run-bar__why, .node-run-bar__estimate { max-width: 100%; margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-small); line-height: var(--lh-body); text-align: right; }
+.node-run-bar__why li + li { margin-top: 2px; }
+/* Below 1181px the labels go above the selects: the bar is narrower and stays clear of the workflow's name at the top centre. */
+@media (max-width: 1180px) { .node-run-bar__field { display: grid; gap: 2px; } }
+.node-run-bar__estimate { color: var(--text); }
+@media (max-width: 680px) {
+  /* index.css makes a phone toolbar a two-column grid; the bar is a column of its own rows. */
+  .node-canvas .node-run-bar { display: flex; flex-direction: column; align-items: stretch; }
+  .node-run-bar__row { justify-content: stretch; }
+  .node-run-bar__field { display: grid; flex: 1 1 100px; gap: 2px; }
+  .node-run-bar .node-run-bar__row button { min-height: var(--touch-min); }
+  .node-run-bar .ui-select__control { min-height: var(--touch-min); }
+  .node-run-bar__why, .node-run-bar__estimate { text-align: left; }
+}
+
+/* The workflow tab of the sidebar: open, then the sessions, then save. */
+.node-studio-sidebar__group { display: grid; gap: var(--sp-2); }
+.node-studio-sidebar__group .node-studio-sidebar__heading { margin: 0; }
+.node-studio-sidebar__quick-row > button { width: 100%; }
+.node-studio-sidebar__group > button { width: 100%; }
+
+/* The node's model, the quiet half of its heading (the name is the loud half). */
+.image-node__id-model { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--text-muted); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; user-select: none; }
+
+/* A node the canvas has just brought into view (an added node, a run that ended): an outline that fades, so the eye finds it. */
+@keyframes node-flash { from { outline-color: var(--accent); } to { outline-color: transparent; } }
+[data-node-flash] { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: var(--r-xl); animation: node-flash 1.4s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { [data-node-flash] { animation: none; } }

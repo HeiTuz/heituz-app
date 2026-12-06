@@ -1,0 +1,291 @@
+/* Result actions (P5b S10): edit and run again, restore settings, reference chips and the small pieces around them. */
+
+/* The step bar: an ended run can be put away. */
+.run-steps {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.run-steps__list {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.run-steps__dismiss {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: var(--control-h-sm);
+  min-height: var(--control-h-sm);
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--fs-heading-sm);
+  line-height: 1;
+  cursor: pointer;
+}
+/* Icon-sized control: the 44px hit box is the pseudo-element, the visible size stays 28px. */
+.run-steps__dismiss::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  transform: translate(-50%, -50%);
+}
+.run-steps__dismiss:hover,
+.run-steps__dismiss:focus-visible {
+  color: var(--text);
+}
+
+/* Restore settings. */
+.settings-restore__body {
+  display: grid;
+  gap: var(--sp-3);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.settings-restore__preview {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.settings-restore__preview img {
+  width: 96px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.restore-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+.restore-table th,
+.restore-table td {
+  padding: var(--sp-1) 6px;
+  text-align: left;
+  font-weight: 400;
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
+.restore-table thead th {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+.restore-table tbody th {
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.restore-table__check {
+  width: 24px;
+}
+.restore-table__same {
+  color: var(--text-muted);
+}
+.restore-table .capability-chip {
+  margin-left: 6px;
+}
+.run-plan__credits {
+  margin: 0;
+  padding: 6px 10px;
+  border-left: 2px solid var(--control-edge);
+  background: var(--surface-2);
+  font-size: var(--fs-small);
+}
+.settings-restore__skipped h4 {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.settings-restore__skipped ul {
+  margin: 0;
+  padding-left: var(--sp-4);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+
+/* A reference taken from a result: where it came from, one click away. */
+.composer__tray-origin {
+  position: relative;
+  display: block;
+  max-width: 56px;
+  margin: 2px auto 0;
+  padding: 0 var(--sp-1);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+  line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.composer__tray-origin::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  transform: translate(-50%, -50%);
+}
+.composer__tray-origin:hover,
+.composer__tray-origin:focus-visible {
+  color: var(--text);
+}
+
+/* The result an edited run came from. It sits under the favorite star (top-left, 6px + the star's height; 44px on touch), never on it:
+   a press on the chip must open the source, not toggle the favorite. */
+.gallery__parent-slot {
+  position: absolute;
+  top: calc(6px + var(--control-h-lg) + 6px);
+  left: 6px;
+  z-index: 4;
+}
+@media (hover: none), (pointer: coarse) {
+  .gallery__parent-slot {
+    top: calc(6px + var(--touch-min) + 6px);
+  }
+}
+.gallery__parent {
+  position: relative;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  color: var(--text);
+  font-size: var(--fs-caption);
+  line-height: 18px;
+  cursor: pointer;
+}
+.gallery__parent::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  transform: translate(-50%, -50%);
+}
+
+/* The details dialog: execution info and the actions at its foot. */
+.metadata-modal__bindings {
+  margin-top: 6px;
+}
+.metadata-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  padding: 10px 22px;
+  border-top: 1px solid var(--border);
+}
+
+/* Restore settings on a narrow screen: the thumbnail sits above, and each part of the table reads as a small card. */
+@media (max-width: 520px) {
+  .settings-restore__preview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .settings-restore__preview img {
+    width: 72px;
+  }
+  .restore-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .restore-table,
+  .restore-table tbody {
+    display: block;
+  }
+  .restore-table__row {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 6px 0;
+    border-top: 1px solid var(--border);
+  }
+  .restore-table__row > * {
+    grid-column: 2;
+    padding: 2px var(--sp-1);
+  }
+  .restore-table__row > .restore-table__check {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: auto;
+  }
+  .restore-table tbody th {
+    white-space: normal;
+    color: var(--text);
+  }
+  .restore-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--text-muted);
+    font-size: var(--fs-caption);
+  }
+}
+
+/* The result actions of the history strip: for the result it has selected, beside the thumbnails. */
+.history-strip__chain {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.history-strip--sidebar .history-strip__chain {
+  flex-direction: column;
+}
+.history-strip__chain .gallery__chain-btn {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+}
+.history-strip__chain .gallery__chain-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  transform: translate(-50%, -50%);
+}
+
+/* A card of recent results on the home screen shows the same actions over the image, as a gallery tile does. */
+.home-recent-card {
+  position: relative;
+}
+.home-recent-card .gallery__chain-overlay {
+  left: 0;
+  right: 0;
+}
+.home-recent-card:hover .gallery__chain-overlay,
+.home-recent-card:focus-within .gallery__chain-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* What the image is to this node, in words (the position in its references). */
+.image-node__ref-role {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1px 0;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  color: var(--text);
+  font-size: var(--fs-caption);
+  line-height: 11px;
+  text-align: center;
+  pointer-events: none;
+}

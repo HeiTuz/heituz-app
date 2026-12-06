@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "_doc": "Which astryx modules the app may import, from plan v2 section 2.2 (adoption scope). Read by tests/astryx-boundary-contract.test.ts and eslint.config.mjs. Only the integrator (F2) edits it; adding a module is a plan decision, not a convenience. 'wrapped' = the app puts a wrapper in ui/src/components/ui (screens never import the astryx name); 'direct' = ui/src/components/ui re-exports it as is. Screens outside ui/src/theme and ui/src/components/ui import no astryx module at all.",
+  "zones": {
+    "theme": {
+      "dirs": ["ui/src/theme"],
+      "core": ["theme", "i18n", "Layer", "Icon", "astryx.css", "reset.css", "locales/ko-KR.generated.js", "locales/zh-CN.generated.js", "locales/zh-TW.generated.js"],
+      "other": ["@astryxdesign/theme-neutral/built", "@stylexjs/stylex"]
+    },
+    "ui": {
+      "dirs": ["ui/src/components/ui"],
+      "core": [
+        "BaseProps", "Icon",
+        "Button", "IconButton", "ButtonGroup", "ToggleButton", "SegmentedControl", "Switch", "Selector",
+        "TextInput", "TextArea", "Field", "FieldStatus", "NumberInput", "CheckboxInput", "RadioList",
+        "Dialog", "AlertDialog", "BottomSheet", "Drawer", "Toast", "Tooltip", "InfoTip", "Popover", "HoverCard",
+        "DropdownMenu", "MoreMenu", "ContextMenu", "CommandPalette", "Kbd", "SideNav", "TabList", "Banner",
+        "Badge", "Token", "StatusDot", "Indicator", "EmptyState", "Skeleton", "Spinner", "ProgressBar",
+        "Card", "ClickableCard", "SelectableCard", "Collapsible", "MetadataList", "Thumbnail",
+        "Heading", "Text", "Section", "Stack", "HStack", "VStack", "Divider", "Toolbar"
+      ],
+      "other": []
+    }
+  },
+  "via": {
+    "wrapped": ["Button", "IconButton", "SegmentedControl", "Switch", "Selector", "TextInput", "TextArea", "Field", "NumberInput", "Dialog", "AlertDialog", "BottomSheet", "Toast", "Tooltip", "InfoTip", "DropdownMenu", "MoreMenu", "ContextMenu", "CommandPalette", "SideNav", "TabList", "Banner", "EmptyState", "Skeleton", "ProgressBar"],
+    "direct": ["ButtonGroup", "ToggleButton", "FieldStatus", "CheckboxInput", "RadioList", "Drawer", "Popover", "HoverCard", "Kbd", "Badge", "Token", "StatusDot", "Indicator", "Spinner", "Card", "ClickableCard", "SelectableCard", "Collapsible", "MetadataList", "Thumbnail", "Heading", "Text", "Section", "Stack", "HStack", "VStack", "Divider", "Toolbar"]
+  },
+  "forbidden": {
+    "core": ["Slider", "AppShell", "TopNav", "MobileNav", "NavMenu", "Chat", "Markdown", "CodeBlock", "Table", "Stepper", "Calendar", "DateInput", "DateRangeInput", "DateTimeInput", "TimeInput", "Resizable", "Lightbox"],
+    "why": "plan v2 2.2 rows marked unused or follow-up: each is blocked for a technical reason (Slider has no root className, AppShell injects a skip link and mobile-nav testids, Chat and Markdown clash with the app's own streaming and message model) or is not needed.",
+    "commands": ["astryx init", "astryx swizzle"],
+    "commandsWhy": "init writes AGENTS.md; swizzle and xstyle need the StyleX compiler, which the Vite build does not run."
+  }
+}

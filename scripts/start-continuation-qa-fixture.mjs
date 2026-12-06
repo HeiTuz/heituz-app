@@ -1,0 +1,10 @@
+import { cp, mkdir, mkdtemp, writeFile, symlink, realpath } from 'node:fs/promises';
+import { join } from 'node:path';
+import { spawn } from 'node:child_process';
+const source=process.cwd(), root=await realpath(await mkdtemp('/tmp/imggen2-continuation-server-'));
+await mkdir(join(root,'ui'));await mkdir(join(root,'.offline-preview-data'));
+for(const name of ['lib','routes','bin','server.js','config.js','package.json'])await cp(join(source,name),join(root,name),{recursive:true});
+await symlink(join(source,'ui/dist'),join(root,'ui/dist'));await symlink(join(source,'node_modules'),join(root,'node_modules'));await writeFile(join(root,'empty.env'),'');
+await writeFile(join(root,'fixture.mjs'),`import {buildApp,createRuntimeContext} from './server.js';\nconst ctx=await createRuntimeContext(),app=buildApp(ctx);\nconst server=app.listen(0,'127.0.0.1',()=>console.log(JSON.stringify({fixtureReady:true,root:${JSON.stringify(root)},port:server.address().port})));`);
+const child=spawn('/opt/homebrew/bin/node',['fixture.mjs'],{cwd:root,env:{PATH:'/opt/homebrew/bin:/usr/bin:/bin',NODE_ENV:'development',IMGGEN2_OFFLINE_PREVIEW:'1',IMGGEN2_CONFIG_DIR:join(root,'.offline-preview-data'),DOTENV_CONFIG_PATH:join(root,'empty.env'),IMGGEN2_LOG_LEVEL:'silent'},stdio:['ignore','inherit','inherit']});
+process.on('SIGTERM',()=>child.kill('SIGTERM'));process.on('SIGINT',()=>child.kill('SIGTERM'));child.on('exit',code=>process.exit(code??0));

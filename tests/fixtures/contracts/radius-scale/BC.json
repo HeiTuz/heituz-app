@@ -1,0 +1,37 @@
+[
+  {
+    "file": "ui/src/styles/quota-card.css",
+    "atRule": null,
+    "selector": ".quota-bar__fill",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/quota-card.css",
+    "atRule": null,
+    "selector": ".quota-bar__track",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/run-plan-dialog.css",
+    "atRule": null,
+    "selector": ".run-plan__action",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/run-plan-dialog.css",
+    "atRule": null,
+    "selector": ".run-plan__name-field input",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/run-plan-dialog.css",
+    "atRule": null,
+    "selector": ".run-plan__amount",
+    "expected": "var(--r-xl)",
+    "important": false
+  }
+]

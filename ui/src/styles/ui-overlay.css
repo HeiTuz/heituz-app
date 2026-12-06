@@ -1,0 +1,22 @@
+/* Overlay primitives (components/ui/overlay). Class selectors only, app tokens only, no radius. */
+
+.ui-info-tip { display: inline-flex; align-items: center; vertical-align: middle; }
+
+/* A toast keeps the app's own markup (.toast, .toast__message, .toast__cta, .toast__dismiss) and is hosted inside astryx's card, which draws the frame. */
+
+/* A toast's tone (ui/overlay/toast): the icon and word sit ahead of the message on the same line. */
+.toast.ui-toast .toast__status { margin-inline-end: var(--sp-2); vertical-align: middle; }
+
+/* Two buttons under the message: one row across the card, the first as the card lays it out and the second quieter beside it. */
+.toast.ui-toast .toast__actions { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; gap: var(--sp-2); min-width: 0; }
+.toast.ui-toast .toast__actions > .toast__cta { grid-column: auto; grid-row: auto; flex: 0 1 auto; }
+.toast.ui-toast .toast__actions > .toast__cta--secondary { background: transparent; border-color: transparent; color: var(--bg); text-decoration: underline; }
+
+/* The card around a toast is astryx's inverted surface (ink with page-coloured text): the app's own toast markup reads the page colour on it. The
+   tone's icon and word follow, so no signal depends on a hue; the buttons keep the light fill the legacy card gave them. */
+.toast.ui-toast,
+.toast.ui-toast .toast__message,
+.toast.ui-toast .toast__dismiss,
+.toast.ui-toast .ui-status-mark,
+.toast.ui-toast .ui-status-mark__icon,
+.toast.ui-toast .ui-status-mark__label { color: var(--bg); }

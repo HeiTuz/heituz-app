@@ -1,0 +1,202 @@
+/* The result area: a large preview, the request that made it, what can be done with it, and the conversation's results.
+   The caption, the actions and the filmstrip are absent while there is no result, so only the preview takes spare height. */
+.agent-stage {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.agent-stage > * {
+  flex: 0 0 auto;
+}
+
+.agent-stage__header {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.agent-stage > .agent-stage__viewport {
+  flex: 1 1 auto;
+}
+
+.agent-stage__viewport {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  display: grid;
+  /* One cell exactly as large as the area: an automatic track would grow to the picture's own size and crop a tall one. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: var(--bg);
+}
+
+.agent-stage__viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.agent-stage__empty {
+  display: grid;
+  place-items: center;
+  gap: var(--sp-2);
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.agent-stage__empty > span {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.agent-stage__empty small {
+  max-width: 32ch;
+  color: var(--text-faint);
+}
+
+/* The request that made the result on screen. Two lines at most: the picture is what this area is for. */
+.agent-stage__caption {
+  margin: 0;
+  padding: var(--sp-3) 14px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* What can be done with the result on screen: the row of the dictionary's actions (components/ui buttons and "more" menu) and, apart from
+   it, the conversation's own "edit this picture". The row's right edge is "more", alone on its line when the row wraps. */
+.agent-result-bar {
+  display: grid;
+  gap: var(--sp-2);
+  padding: 10px 14px var(--sp-3);
+}
+
+.agent-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.agent-result-actions__more {
+  margin-left: auto;
+}
+
+/* Why a button of the row is off, in words (a hint is nothing on a phone). */
+.agent-result-actions__why { flex: 1 0 100%; margin: 0; color: var(--text-muted); font-size: var(--fs-caption); line-height: var(--lh-tight); }
+
+/* The conversation's control stands under the row, set off by a hairline: it is about what the next message changes, not about the result. */
+.agent-result-bar__conversation {
+  display: flex;
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--border);
+}
+
+.agent-stage__filmstrip {
+  /* Without min-width the flex row grows past its grid track, so trailing
+     thumbs stay focusable while being clipped by .agent-stage's overflow. */
+  min-width: 0;
+  display: flex;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.agent-stage__filmstrip .agent-result-thumb {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: var(--r-lg);
+}
+
+.agent-stage__filmstrip .agent-result-thumb.is-selected {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* The picture the assistant edits next keeps a mark while another result is being looked at. */
+.agent-result-thumb.is-edit-target {
+  position: relative;
+}
+
+.agent-result-thumb.is-edit-target::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: var(--accent);
+}
+
+.agent-video-preview {
+  position: absolute;
+  inset: 14px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.agent-video-preview video {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  background: var(--bg);
+}
+
+.agent-video-preview__skeleton,
+.agent-video-preview__error {
+  position: absolute;
+  inset: 0 0 38px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+}
+
+.agent-video-preview__error button,
+.agent-video-preview__toolbar a {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--control-bg);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+
+.agent-video-preview__toolbar {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: var(--sp-1) var(--sp-2);
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+}

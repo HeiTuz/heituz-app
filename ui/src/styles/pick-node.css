@@ -1,0 +1,5 @@
+/* The pick node (image.pick): it shares the result list and thumbnail of the two decomposition nodes (split-node.css) and adds the one thing they do not have. */
+.pick-node { display: grid; gap: var(--sp-2); }
+/* The item a node is set to use but has not been bound to on this result: a dashed amber border, apart from the accent border of the one handed on. The notice above the list says it in words. */
+.split-node__item.is-criterion { border-style: dashed; border-color: var(--state-warning); }
+.pick-node .video-node__actions .btn:disabled { opacity: .6; }

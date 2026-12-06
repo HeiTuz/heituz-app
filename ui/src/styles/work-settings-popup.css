@@ -1,0 +1,3 @@
+/* The work defaults dialog (WorkSettingsPopup.tsx), inside a Modal: the frame, title, body and action row are ui-dialogs.css. A field fills the dialog's width. */
+.work-settings-popup .ui-select { width: 100%; }
+.work-settings-popup__hint { word-break: keep-all; overflow-wrap: anywhere; }

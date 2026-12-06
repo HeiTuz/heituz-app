@@ -1,0 +1,19 @@
+{
+  "$comment": [
+    "Advisories the audit gate excludes, one entry per GHSA per scope.",
+    "Every field is mandatory and `expires` is enforced: an expired entry stops excluding",
+    "and the gate goes red again, so an exception cannot quietly become permanent.",
+    "Add an entry only with evidence that the code path is unreachable or the risk is",
+    "genuinely accepted; a new advisory on the same package is NOT covered."
+  ],
+  "exceptions": [
+    {
+      "ghsa": "GHSA-vfj7-8cjw-p6xm",
+      "package": "braces",
+      "scope": "root",
+      "reason": "Unreachable vulnerable pattern parsing: the sole production trash caller passes glob:false; real installed trash regression and a positive control verify the glob boundary. Maintainers revalidate on dependency/caller changes and before expiry.",
+      "evidence": "tests/system-trash-glob-safety.test.ts; tests/audit-trash-graph-contract.test.ts; tests/audit-gate-contract.test.ts; trash10.1.1/globby14.1.0/fast-glob3.3.3/micromatch4.0.8/braces3.0.3",
+      "expires": "2026-10-17T00:00:00.000Z"
+    }
+  ]
+}

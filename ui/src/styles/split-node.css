@@ -1,0 +1,30 @@
+/* What the two decomposition nodes (layers and segment) share: the list of result files with the one handed downstream marked, and the thumbnail that shows which part of a result is transparent. */
+.split-node__items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); max-height: 220px; overflow-y: auto; margin: 0; padding: var(--sp-1); list-style: none; }
+.split-node__item { position: relative; display: grid; gap: var(--sp-1); width: 100%; min-width: 0; padding: var(--sp-1); border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: var(--fs-caption); cursor: pointer; }
+/* The name is one line, cut with an ellipsis: a name that wrapped ("Base image" in a narrow node) made its row taller than the others, and a name given room for
+   two lines would make every row taller on a phone. The whole name stays in the button's text (its accessible name) and in its title. */
+.split-node__item > span:last-child { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: start; }
+/* The pick is told by the accent border and a check mark (the shared CheckIcon), not by an outline: the outline is the keyboard focus ring, and the two must not read as one. */
+.split-node__item.is-picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.split-node__check { position: absolute; top: var(--sp-1); right: var(--sp-1); display: grid; place-items: center; width: calc(var(--sp-2) * 2); height: calc(var(--sp-2) * 2); border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); pointer-events: none; }
+.split-node__item:focus-visible { outline: 2px solid var(--focus-ring-strong); outline-offset: 2px; }
+.split-node__item:disabled { cursor: default; opacity: 0.7; }
+/* The cut-out being copied into the library: a dashed accent border and a turning mark on its own button (the dash is not the picked border, and the mark is not the check),
+   at full strength while the buttons around it stay dimmed. */
+.split-node__item.is-busy:disabled { opacity: 1; border-style: dashed; border-color: var(--accent); }
+.split-node__item-busy { position: absolute; top: var(--sp-1); right: var(--sp-1); }
+.split-thumb { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--surface); }
+.split-thumb svg { position: absolute; inset: 0; }
+.split-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.split-thumb__checker-a { fill: var(--checker-a); }
+.split-thumb__checker-b { fill: var(--checker-b); }
+/* What the node is doing: one line with a turning mark (slower, not still, when the user asks for less motion). */
+.split-node__status { display: flex; align-items: center; gap: var(--sp-2); }
+.split-node__spinner { flex: none; width: var(--sp-3); height: var(--sp-3); border: 2px solid var(--border-strong); border-top-color: var(--accent); border-radius: var(--r-pill); animation: split-node-spin 0.8s linear infinite; }
+@keyframes split-node-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .split-node__spinner { animation-duration: 2.4s; } }
+/* Red is for what went wrong; amber is for what needs a decision or a look (a request in doubt, an out-of-date result, a missing key). Both carry a mark (ui-feedback.css), so the colour is not the only signal. */
+.split-node__problem { color: var(--state-error-text); }
+.split-node__notice { color: var(--state-warning-text); }
+/* A disabled run button stays readable: the generic .45 dimming leaves the label under 3:1 on the light theme's dark accent. */
+.layers-node__result .video-node__actions .btn:disabled, .segment-node__result .video-node__actions .btn:disabled { opacity: .6; }

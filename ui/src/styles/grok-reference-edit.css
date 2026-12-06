@@ -1,0 +1,8 @@
+.grok-reference-edit { display: grid; gap: var(--sp-3); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.grok-reference-edit label { display: grid; gap: var(--sp-2); min-width: 0; }
+.grok-reference-edit input, .grok-reference-edit textarea { width: 100%; min-width: 0; }
+.grok-reference-edit input, .grok-reference-edit input::file-selector-button { min-height: var(--control-h); }
+.grok-reference-edit li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); overflow-wrap: anywhere; }
+.grok-reference-edit ul { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.grok-reference-edit p { margin: 0; font-size: var(--fs-small); }
+@media (max-width: 800px) { .grok-reference-edit button, .grok-reference-edit input { min-height: var(--touch-min); } }

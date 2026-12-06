@@ -1,0 +1,117 @@
+{
+ "title": "Prompt chain with an element reference",
+ "nodes": [
+  {
+   "id": "txt",
+   "x": 0,
+   "y": 0,
+   "data": {
+    "nodeType": "text-input",
+    "prompt": "a mug"
+   }
+  },
+  {
+   "id": "mpw",
+   "x": 300,
+   "y": 0,
+   "data": {
+    "nodeType": "mpw",
+    "mpwEnabled": true
+   }
+  },
+  {
+   "id": "el",
+   "x": 0,
+   "y": 300,
+   "data": {
+    "nodeType": "element-reference",
+    "elementId": "el_1",
+    "elementName": "Mug"
+   }
+  },
+  {
+   "id": "a",
+   "x": 0,
+   "y": 600,
+   "data": {
+    "serverNodeId": "srv_a"
+   }
+  },
+  {
+   "id": "t",
+   "x": 600,
+   "y": 0,
+   "data": {
+    "prompt": ""
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "source": "txt",
+   "target": "mpw",
+   "data": {
+    "sourceHandle": "prompt-out",
+    "targetHandle": "prompt-in"
+   }
+  },
+  {
+   "id": "e2",
+   "source": "mpw",
+   "target": "t",
+   "data": {
+    "sourceHandle": "prompt-out",
+    "targetHandle": "prompt-in"
+   }
+  },
+  {
+   "id": "e3",
+   "source": "el",
+   "target": "t",
+   "data": {
+    "sourceHandle": "refs",
+    "targetHandle": "target-left"
+   }
+  },
+  {
+   "id": "e4",
+   "source": "a",
+   "target": "t",
+   "data": {
+    "sourceHandle": "source-right",
+    "targetHandle": "target-left"
+   }
+  }
+ ],
+ "expected": {
+  "edges": {
+   "e1": [
+    "prompt",
+    0
+   ],
+   "e2": [
+    "prompt",
+    0
+   ],
+   "e3": [
+    "refs",
+    0
+   ],
+   "e4": [
+    "source",
+    0
+   ]
+  },
+  "nodes": {
+   "t": {
+    "parent": "srv_a",
+    "extras": []
+   },
+   "mpw": {
+    "parent": null,
+    "extras": []
+   }
+  }
+ }
+}

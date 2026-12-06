@@ -1,0 +1,138 @@
+{
+  "nodes": [
+    {
+      "id": "ref",
+      "type": "elementReferenceNode",
+      "x": 0,
+      "y": 0,
+      "data": {
+        "nodeType": "element-reference",
+        "kind": "reference",
+        "elementName": "입력 이미지",
+        "refCount": 0,
+        "missing": true,
+        "status": "idle",
+        "elementId": null
+      }
+    },
+    {
+      "id": "text",
+      "type": "textNode",
+      "x": 0,
+      "y": 240,
+      "data": {
+        "nodeType": "text-input",
+        "kind": "prompt",
+        "prompt": "",
+        "status": "idle"
+      }
+    },
+    {
+      "id": "mpw",
+      "type": "mpwNode",
+      "x": 300,
+      "y": 240,
+      "data": {
+        "nodeType": "mpw",
+        "mpwEnabled": true,
+        "status": "idle",
+        "mpwEngine": "codex",
+        "mpwModel": "gpt-6.1-sol"
+      }
+    },
+    {
+      "id": "grok",
+      "type": "imageNode",
+      "x": 720,
+      "y": 0,
+      "data": {
+        "kind": "generator",
+        "provider": "grok",
+        "model": "grok-imagine-image-2.0",
+        "status": "idle",
+        "n": 8,
+        "workflowDraft": {
+          "version": 1,
+          "presetIds": [],
+          "insertedPrompts": [],
+          "promptMode": "direct",
+          "requestOptions": {
+            "quality": "low",
+            "format": "png",
+            "size": "grok:1:1:1k",
+            "webSearchEnabled": false
+          }
+        },
+        "size": "grok:1:1:1k"
+      }
+    },
+    {
+      "id": "save",
+      "type": "imageSaveNode",
+      "x": 1140,
+      "y": 160,
+      "data": {
+        "nodeType": "image-save",
+        "label": "이미지 저장",
+        "status": "idle"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "ref-mpw",
+      "source": "ref",
+      "target": "mpw",
+      "data": {
+        "sourceHandle": "refs",
+        "targetHandle": "refs-in",
+        "toPort": "refs",
+        "toIndex": 0
+      }
+    },
+    {
+      "id": "text-mpw",
+      "source": "text",
+      "target": "mpw",
+      "data": {
+        "sourceHandle": "prompt-out",
+        "targetHandle": "prompt-in",
+        "toPort": "prompt",
+        "toIndex": 0
+      }
+    },
+    {
+      "id": "ref-grok",
+      "source": "ref",
+      "target": "grok",
+      "data": {
+        "sourceHandle": "refs",
+        "targetHandle": "refs-in",
+        "toPort": "refs",
+        "toIndex": 0
+      }
+    },
+    {
+      "id": "mpw-grok",
+      "source": "mpw",
+      "target": "grok",
+      "data": {
+        "sourceHandle": "prompt-out",
+        "targetHandle": "prompt-in",
+        "toPort": "prompt",
+        "toIndex": 0
+      }
+    },
+    {
+      "id": "grok-save",
+      "source": "grok",
+      "target": "save",
+      "data": {
+        "sourceHandle": "images-out",
+        "targetHandle": "images-in",
+        "toPort": "images",
+        "toIndex": 0
+      }
+    }
+  ]
+}

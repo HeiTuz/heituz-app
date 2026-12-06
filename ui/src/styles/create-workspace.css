@@ -1,0 +1,93 @@
+/* Existing tokens and generation components, arranged around one input/output flow. */
+/* The rail's box rule below applies to every workspace, not only this one; the rail width token (--nav-rail-w) is defined in ui-shell.css. */
+/* The rail is a column of its own: a window too short for its items scrolls inside the rail. */
+.app > .nav-rail:not(.nav-rail--mobile) { width: var(--nav-rail-w); padding-top: 52px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
+.app.app--create { grid-template-columns: var(--nav-rail-w) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.app--create .sidebar-top { width: max(var(--nav-rail-w), var(--chrome-strip-w)); }
+.create-workspace {
+  grid-column: 2; grid-row: 1; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; height: 100dvh; background: var(--bg);
+}
+.create-workspace__header { min-height: 52px; padding: 0 var(--sp-5) 0 max(var(--sp-5), var(--chrome-head-inset)); border-bottom: 1px solid var(--hairline); }
+/* The reason "move to workflow" is off sits beside the button it explains, in the same row of the head's actions. */
+.create-workspace__reason { max-width: 32ch; margin: 0; color: var(--text-muted); font-size: var(--fs-small); line-height: var(--lh-body); text-align: end; }
+.create-workspace__body { display: flex; flex: 1; min-width: 0; min-height: 0; }
+.create-workspace__inputs {
+  width: 340px; flex: 0 0 340px; min-height: 0; display: flex; flex-direction: column;
+  border-right: 1px solid var(--hairline); background: var(--surface);
+}
+.create-workspace__fields { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 18px; }
+/* The footer is not part of the scrolling fields: the generate button stays on screen on a 600px-high window. */
+.create-workspace__submit {
+  flex: 0 0 auto; max-height: 55%; overflow-y: auto; padding: 10px 18px 14px;
+  border-top: 1px solid var(--hairline); background: var(--surface);
+}
+.create-workspace__model { margin-bottom: var(--sp-1); }
+/* The model card has the whole column: the sidebar's 178px cap is for the old right panel. */
+.create-workspace__model .gen-provider-model { max-width: none; gap: 6px; }
+.create-workspace__model .gen-provider-model__select { flex: 1 1 8em; width: auto; min-width: 0; }
+.create-workspace__inputs .right-panel-settings { padding: 0; }
+.create-workspace__inputs .composer { margin: 0 0 var(--sp-1); }
+.create-workspace__inputs .composer__textarea { min-height: 130px; }
+@media (max-height: 700px) { .create-workspace__inputs .composer__textarea { min-height: 88px; } }
+.create-workspace__submit .generate-btn { width: 100%; }
+/* The summary lines run together so the footer stays short; the cost line keeps a row of its own. */
+.create-workspace__submit .generation-summary { display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 0 0 6px; }
+.create-workspace__submit .generation-summary .cost-line { flex: 1 0 100%; }
+.create-workspace__output > .hold-notice { margin: 10px var(--sp-5) 0; }
+.create-workspace__tools { margin-top: var(--sp-4); border-top: 1px solid var(--hairline-soft); padding-top: var(--sp-3); }
+.create-workspace__tools summary { min-height: 24px; padding-block: 3px; box-sizing: border-box; font-size: var(--fs-small); cursor: pointer; }
+.create-workspace__output { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.create-workspace__views { padding: 14px var(--sp-5); border-bottom: 1px solid var(--hairline-soft); }
+/* The switch is a select, so it does not read as a second row of header pills; its name is spoken, not shown. */
+.create-workspace__views .option-group { width: min(220px, 100%); }
+.create-workspace__views .section-title { display: none; }
+.create-workspace__stage { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-5); }
+/* The stage takes focus from the program on submit (tabIndex -1): the ring is inset so the scroller does not clip it. */
+.create-workspace__stage:focus { outline: none; }
+.create-workspace__stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* The stage is the only scroller of the output area: the plain result view grows with its content instead of clipping it, so the action row is reached by scrolling the stage. Canvas mode is a fixed-size pan/zoom surface and keeps a definite height. */
+.create-workspace__stage { --create-result-frame-h: clamp(200px, 40dvh, 420px); }
+.create-workspace__stage > .canvas { height: 100%; min-height: 300px; padding: 0; }
+.create-workspace__stage > .canvas:not(.canvas--mode-open) { height: auto; overflow: visible; align-items: flex-start; }
+.create-workspace__stage > .canvas:not(.canvas--mode-open) .result-container.visible { height: auto; max-height: none; overflow: visible; }
+.create-workspace__stage > .canvas:not(.canvas--mode-open) .result-preview-frame { flex: 0 0 auto; min-height: var(--create-result-frame-h); }
+.create-workspace__stage > .canvas:not(.canvas--mode-open) .result-preview-frame .result-img { max-height: var(--create-result-frame-h); }
+.create-workspace__stage .home-presets { max-width: 1080px; margin: 0 auto; }
+/* The feed's cards are square covers, so they take home's fixed columns (eight cards make 4x2) instead of filling the row: auto-fit gave 5+3, one column on a phone, and a huge card for a short feed. The steps come earlier than home's because this column is narrower than the window. */
+.create-workspace__stage .home-presets__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1320px) { .create-workspace__stage .home-presets__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .create-workspace__stage .home-presets__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Home sets the section heading through .home-studio, which this screen does not have. */
+.create-workspace__stage .home-presets h2 { font: 600 var(--fs-heading)/var(--lh-body) var(--font); }
+.create-workspace__output > .history-strip {
+  position: static; display: flex; flex-direction: row; width: 100%; height: 78px; flex: 0 0 78px;
+  padding: var(--sp-2); overflow-x: auto; overflow-y: hidden; border-top: 1px solid var(--hairline); border-left: 0;
+}
+.create-workspace__output .history-thumb { flex: 0 0 60px; width: 60px; height: 60px; }
+.history-thumb--selectable {
+  appearance: none; display: block; padding: 0; overflow: hidden;
+  background: none; color: inherit; font: inherit;
+}
+.history-thumb--selectable:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; opacity: 1; }
+.history-thumb--selectable > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1050px) and (min-width: 801px) {
+  .create-workspace__inputs { width: 310px; flex-basis: 310px; }
+  .create-workspace__fields { padding: 14px; }
+  .create-workspace__submit { padding: 10px 14px var(--sp-3); }
+}
+@media (max-width: 800px) {
+  .app.app--create { grid-template-columns: 1fr; height: auto; min-height: 100dvh; }
+  .create-workspace { grid-column: 1; height: auto; min-height: calc(100dvh - 64px); }
+  .create-workspace__header { padding: 0 var(--sp-3); }
+  /* The result is the screen; the form is the sheet the bar under it opens (ui-create.css), so nothing stacks above it. */
+  .create-workspace__body { flex-direction: column; }
+  .create-workspace__stage { min-height: 300px; padding: 14px; }
+  /* The last row (the history strip with the gallery button, then the bar) ends above the tab bar and the preview strip instead of under them. */
+  .create-workspace { padding-bottom: calc(var(--mobile-nav-h) + var(--preview-banner-h, 0px)); }
+  /* Touch targets: control-shapes.css makes the shared controls 44px from 680px down; this screen is a phone layout from 800px, so it carries the same size across that range and for the controls that are not shared ones. */
+  .create-workspace :is(.ctl-select__trigger, .action-btn, .option-btn, .composer__tool, .multimode-toggle__button, .generate-row__readiness, .create-workspace__action, .create-workspace__more > :first-child, .mpw-switch__toggle, .web-search-toggle--label) { min-height: var(--touch-min); }
+  .create-workspace :is(.create-workspace__tools > summary, .form-steps__summary, .form-detail > summary, .provider-compat-details > summary) { min-height: var(--touch-min); padding-block: var(--sp-3); }
+  .create-workspace .generate-row { grid-template-columns: minmax(0, 1fr) var(--touch-min); }
+  .create-workspace .generate-row--solo { grid-template-columns: minmax(0, 1fr); }
+}

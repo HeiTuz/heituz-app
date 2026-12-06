@@ -1,0 +1,149 @@
+[
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".composer__dropzone",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".gallery__chain-btn",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".gallery__chain-overlay",
+    "expected": "0 0 var(--r-sm) var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".gallery__delete",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".gallery__load-more button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".gallery__play-badge",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".gallery__search",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".gallery__storage-button",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".gallery__tile",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".gallery__undo",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".gallery__undo button",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".history-thumb__play-badge",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/gallery-modal.css",
+    "atRule": null,
+    "selector": ".video-thumb-placeholder",
+    "expected": "inherit",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/onboarding.css",
+    "atRule": null,
+    "selector": ".onboarding__step-num",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/result-restore.css",
+    "atRule": null,
+    "selector": ".settings-restore__preview img",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/result-restore.css",
+    "atRule": null,
+    "selector": ".composer__tray-origin",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/result-restore.css",
+    "atRule": null,
+    "selector": ".gallery__parent",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/ui-dialogs.css",
+    "atRule": null,
+    "selector": ".ui-dialog__pair",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/ui-dialogs.css",
+    "atRule": null,
+    "selector": ".ui-dialog__text",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/ui-dialogs.css",
+    "atRule": null,
+    "selector": ".ui-dialog__tag",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/ui-dialogs.css",
+    "atRule": null,
+    "selector": ".ui-dialog.metadata-restore .metadata-restore__preview",
+    "expected": "var(--r-xl)",
+    "important": false
+  }
+]

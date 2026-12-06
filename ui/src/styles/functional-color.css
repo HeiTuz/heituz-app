@@ -1,0 +1,23 @@
+/* Functional colours: the few places where the colour itself is the information (colour channels, keep/remove marks).
+   Everything else in the interface is monochrome. These tokens are the only way a stylesheet reaches a hue.
+   The three hues below are the only chromatic literals a stylesheet may hold outside user content (tests/ui-monotone-contract.test.ts). */
+:root {
+  --fx-red: #ef4444;
+  --fx-green: #22c55e;
+  --fx-blue: #4a9eff;
+
+  /* Retouch curve and histogram channels (R/G/B are the data, not a status). */
+  --fx-channel-r: var(--fx-red);
+  --fx-channel-g: var(--fx-green);
+  --fx-channel-b: var(--fx-blue);
+
+  /* Background cleanup brush overlay: remove and keep. */
+  --fx-cleanup-remove: var(--fx-red);
+  --fx-cleanup-preserve: var(--fx-green);
+}
+
+:root[data-theme="light"] {
+  --fx-red: #b92332;
+  --fx-green: #176837;
+  --fx-blue: #1b63bc;
+}

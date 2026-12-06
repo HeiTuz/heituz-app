@@ -1,0 +1,128 @@
+/* The styles screen: a photo filter app's layout. The picture fills what is left above, the two strips and the one button sit
+   under it in thumb reach. No sidebar, like the photo-edit screen; on a phone the tab bar stays visible under everything. */
+.app[data-ui-mode="styles"] { grid-template-columns: var(--nav-rail-w) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100dvh; overflow: hidden; }
+.styles-studio { grid-column: 2; grid-row: 1; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: var(--sp-3); width: min(100%, 720px); min-width: 0; min-height: 0; height: 100dvh; margin: 0 auto; padding: var(--sp-4) var(--sp-4) var(--sp-4); background: var(--bg); color: var(--text); overflow: hidden; }
+.styles-studio__file { display: none; }
+
+.styles-studio__preview { position: relative; display: grid; place-items: center; min-height: 0; overflow: hidden; border-radius: var(--r-xl); background: var(--surface); }
+.styles-studio__image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.styles-studio__compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); width: 100%; height: 100%; min-height: 0; padding: var(--sp-2); }
+.styles-studio__compare-panel { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--sp-2); min-width: 0; min-height: 0; margin: 0; }
+.styles-studio__compare-panel img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.styles-studio__compare-panel figcaption { color: var(--text-dim); font: 500 var(--fs-small)/var(--lh-body) var(--font); text-align: center; }
+.styles-studio__preview--empty { align-content: center; gap: var(--sp-2); padding: var(--sp-6); text-align: center; }
+.styles-studio__empty-title { margin: 0; font: 600 var(--fs-heading)/var(--lh-body) var(--font); word-break: keep-all; }
+.styles-studio__empty-body { margin: 0; color: var(--text-muted); font: 400 var(--fs-body-lg)/var(--lh-body) var(--font); word-break: keep-all; }
+.styles-studio__chip { position: absolute; inset-block-end: var(--sp-3); inset-inline-end: var(--sp-3); min-height: var(--control-h-sm); padding: 0 var(--sp-3); border: 1px solid var(--border-strong); border-radius: var(--r-pill); background: var(--surface-3); color: var(--text); font: 500 var(--fs-small)/var(--lh-body) var(--font); white-space: nowrap; cursor: pointer; }
+.styles-studio__chip[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
+.styles-studio__chip::after { content: ""; position: absolute; top: 50%; left: 50%; width: 100%; min-width: var(--touch-min); height: var(--touch-min); transform: translate(-50%, -50%); }
+.styles-studio__busy { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-2); background: color-mix(in srgb, var(--bg) 72%, transparent); text-align: center; }
+.styles-studio__spinner { width: 32px; height: 32px; border: 3px solid var(--border-strong); border-top-color: var(--text); border-radius: var(--r-pill); animation: spin 0.9s linear infinite; }
+.styles-studio__busy-title { font: 600 var(--fs-heading-sm)/var(--lh-body) var(--font); }
+.styles-studio__busy-hint { color: var(--text-dim); font: 400 var(--fs-body)/var(--lh-body) var(--font); }
+.styles-studio__error { margin: 0; color: var(--state-error-text); font: 500 var(--fs-body)/var(--lh-body) var(--font); text-align: center; word-break: keep-all; }
+
+.styles-studio__controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; }
+.styles-studio__row { display: grid; gap: var(--sp-2); min-width: 0; }
+.styles-studio__row-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: var(--control-h-sm); }
+.styles-studio__row-head h2 { margin: 0; color: var(--text-dim); font: 600 var(--fs-body)/var(--lh-body) var(--font); }
+.styles-studio__text-btn { position: relative; flex: 0 0 auto; white-space: nowrap; min-height: var(--control-h-sm); padding: 0 var(--sp-2); border: 0; background: transparent; color: var(--text); font: 500 var(--fs-body)/var(--lh-body) var(--font); cursor: pointer; }
+.styles-studio__text-btn::after { content: ""; position: absolute; inset: -8px 0; }
+.styles-studio__text-btn:hover { color: var(--text-dim); }
+
+/* Both strips scroll sideways with a finger and snap to items; the scrollbar is hidden because the cut-off last item shows there is more. */
+.styles-studio__photos, .styles-studio__styles { display: flex; gap: var(--sp-3); margin: 0; padding: 2px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+.styles-studio__photos::-webkit-scrollbar, .styles-studio__styles::-webkit-scrollbar { display: none; }
+.styles-studio__photo-item { position: relative; display: grid; justify-items: center; gap: var(--sp-1); flex: none; scroll-snap-align: start; }
+.styles-studio__photo { position: relative; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.styles-studio__photo img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.styles-studio__photo.is-selected { border-color: var(--accent); }
+.styles-studio__photo:disabled:not(.styles-studio__photo--add) { cursor: not-allowed; opacity: 0.6; }
+.styles-studio__photo--add { border: 1px dashed var(--border-strong); }
+.styles-studio__photo--add:disabled { cursor: progress; opacity: 0.6; }
+.styles-studio__photo-badge { position: absolute; inset-block-end: 2px; inset-inline-end: 2px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: var(--r-pill); background: var(--accent); color: var(--bg); }
+.styles-studio__photo-tools { display: flex; gap: var(--sp-4); }
+.styles-studio__tool:disabled { cursor: not-allowed; opacity: 0.5; }
+.styles-studio__tool { position: relative; display: grid; place-items: center; width: var(--control-h-sm); height: var(--control-h-sm); padding: 0; border: 1px solid var(--border); border-radius: var(--r-pill); background: var(--surface); color: var(--text); font: 600 var(--fs-body-lg)/1 var(--font); cursor: pointer; }
+.styles-studio__tool::after { content: ""; position: absolute; top: 50%; left: 50%; width: var(--touch-min); height: var(--touch-min); transform: translate(-50%, -50%); }
+.styles-studio__tool[aria-pressed="true"] { border-color: var(--accent); }
+
+.styles-studio__styles > li { flex: none; scroll-snap-align: start; }
+.styles-studio__style { display: grid; justify-items: center; gap: var(--sp-1); width: 72px; padding: 0; border: 0; background: transparent; color: var(--text-dim); cursor: pointer; }
+.styles-studio__style:disabled { cursor: not-allowed; opacity: 0.5; }
+.styles-studio__swatch { display: grid; place-items: center; width: 64px; height: 64px; border: 2px solid transparent; border-radius: var(--r-xl); color: #fff; font: 600 var(--fs-title)/1 var(--font); }
+.styles-studio__swatch--cover { overflow: hidden; background: var(--surface-2); }
+.styles-studio__swatch--cover img { width: 100%; height: 100%; object-fit: cover; }
+.styles-studio__family { max-width: min(240px, 68%); min-height: var(--control-h-sm); padding: 0 var(--sp-2); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 500 var(--fs-small)/var(--lh-body) var(--font); }
+.styles-studio__feed-state { margin: 0; color: var(--text-muted); font: 400 var(--fs-body)/var(--lh-body) var(--font); }
+.styles-studio__feed-state p { margin: 0 0 var(--sp-2); }
+.styles-studio__more { width: 100%; min-height: var(--touch-min); }
+.styles-studio__selected-name { margin: 0; color: var(--text); font: 500 var(--fs-small)/var(--lh-body) var(--font); white-space: normal; overflow-wrap: anywhere; }
+.styles-studio__style.is-selected { color: var(--text); }
+.styles-studio__style.is-selected .styles-studio__swatch { border-color: var(--accent); }
+.styles-studio__style-name { max-width: 72px; overflow: hidden; font: 500 var(--fs-small)/var(--lh-body) var(--font); text-overflow: ellipsis; white-space: nowrap; }
+
+.styles-studio__footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+.styles-studio__actions { display: flex; gap: var(--sp-2); }
+.styles-studio__action-group { display: grid; gap: var(--sp-2); }
+.styles-studio__next { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.styles-studio__action { flex: 1 1 0; min-width: 0; }
+.styles-studio__next .styles-studio__saved-hint { flex: 1 0 100%; }
+.styles-studio__saved-hint { margin: 0; color: var(--text-muted); font: 400 var(--fs-small)/var(--lh-body) var(--font); }
+.styles-studio__candidates { display: flex; gap: var(--sp-2); margin: 0; padding: var(--sp-1); list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.styles-studio__candidate-item { display: grid; justify-items: center; gap: var(--sp-1); flex: none; }
+.styles-studio__candidate { position: relative; display: block; width: 64px; height: 64px; overflow: hidden; }
+.styles-studio__candidate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.styles-studio__candidate span { position: absolute; inset-block-end: 0; inset-inline-end: 0; padding: 0 var(--sp-1); background: var(--surface); font: 500 var(--fs-small)/var(--lh-body) var(--mono); }
+.styles-studio__compare-choice { min-height: var(--touch-min); }
+/* A7: the lane, model and who pays, one quiet line under the button; "Change" opens the app's own select in place. */
+.styles-studio__model { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+.styles-studio__model-line { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-2); margin: 0; color: var(--text-muted); font: 400 var(--fs-small)/var(--lh-body) var(--font); }
+.styles-studio__model-line > span { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.styles-studio__model-billing { display: inline-block; max-width: 100%; color: var(--text-dim); }
+.styles-studio__model-select { padding: var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+/* The buttons are astryx's (primary for the one main action, secondary for the rest); this only lays them out. */
+.styles-studio__primary { flex: 1; }
+
+@media (max-width: 800px) {
+  .app[data-ui-mode="styles"] { grid-template-columns: minmax(0, 1fr); }
+  .styles-studio { grid-column: 1; grid-template-rows: auto minmax(240px, 1fr) minmax(0, auto); width: 100%; padding: max(var(--sp-3), env(safe-area-inset-top)) var(--sp-4) calc(var(--mobile-nav-h) + var(--preview-banner-h, 0px) + var(--sp-3)); }
+  .styles-studio__photo { width: 52px; height: 52px; }
+  .styles-studio__text-btn, .styles-studio__family, .styles-studio__footer .ctl-select__trigger { min-width: var(--touch-min); min-height: var(--touch-min); }
+  .styles-studio__controls { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .styles-studio__footer { position: sticky; inset-block-end: 0; padding-top: var(--sp-3); background: var(--bg); }
+}
+
+/* A computer: the picture takes the window and the choices sit in a fixed panel beside it, like a photo editor's inspector. Both
+   rows wrap into grids, since a mouse has no sideways swipe, and the button stays at the panel's foot while the grids scroll. */
+@media (min-width: 801px) {
+  .styles-studio { grid-template-columns: minmax(0, 1fr) clamp(320px, 30vw, 400px); grid-template-rows: auto minmax(0, 1fr); gap: var(--sp-6); width: 100%; padding: var(--sp-6); }
+  .styles-studio__preview { grid-column: 1; grid-row: 2; }
+  .styles-studio__controls { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; gap: var(--sp-5); min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .styles-studio__photos { flex-wrap: wrap; overflow: visible; }
+  .styles-studio__styles { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: var(--sp-3) var(--sp-2); overflow: visible; }
+  .styles-studio__style { width: 100%; }
+  .styles-studio__swatch { width: 100%; height: auto; aspect-ratio: 1; }
+  .styles-studio__style-name { max-width: 100%; }
+  .styles-studio__style:hover:not(:disabled):not(.is-selected) .styles-studio__swatch { border-color: var(--border-strong); }
+  .styles-studio__photo:hover:not(:disabled):not(.is-selected) { border-color: var(--border-strong); }
+  .styles-studio__error { text-align: start; }
+  .styles-studio__footer { position: sticky; inset-block-end: 0; margin-top: auto; padding-top: var(--sp-3); background: var(--bg); }
+}
+/* In the styles screen the lane and the model each take a full row, so their names are read, not cut. */
+.styles-studio__model-select .gen-provider-model { display: grid; gap: var(--sp-2); width: 100%; max-width: none; }
+.styles-studio__model-select .gen-provider-model__select, .styles-studio__model-select .ctl-select__trigger { width: 100%; min-width: 0; }
+/* A6: a photo sent along with the picked one as the same person, and the line that says how many go. */
+.styles-studio__photo-badge--together { inset-inline-start: 2px; inset-inline-end: auto; }
+.styles-studio__note { margin: 0; color: var(--text-muted); font: 400 var(--fs-small)/var(--lh-body) var(--font); word-break: keep-all; }
+
+/* B5: the screen's head, the notice before a run, and the chip that says who pays, directly over the button. */
+.styles-studio__head { grid-column: 1 / -1; padding-block: 0; }
+.styles-studio__payer { display: flex; align-items: center; gap: var(--sp-2); margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
+.styles-studio__guard { width: 100%; }
+@media (max-width: 800px) {
+  .styles-studio__head .page-header__description { display: none; }
+  .styles-studio__primary { min-height: var(--touch-min); }
+  /* The result actions under the picked candidate (the kit's 32px buttons and the "more" menu's trigger) are 44px targets on a phone. */
+  .styles-studio__next button { min-height: var(--touch-min); }
+}

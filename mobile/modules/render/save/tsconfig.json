@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [],
+    "isolatedModules": true,
+    "baseUrl": ".",
+    "paths": {
+      "react-native-nitro-modules": ["../../../engine-harness/node_modules/react-native-nitro-modules"],
+      "@shopify/react-native-skia": [
+        "../../../engine-harness/node_modules/@shopify/react-native-skia/lib/module/index.d.ts"
+      ]
+    }
+  },
+  "include": ["*.ts"]
+}

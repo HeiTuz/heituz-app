@@ -1,0 +1,457 @@
+[
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-bg-picker button",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-bg-picker__swatch",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-empty__cta",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-error",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-error__dismiss",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-field textarea",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-generate",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-popup input",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-popup ul li button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-project__menu",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-project__menu li button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-project__trigger",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-rail__tile",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-tile",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-tile__badge",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-tile__key",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-tile__open-hint",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".assetgen-tile__retry",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".keying-panel",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".keying-panel__advanced",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".keying-panel__error button",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assetgen-workspace.css",
+    "atRule": null,
+    "selector": ".keying-panel__stage",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-clear-btn",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-empty__cta",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-folder-all, .assets-folder-row__name",
+    "expected": "var(--r-sm)",
+    "important": true
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-folder-elements__glyph",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-folder-input",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-folder-row__actions button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-folders__heading button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-load-more",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-tag-filter button",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-tile",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-tile .asset-element-toggle",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-tile__delete",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-tile__media",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-tile__preview",
+    "expected": "inherit",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-tile__preview-hint",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-tile__tags span",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-toolbar input, .assets-toolbar select",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-workspace__detail-close",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/assets-workspace.css",
+    "atRule": null,
+    "selector": ".assets-workspace__detail-rename",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-detail.css",
+    "atRule": null,
+    "selector": ".element-detail input, .element-detail textarea",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-detail.css",
+    "atRule": null,
+    "selector": ".element-detail__actions button, .element-ref-card button, .element-ref-grid__undo button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-detail.css",
+    "atRule": null,
+    "selector": ".element-detail__note-preview",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-detail.css",
+    "atRule": null,
+    "selector": ".element-detail__status",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-detail.css",
+    "atRule": null,
+    "selector": ".element-ref-card",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-detail.css",
+    "atRule": null,
+    "selector": ".element-ref-card__image",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-detail.css",
+    "atRule": null,
+    "selector": ".element-ref-card__image span",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/element-detail.css",
+    "atRule": null,
+    "selector": ".element-ref-grid__undo",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/home-workspace.css",
+    "atRule": null,
+    "selector": ".home-hero__dot",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/home-workspace.css",
+    "atRule": null,
+    "selector": ".home-hero__readiness",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/home-workspace.css",
+    "atRule": null,
+    "selector": ".home-recent-card",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/home-workspace.css",
+    "atRule": null,
+    "selector": ".home-recent-empty",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/home-cards.css",
+    "atRule": null,
+    "selector": ".home-account-pill",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/home-cards.css",
+    "atRule": null,
+    "selector": ".home-attention",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/studio-home.css",
+    "atRule": null,
+    "selector": ".home-preset",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/styles-studio.css",
+    "atRule": null,
+    "selector": ".styles-studio__preview",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/styles-studio.css",
+    "atRule": null,
+    "selector": ".styles-studio__chip",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/styles-studio.css",
+    "atRule": null,
+    "selector": ".styles-studio__spinner",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/styles-studio.css",
+    "atRule": null,
+    "selector": ".styles-studio__photo",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/styles-studio.css",
+    "atRule": null,
+    "selector": ".styles-studio__photo-badge",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/styles-studio.css",
+    "atRule": null,
+    "selector": ".styles-studio__tool",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/styles-studio.css",
+    "atRule": null,
+    "selector": ".styles-studio__swatch",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/styles-studio.css",
+    "atRule": null,
+    "selector": ".styles-studio__model-select",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/styles-studio.css",
+    "atRule": null,
+    "selector": ".styles-studio__family",
+    "expected": "var(--r-md)",
+    "important": false
+  }
+]

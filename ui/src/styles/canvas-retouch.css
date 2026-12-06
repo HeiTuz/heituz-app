@@ -1,0 +1,412 @@
+/* Canvas mode retouch panel: right dock on wide screens, floating bottom sheet on narrow ones. */
+
+.canvas-retouch-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-xl);
+  box-shadow: 0 20px 60px var(--shadow-strong);
+  pointer-events: none;
+}
+
+.canvas-retouch-layer--picking {
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.canvas-retouch-brush-cursor {
+  position: absolute;
+  z-index: 6;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--canvas-plate);
+  border-radius: 50%;
+  outline: 1px solid var(--text);
+  pointer-events: none;
+}
+
+.canvas-annotation-frame--retouch-resized .result-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas--retouch-open .result-container:has(.canvas-annotation-frame--retouch-resized) {
+  overflow-y: auto;
+}
+
+.canvas-annotation-frame--retouch-resized {
+  flex-shrink: 0;
+}
+
+.canvas-retouch-boundaries {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.canvas-retouch-boundary {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border: 0;
+  background: transparent;
+  cursor: ns-resize;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.canvas-retouch-boundary::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  border-top: 2px dashed var(--state-info);
+  content: "";
+}
+
+.canvas-retouch-boundary:focus-visible {
+  outline: 2px solid var(--focus-ring-strong);
+}
+
+.canvas-retouch__body-height {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-small);
+}
+
+.canvas--retouch-open .result-container {
+  padding-right: 332px;
+}
+
+.canvas--retouch-open .canvas-viewport-minimap {
+  display: none;
+}
+
+.canvas-retouch {
+  position: absolute;
+  top: 76px;
+  right: 16px;
+  bottom: 84px;
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  width: 304px;
+  overflow: hidden;
+  border: 1px solid var(--tint-14);
+  border-radius: var(--r-md);
+  background: var(--canvas-plate);
+  box-shadow: 0 16px 36px var(--shadow-strong);
+  color: var(--text);
+  backdrop-filter: blur(14px);
+}
+
+.canvas-retouch__header,
+.canvas-retouch__footer,
+.canvas-retouch__row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.canvas-retouch__header {
+  flex-wrap: wrap;
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.canvas-retouch__title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 750;
+}
+
+/* Groups wrap as whole units, so a heading never ends a line. Phones scroll one row instead (canvas-retouch-groups.css).
+   The padding gives the focus ring room inside the scroll clip; the negative margin keeps the row where it was. */
+
+.canvas-retouch__reset {
+  min-width: 30px;
+  padding: 0;
+}
+
+.canvas-retouch__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px var(--sp-3) 6px;
+  /* A control scrolled into view keeps the padding's width of room at the edge: its fractional position (line heights of 1.45 give
+     offsets such as .5625px) would otherwise round the scroll offset the wrong way and leave a sliver of it under the edge. */
+  scroll-padding-block: 2px;
+  overscroll-behavior: contain;
+}
+
+/* The panel sets data-more-above / data-more-below while content is hidden past an edge, so a scrollable body shows it. */
+.canvas-retouch__body[data-more-below] {
+  box-shadow: inset 0 -12px 10px -10px var(--shadow-strong);
+}
+
+.canvas-retouch__body[data-more-above] {
+  box-shadow: inset 0 12px 10px -10px var(--shadow-strong);
+}
+
+.canvas-retouch__body[data-more-above][data-more-below] {
+  box-shadow: inset 0 12px 10px -10px var(--shadow-strong), inset 0 -12px 10px -10px var(--shadow-strong);
+}
+
+.canvas-retouch__body[inert] {
+  opacity: 0.5;
+}
+
+.canvas-retouch__footer {
+  justify-content: space-between;
+  padding: var(--sp-2) var(--sp-3);
+  border-top: 1px solid var(--tint-12);
+}
+
+.canvas-retouch__section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--sp-2);
+}
+
+.canvas-retouch__row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.canvas-retouch__heading {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+  font-weight: 750;
+}
+
+.canvas-retouch__hint,
+.canvas-retouch__notice {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: var(--lh-body);
+}
+
+.canvas-retouch__notice {
+  padding: 0 var(--sp-3) var(--sp-2);
+  color: var(--state-info-text);
+}
+
+.canvas-retouch__channels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.canvas-retouch__channels--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 2px 0 var(--sp-1);
+  background: var(--canvas-plate);
+}
+
+.canvas-retouch__pickers {
+  display: flex;
+  gap: var(--sp-1);
+  margin-left: auto;
+}
+
+.canvas-retouch__swatch {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--text);
+  background: var(--text);
+}
+
+.canvas-retouch__swatch--white {
+  background: var(--canvas-plate);
+}
+
+.canvas-retouch__chip, .canvas-retouch__tab, .canvas-retouch__apply, .canvas-retouch__close, .canvas-retouch__field input, .canvas-retouch__curve, .canvas-retouch__histogram {
+  border-radius: var(--r-sm);
+}
+
+.canvas-retouch__chip,
+.canvas-retouch__tab,
+.canvas-retouch__apply,
+.canvas-retouch__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--tint-12);
+  background: var(--tint-06);
+  color: var(--tint-78);
+  font: inherit;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.canvas-retouch__chip:hover:not(:disabled):not([aria-pressed="true"]):not(.canvas-retouch__chip--active),
+.canvas-retouch__tab:hover:not([aria-selected="true"]),
+.canvas-retouch__close:hover {
+  background: var(--tint-12);
+  color: var(--text);
+}
+
+.canvas-retouch__chip[aria-pressed="true"],
+.canvas-retouch__chip--active,
+.canvas-retouch__tab[aria-selected="true"] {
+  border-color: var(--control-edge);
+  background: var(--state-selected-bg);
+  color: var(--state-selected-ink);
+  font-weight: 800;
+}
+
+.canvas-retouch__apply {
+  border-color: color-mix(in srgb, var(--state-info) 42%, transparent);
+  background: color-mix(in srgb, var(--state-info) 26%, transparent);
+  color: var(--text);
+}
+
+.canvas-retouch__chip:disabled,
+.canvas-retouch__apply:disabled {
+  opacity: 0.44;
+  cursor: not-allowed;
+}
+
+.canvas-retouch__close {
+  min-width: 30px;
+  padding: 0;
+}
+
+.canvas-retouch__icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.canvas-retouch__slider {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 58px;
+  grid-template-areas: "label input value";
+  align-items: center;
+  column-gap: var(--sp-2);
+}
+
+.canvas-retouch__slider label {
+  grid-area: label;
+}
+
+.canvas-retouch__slider > .canvas-retouch__field {
+  grid-area: value;
+}
+
+.canvas-retouch__slider > .canvas-retouch__field input {
+  text-align: right;
+}
+
+.canvas-retouch__slider label,
+.canvas-retouch__field label {
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+  font-weight: 650;
+}
+
+.canvas-retouch__slider input[type="range"] {
+  grid-area: input;
+  width: 100%;
+  min-height: 24px;
+  margin: 0;
+  accent-color: var(--state-info);
+}
+
+/* Below 1180px the dock would leave the image too narrow, so the panel becomes a sheet over the bottom of the window. */
+@media (max-width: 1179px) {
+  .canvas--retouch-open .result-container {
+    padding-right: 0;
+  }
+
+  .canvas--retouch-open .result-img {
+    max-height: calc(100dvh - min(50dvh, 420px) - 155px);
+  }
+
+  .canvas-retouch__chip,
+  .canvas-retouch__tab,
+  .canvas-retouch__apply,
+  .canvas-retouch__close,
+  .canvas-retouch__slider input {
+    min-height: var(--touch-min);
+  }
+
+  .canvas-retouch__close,
+  .canvas-retouch__chip,
+  .canvas-retouch__tab,
+  .canvas-retouch__apply,
+  .canvas-retouch__reset {
+    min-width: var(--touch-min);
+  }
+
+  .canvas-retouch__slider {
+    grid-template-columns: 76px minmax(0, 1fr) 58px;
+  }
+
+  .canvas-retouch {
+    position: fixed;
+    top: auto;
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: max(8px, env(safe-area-inset-left));
+    z-index: 150;
+    width: auto;
+    max-height: min(50dvh, 420px);
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1179px) {
+  .canvas-retouch__body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    column-gap: var(--sp-5);
+  }
+}
+
+/* With the bottom tab bar (800px and below) the sheet sits above it and the page scrolls past the sheet. */
+@media (max-width: 800px) {
+  .canvas.canvas--mode-open.canvas--retouch-open {
+    padding-bottom: calc(min(50dvh, 420px) + var(--mobile-nav-h) + 16px);
+  }
+
+  .canvas--retouch-open .result-img {
+    max-height: calc(100dvh - min(50dvh, 420px) - var(--mobile-nav-h) - 130px);
+    scroll-margin-top: 120px;
+  }
+
+  .canvas-retouch {
+    bottom: calc(var(--mobile-nav-h) + 8px);
+  }
+}
+
+/* Phones: the tab row gets a line of its own under the title. */
+@media (max-width: 600px) {
+  .canvas-retouch__tab {
+    padding-inline: var(--sp-1);
+  }
+}

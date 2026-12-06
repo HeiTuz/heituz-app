@@ -1,0 +1,532 @@
+/* ── Toast ── */
+/* The toast stack's container and place are astryx's (components/Toast.tsx shows each toast through `useToast`; the corner, the gaps and the phone's
+   offsets are `toastHostOf`, theme/toastHost.ts). What is here is the toast's own markup: .toast, .toast__message, .toast__cta, .toast__dismiss. */
+.toast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px;
+  align-items: center;
+  gap: var(--sp-3);
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--control-h-lg);
+  border-radius: var(--r-lg);
+  padding: 7px 7px 7px var(--sp-3);
+  font-size: var(--fs-body);
+  color: var(--text);
+  pointer-events: auto;
+}
+.toast.error {
+  color: var(--state-error-text);
+}
+.toast--card {
+  width: min(560px, 100%);
+  grid-template-columns: minmax(0, 1fr) var(--touch-min);
+  align-items: start;
+}
+.toast__message {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toast__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--r-xs);
+  background: transparent;
+  color: currentColor;
+  font-size: var(--fs-body-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+.toast__dismiss:hover {
+  background: var(--control-hover);
+}
+.toast--card .toast__message {
+  grid-column: 1;
+  grid-row: 1;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: var(--lh-body);
+}
+.toast--card .toast__dismiss {
+  grid-column: 2;
+  grid-row: 1;
+  width: var(--touch-min);
+  height: var(--touch-min);
+}
+.toast--card .toast__cta {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: start;
+  min-height: var(--touch-min);
+  max-width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.toast--card .toast__cta:hover {
+  background: var(--control-hover);
+}
+.toast--card .toast__cta:focus-visible,
+.toast--card .toast__dismiss:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.trash-undo-toast {
+  position: fixed;
+  bottom: 74px;
+  right: 24px;
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  max-width: min(420px, calc(100vw - 48px));
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-small);
+  box-shadow: 0 12px 28px var(--shadow-soft);
+}
+.trash-undo-toast button {
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 5px 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+.trash-undo-toast button {
+  min-width: 24px;
+  min-height: 24px;
+}
+.trash-undo-toast button:hover {
+  filter: brightness(0.92);
+}
+.trash-undo-toast button:active {
+  filter: brightness(0.8);
+}
+.trash-undo-toast button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.trash-undo-toast button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 680px) {
+  .trash-undo-toast button {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+  }
+}
+.trash-undo-toast__timer {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.custom-size-input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--sp-2);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  text-align: center;
+  outline: none;
+}
+
+.size-hint {
+  font-size: var(--fs-caption);
+  color: var(--text-dim);
+}
+
+.oauth-status {
+  font-size: var(--fs-caption);
+  color: var(--text-dim);
+  padding: var(--sp-1) 0;
+}
+
+/* Grok Mode Toggle (Image / Video) */
+.grok-mode-toggle {
+  margin-bottom: var(--sp-1);
+}
+.grok-mode-toggle .option-row {
+  display: flex;
+  gap: var(--sp-2);
+}
+.grok-mode-toggle .option-btn {
+  flex: 1;
+  font-weight: 600;
+}
+
+/* Grok Size Picker */
+.grok-size-picker__aspects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+.grok-size-picker__aspect {
+  min-width: 48px;
+  font-size: var(--fs-small);
+  padding: 6px var(--sp-2);
+}
+.grok-size-picker__resolutions {
+  display: flex;
+  gap: var(--sp-2);
+}
+.grok-size-picker__res {
+  flex: 1;
+  font-size: var(--fs-body);
+  padding: var(--sp-2);
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.status-dot--ok {
+  background: var(--state-success);
+  box-shadow: 0 0 6px var(--state-success);
+}
+.status-dot--bad {
+  background: var(--state-error);
+  box-shadow: 0 0 6px var(--state-error);
+}
+
+/* ── Modal ── */
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5) 22px;
+  width: min(440px, 90vw);
+  box-shadow: 0 20px 40px var(--shadow-strong);
+}
+.modal__hint {
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+}
+.modal__actions {
+  display: flex;
+  gap: var(--sp-2);
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+.provider-readiness {
+  max-width: 520px;
+}
+
+.provider-readiness__facts {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+}
+.provider-readiness__facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+.provider-readiness__facts dt {
+  color: var(--text-dim);
+}
+.provider-readiness__facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.modal__btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  border-radius: var(--r-sm);
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+.modal__btn:hover {
+  background: var(--accent-bright);
+}
+.modal__btn--secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.modal__btn--secondary:hover {
+  background: var(--surface-3);
+}
+
+.metadata-restore {
+  width: min(560px, 92vw);
+}
+.metadata-restore__body {
+  display: grid;
+  gap: var(--sp-3);
+}
+.metadata-restore__preview {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+.metadata-restore__preview img {
+  width: 120px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.metadata-restore__details {
+  display: grid;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.metadata-restore__details div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--sp-2);
+  align-items: baseline;
+  font-size: var(--fs-small);
+}
+.metadata-restore__details span {
+  color: var(--text-dim);
+}
+.metadata-restore__details strong {
+  color: var(--text);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metadata-modal__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: 10px;
+}
+
+.metadata-modal__summary span {
+  max-width: 100%;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--surface-2) 82%, var(--accent) 18%);
+  color: var(--text);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metadata-modal__section {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.metadata-modal__section h4 {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.metadata-modal__section dl {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+}
+
+.metadata-modal__section--compact dl {
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: var(--sp-2);
+}
+
+.metadata-modal__row {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.34fr) minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: baseline;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--surface-2) 84%, var(--bg) 16%);
+}
+
+.metadata-modal__row--compact {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  min-height: 58px;
+}
+
+.metadata-modal__row dt {
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-tight);
+}
+
+.metadata-modal__row dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+  align-items: start;
+  margin: 0;
+  min-width: 0;
+}
+
+.metadata-modal__row pre {
+  min-width: 0;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+
+.metadata-modal__row span {
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+
+.metadata-modal__row--compact span {
+  font-family: inherit;
+  font-size: var(--fs-body);
+  font-weight: 650;
+}
+
+.metadata-modal__row pre,
+.metadata-modal__raw pre {
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+.metadata-modal__row button,
+.metadata-modal__raw button {
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: var(--fs-caption);
+  padding: 5px var(--sp-2);
+}
+
+.metadata-modal__row button:hover,
+.metadata-modal__raw button:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-3);
+}
+
+.metadata-modal__row--pre {
+  align-items: start;
+}
+
+.metadata-modal__row--pre dd {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.metadata-modal__row--pre pre {
+  max-height: 180px;
+  overflow: auto;
+  line-height: var(--lh-body);
+}
+
+.metadata-modal__raw {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--surface-2) 84%, var(--bg) 16%);
+  padding: 10px;
+}
+
+.metadata-modal__raw summary {
+  cursor: pointer;
+  color: var(--text);
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+
+.metadata-modal__raw-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: var(--sp-2) 0;
+}
+
+.metadata-modal__raw pre {
+  max-height: 320px;
+  overflow: auto;
+  padding: 10px;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+}
+
+@media (max-width: 720px) {
+
+  .metadata-modal__section--compact dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metadata-modal__row {
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+  }
+
+  .metadata-modal__row dd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metadata-modal__row button,
+  .metadata-modal__raw button {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 420px) {
+  .metadata-modal__section--compact dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Two undo toasts at once (a result deleted, a request removed from the list): the second sits above the first instead of on top of it. */
+.hold-undo-toast {
+  bottom: 124px;
+  /* Most removals are made from the "needs a check" sheet (hold.css, z-index 170): the way back is drawn over it, under the dialogs. */
+  z-index: 175;
+}

@@ -1,0 +1,586 @@
+{
+  "schema": "imggen2.mpw-bundle/1",
+  "version": "4.1.4",
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/HeiTuz/MPW",
+    "tag": "v4.1.4",
+    "commit": "71f326f6a1f5cae0906634b69fd20bb17a35276c",
+    "distTag": "mpw-plugin-v4.1.4",
+    "distCommit": "a147ee58703c85cb9cd46622627220a29e6c62b9"
+  },
+  "shipped": {
+    "roots": [
+      ".claude-plugin/plugin.json",
+      ".codex-plugin/plugin.json",
+      "LICENSE",
+      "skills/mpw/SKILL.md",
+      "skills/mpw/LICENSE"
+    ],
+    "trees": [
+      "skills/mpw/references/**"
+    ]
+  },
+  "files": [
+    {
+      "path": ".claude-plugin/plugin.json",
+      "sha256": "4cb45a8729095ac40394d92de982b63f16aba9578691479e2ab65f7f568e9bd3",
+      "bytes": 459
+    },
+    {
+      "path": ".codex-plugin/plugin.json",
+      "sha256": "9885ca6aed23dd2b91d7369590a1d99ac2b65a3e96f5b2019d1e78a38262aa84",
+      "bytes": 1481
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "106a0f842c1734921d82b005e184adce34182ca5a69f1469947ca84b6561af38",
+      "bytes": 1073
+    },
+    {
+      "path": "skills/mpw/LICENSE",
+      "sha256": "106a0f842c1734921d82b005e184adce34182ca5a69f1469947ca84b6561af38",
+      "bytes": 1073
+    },
+    {
+      "path": "skills/mpw/SKILL.md",
+      "sha256": "6159ba994297d16703352757d3d54850e5141d02bad1843d0e8ce50fbed4a535",
+      "bytes": 12741
+    },
+    {
+      "path": "skills/mpw/references/adapters.md",
+      "sha256": "d5c8ff884d37985cdca4ab498703eaa494af40cfe9d11fcf4c9e3fb44d758029",
+      "bytes": 27626
+    },
+    {
+      "path": "skills/mpw/references/contracts.md",
+      "sha256": "8c25f1fe5da0bda3bbe2f17d4e04c6cd865d59ee3b16cf678d058708cb1512eb",
+      "bytes": 11283
+    },
+    {
+      "path": "skills/mpw/references/garden-recipe-compiler.md",
+      "sha256": "00e169c09dcb98de780df6abac859af0304c438dad6f0321b171a063d3f69f46",
+      "bytes": 4429
+    },
+    {
+      "path": "skills/mpw/references/hyperframes-prompting.md",
+      "sha256": "5190b4ecdbc8ec54e3187dc764c6ec782cb899549384d0a4696c45f25d6f8ae5",
+      "bytes": 4860
+    },
+    {
+      "path": "skills/mpw/references/image/apparel-compiler.md",
+      "sha256": "f3bae2a8fff019726eda8ea2443fe42c6b121a28a30b691ba81f96560bc9ced8",
+      "bytes": 5782
+    },
+    {
+      "path": "skills/mpw/references/image/compiler.md",
+      "sha256": "34dbc147de8b220c708f88c154d0a0eaaf4bbcfa00919b5a453a9a4a5c10fd72",
+      "bytes": 9555
+    },
+    {
+      "path": "skills/mpw/references/image/editorial-fashion.md",
+      "sha256": "ab2f4d1ffdfb587b85d3091071ebd83bed2a9dbc7f2c9a74d5ae901ed659d178",
+      "bytes": 4075
+    },
+    {
+      "path": "skills/mpw/references/image/editorial/concept-collision.md",
+      "sha256": "2becfa901d216215cba3dcf7b27a75ed6b8db731e68d5099bfa2e8a2cd02cebd",
+      "bytes": 6686
+    },
+    {
+      "path": "skills/mpw/references/image/editorial/locality.md",
+      "sha256": "184ce21a17a49f1417f2f5826af12d4297298afa0d4064a513df5005ee812b09",
+      "bytes": 4519
+    },
+    {
+      "path": "skills/mpw/references/image/editorial/photo-results.md",
+      "sha256": "85c5e293553366b06662cdc89b004e63fa2b853dfa79fd014c4b6d7364e0a8dd",
+      "bytes": 20668
+    },
+    {
+      "path": "skills/mpw/references/image/editorial/portrait-brief.md",
+      "sha256": "5d02b3f293545f3668198eb0fe33ef34902230488c5ad64fa7911ab000c6f759",
+      "bytes": 6878
+    },
+    {
+      "path": "skills/mpw/references/image/editorial/portrait-variations.md",
+      "sha256": "e73b594deaa032c8e199acaa426982ed01d60c0282bc740e6312f325705c526d",
+      "bytes": 25665
+    },
+    {
+      "path": "skills/mpw/references/image/editorial/scene-craft.md",
+      "sha256": "63e2436d6d65145d9af02b9008084a4d26f118276ae4326c69d7d60f57758501",
+      "bytes": 18215
+    },
+    {
+      "path": "skills/mpw/references/image/engine-levers.md",
+      "sha256": "28ed8d335e1f8eda43610e151cbd4756f4c835efdd272f30a344ea288abbed5e",
+      "bytes": 35331
+    },
+    {
+      "path": "skills/mpw/references/image/fixed-lines.md",
+      "sha256": "71cb1889cec1f45436ca1e7d59e9a467341dfa76d33e5f498e86f7b0f4cd34c4",
+      "bytes": 26024
+    },
+    {
+      "path": "skills/mpw/references/image/flux.md",
+      "sha256": "76dcd8097ef076cbdd97711835ef79f3aba5c75cb9db7530bbcf51e6bc084cd1",
+      "bytes": 3290
+    },
+    {
+      "path": "skills/mpw/references/image/from-image.md",
+      "sha256": "69647c79d3ab3f99fe217db05c75443258ab4fa01f66803052fb0d0f9c5cb780",
+      "bytes": 32135
+    },
+    {
+      "path": "skills/mpw/references/image/ghost-character-reference-sheet.md",
+      "sha256": "d7fe2f4c9bef97ab2dfef616a40539085ab30cc1296abc5cedaf9fa2685f637c",
+      "bytes": 14636
+    },
+    {
+      "path": "skills/mpw/references/image/gpt-image-2-5.md",
+      "sha256": "0c3e9bb973f705be60cf51aa9c95c81da122221f1dbc5fa62d6d68076cd932cc",
+      "bytes": 2067
+    },
+    {
+      "path": "skills/mpw/references/image/gpt-image-2-6.md",
+      "sha256": "21ab7a47d42b65d13cfcd8c9d485bebb6526cf3f36e1b2aa9fbfa7fa02be17b1",
+      "bytes": 1344
+    },
+    {
+      "path": "skills/mpw/references/image/grok-imagine.md",
+      "sha256": "c41ff34f8c23688b19a33052ec78b0b15233c5da00c905aa620a768e30cb7a8b",
+      "bytes": 8177
+    },
+    {
+      "path": "skills/mpw/references/image/higgsfield-genjutsu.md",
+      "sha256": "158a61e20b115ebd23b9cb6a33805a908ad8b5e5971cfb4df97905ff89e055b8",
+      "bytes": 3117
+    },
+    {
+      "path": "skills/mpw/references/image/image-brief.md",
+      "sha256": "8a091c2811e22e065adb0f5c8874a3779d4b9862bf4165da89515add6c6c19f7",
+      "bytes": 103103
+    },
+    {
+      "path": "skills/mpw/references/image/image-production-handoff.md",
+      "sha256": "ee7c695a74b9a8ae09c6de5c18d2c5e233ac9d69a9827f2083823c58fcdfe751",
+      "bytes": 2764
+    },
+    {
+      "path": "skills/mpw/references/image/lanes.md",
+      "sha256": "7a41ea070467d9ca6e6a7e4d2da0a592c5b23f18dc942f72a6ad94429210df8c",
+      "bytes": 27872
+    },
+    {
+      "path": "skills/mpw/references/image/layer-lexicon.md",
+      "sha256": "844b112335e7ff78c8a720e8dc5d89f11e4053e5b1d7e6176c6180f94c77f96e",
+      "bytes": 10544
+    },
+    {
+      "path": "skills/mpw/references/image/lexicon/camera.md",
+      "sha256": "2ee113deae1fb2dbdb7762eda65bdfa4208b4cab3b63157e7bc23d9ec9058d19",
+      "bytes": 31828
+    },
+    {
+      "path": "skills/mpw/references/image/lexicon/expression.md",
+      "sha256": "075ae7fe904579d35aecaf69a4ec9ec108214df33f809d953d3a2eebddac8571",
+      "bytes": 108253
+    },
+    {
+      "path": "skills/mpw/references/image/lexicon/hair-makeup.md",
+      "sha256": "3a8646d25625258ea0896b83c3185fe7acb6f8ed37397bc366d74e1256d0b1f2",
+      "bytes": 159792
+    },
+    {
+      "path": "skills/mpw/references/image/lexicon/legwear.md",
+      "sha256": "9ef50b10c5a87a68000a4ffe09df98275fea0863e364c39b8e167211a953dbac",
+      "bytes": 83275
+    },
+    {
+      "path": "skills/mpw/references/image/lexicon/light.md",
+      "sha256": "9c2245b9131f4186b702486e7bcdcfb8e90f203d326ae3f6ffcd0a5a2f3c82cf",
+      "bytes": 109492
+    },
+    {
+      "path": "skills/mpw/references/image/lexicon/optics.md",
+      "sha256": "64dcd9c6e354d844a096cfaaed0368cc26b8e3271b65b138f025be38a1b4eaac",
+      "bytes": 155861
+    },
+    {
+      "path": "skills/mpw/references/image/lexicon/outfit.md",
+      "sha256": "f62deb7dd63777cbf2d48ac7f7e61f591c32154dd01a9f5d992a8ed8131dc775",
+      "bytes": 187481
+    },
+    {
+      "path": "skills/mpw/references/image/lexicon/pose.md",
+      "sha256": "dc78150437218ba101f70c4202f9e6a36fda5df4a34c2b964c9d4563e240665c",
+      "bytes": 136833
+    },
+    {
+      "path": "skills/mpw/references/image/lexicon/props-nails.md",
+      "sha256": "c1628ebf0a279660f8241c1c0cb659a7f1109cdec95267364117717dabd35653",
+      "bytes": 194505
+    },
+    {
+      "path": "skills/mpw/references/image/lexicon/scene.md",
+      "sha256": "d2554b54adb0c53a42e7dd342139f141a9a5c4be61c4c06e88063016543b6c5a",
+      "bytes": 325396
+    },
+    {
+      "path": "skills/mpw/references/image/lexicon/style.md",
+      "sha256": "7e6fa07deb029627e9d6529c562b75619dd3e27ff303462f878077a36f37a168",
+      "bytes": 179453
+    },
+    {
+      "path": "skills/mpw/references/image/looks/LICENSE-Iris.md",
+      "sha256": "dd56662d8b614b5bc6ac39bf93aa960ada682dbf1f31fbebf915b52c2cfcf089",
+      "bytes": 1419
+    },
+    {
+      "path": "skills/mpw/references/image/looks/california-golden-hour.md",
+      "sha256": "bff27995dc77d44debaf8f4b78032e5f6d0991a64810ff95888092af10289fb8",
+      "bytes": 30388
+    },
+    {
+      "path": "skills/mpw/references/image/looks/forbidden-city-vermilion-gold.md",
+      "sha256": "353b239c3ef7105ade51f3c8ce23688773d148f3654016c76025e17109784601",
+      "bytes": 34426
+    },
+    {
+      "path": "skills/mpw/references/image/looks/fujifilm-classic-neg.md",
+      "sha256": "33d2247586e27268bd66392aec41e25811777fd6f2c5080e3679846ae9edec81",
+      "bytes": 36167
+    },
+    {
+      "path": "skills/mpw/references/image/looks/index.md",
+      "sha256": "b6ab1adcca8c31e29c209dba5411e40737418d8661a4a552fdc42c74cdba9aba",
+      "bytes": 11751
+    },
+    {
+      "path": "skills/mpw/references/image/looks/iphone-native-selfie.md",
+      "sha256": "6f8e15f09aa3d3a12170bb911836f661f953b295b6819cefa79963f8c5014987",
+      "bytes": 34990
+    },
+    {
+      "path": "skills/mpw/references/image/looks/japan-ccd-daylight.md",
+      "sha256": "3361a9061236180a2abff0d929c1596f08116ad536b5e961f6dc58609b7ff342",
+      "bytes": 25490
+    },
+    {
+      "path": "skills/mpw/references/image/looks/japan-dv-dreamcore.md",
+      "sha256": "1d34f3f9cc7f6d750f7a2b52474d69650cd6bc77cf2b5d950c63043d0424ac8a",
+      "bytes": 35143
+    },
+    {
+      "path": "skills/mpw/references/image/looks/japan-provia-astia-film.md",
+      "sha256": "9610a289d47ad4dacb2bd69b5bf909ae8af8914bcbfc33ca643f6c73d590f1cc",
+      "bytes": 40954
+    },
+    {
+      "path": "skills/mpw/references/image/looks/jiangnan-misty-softfocus.md",
+      "sha256": "6add2aa12eac6a9e3ed4c2af8cff5def2a8d3f6464420caffe7a3e0b341c2201",
+      "bytes": 33290
+    },
+    {
+      "path": "skills/mpw/references/image/looks/kodak-gold-200.md",
+      "sha256": "1aba0ac1082475d797cee1acb5d8cda1e688820d575c4db004035cfc58e06f6f",
+      "bytes": 31026
+    },
+    {
+      "path": "skills/mpw/references/image/looks/kodak-portra-400-natural-light.md",
+      "sha256": "ec739563e66dac7822d2349ee638f9f0156443b723171687bdc9e3ba19f312cb",
+      "bytes": 35086
+    },
+    {
+      "path": "skills/mpw/references/image/looks/korea-old-film-light-leak.md",
+      "sha256": "1de1962eca9a6c813409c05f8868cba1687bd3c7f3fb15f3da0e302670e61409",
+      "bytes": 36292
+    },
+    {
+      "path": "skills/mpw/references/image/looks/museum-cold-light-minimal.md",
+      "sha256": "6debe0797d47e658aa367f3cff1d2edd8232990a9e8a100b33a2e291664a5b03",
+      "bytes": 35340
+    },
+    {
+      "path": "skills/mpw/references/image/looks/neo-chinese-ink.md",
+      "sha256": "5892fe3aa00b58f00aa17ee9a1d19de55e5bcbe5c4164b27182062dbe6cfd9ba",
+      "bytes": 29832
+    },
+    {
+      "path": "skills/mpw/references/image/looks/new-york-overcast-cool-grey.md",
+      "sha256": "7de549b13899c549b7a07cfa1432e676a5383883dec159c18d94d05acd974ec6",
+      "bytes": 38284
+    },
+    {
+      "path": "skills/mpw/references/image/looks/nouvelle-vague-16mm.md",
+      "sha256": "0d644077b47e09167d3737b14b30ddd803ab73d571b81c31d1630616b010a599",
+      "bytes": 25266
+    },
+    {
+      "path": "skills/mpw/references/image/looks/paris-soft-grey-diffuse.md",
+      "sha256": "85a8cbf793bb37af9262777afa081ced9f87f55db5d7e7340a62d070fcb8d265",
+      "bytes": 35363
+    },
+    {
+      "path": "skills/mpw/references/image/looks/rainy-night-shinjuku.md",
+      "sha256": "8eae411f9486a2cb5605d535c6f85f2cf46062c4f08ed6948fec6ba96ef41fc5",
+      "bytes": 35206
+    },
+    {
+      "path": "skills/mpw/references/image/looks/rolleiflex-glass-reflection.md",
+      "sha256": "7aa9ed709a3d43694391d7876464cc5520f5e26dd60c23e742940652f2b058bb",
+      "bytes": 35099
+    },
+    {
+      "path": "skills/mpw/references/image/looks/seoul-cafe-warm-diffuse.md",
+      "sha256": "966c7974be8d28e28eb276790af65ffc7fe42f21282550a2429ae1ef95495c4f",
+      "bytes": 32481
+    },
+    {
+      "path": "skills/mpw/references/image/looks/seoul-cool-porcelain.md",
+      "sha256": "d76063c8180cd2111503c9df9f64e082d6d646dbe97f6f9b81ec56325daf3e3d",
+      "bytes": 34872
+    },
+    {
+      "path": "skills/mpw/references/image/looks/seoul-night-cinema.md",
+      "sha256": "da311f8f87ee1ed71836783eb7305f6e9bfdbea7c6633b3a72bc7ecf9d51c447",
+      "bytes": 32859
+    },
+    {
+      "path": "skills/mpw/references/image/looks/south-france-summer-overexposure.md",
+      "sha256": "124d1e22ac055b8bf69d5eab0230324d48043c840c63b489ec58678f8cc8d0f1",
+      "bytes": 36609
+    },
+    {
+      "path": "skills/mpw/references/image/looks/trix-humanist-bw.md",
+      "sha256": "6110f556853e18f685d9d1db1e0eb689c7fedc8cbcfa188dfacc54ead9c31f55",
+      "bytes": 36464
+    },
+    {
+      "path": "skills/mpw/references/image/looks/utsurundesu-disposable.md",
+      "sha256": "e6e513b3c54b8fe6d4391a91acbb3a1376c50c48f340017ee4fc7bab1146127f",
+      "bytes": 38440
+    },
+    {
+      "path": "skills/mpw/references/image/looks/venice-beach-polaroid-light-leak.md",
+      "sha256": "2aa939e0a18434e4dd63757d1335f3749813eb9db30ba6172664c273b9d37b05",
+      "bytes": 39125
+    },
+    {
+      "path": "skills/mpw/references/image/looks/vermeer-window-light.md",
+      "sha256": "0ed86b44b81e1283a1ef00d15a3f269a1bd1df160d633136ed7c221bc68a9ee7",
+      "bytes": 33980
+    },
+    {
+      "path": "skills/mpw/references/image/looks/wong-kar-wai.md",
+      "sha256": "ca5e17861de6656ba08acc8b9d02d57cc6b65c63f3c64127902e972252e4fd54",
+      "bytes": 23967
+    },
+    {
+      "path": "skills/mpw/references/image/looks/y2k-ccd-flash.md",
+      "sha256": "81c5c830848a483cfa781bf77045bb3b37559850bde8b37dbdc346fe90837781",
+      "bytes": 28670
+    },
+    {
+      "path": "skills/mpw/references/image/midjourney-feed-diagnosis.md",
+      "sha256": "bd092d4436cc014db174541bc909ea0837570237263fecb6fa3f7b5322aeecd6",
+      "bytes": 2987
+    },
+    {
+      "path": "skills/mpw/references/image/minimax-h3.md",
+      "sha256": "6dcc6c81b4dff45ef5ba4193032a0568ed62738fb53e14075fbf4db662d8dd19",
+      "bytes": 19016
+    },
+    {
+      "path": "skills/mpw/references/image/model-routing.md",
+      "sha256": "26832ed6da465946275426cf8fd6e4baf83a13a72d5362b7626ce567a5bcc373",
+      "bytes": 24873
+    },
+    {
+      "path": "skills/mpw/references/image/nano-banana.md",
+      "sha256": "cc69193b80d47796791ca5e3125584f08a35a5ccef6698d27ff3915482c497bb",
+      "bytes": 5110
+    },
+    {
+      "path": "skills/mpw/references/image/observed-examples.md",
+      "sha256": "2da18950e38755176ecebfff0428dd89ab9adea2d8c76971e79e784e5d1af468",
+      "bytes": 8964
+    },
+    {
+      "path": "skills/mpw/references/image/portrait-reference-moderation-triage.md",
+      "sha256": "2200bcf7ebb5492a767c5047312d71de72f5baf51e1d03e2205b70bf0f12171d",
+      "bytes": 2798
+    },
+    {
+      "path": "skills/mpw/references/image/product-multicut-consistency.md",
+      "sha256": "8f81ac5db9f2c6566ced0dd91df4df20a7b67571c8680c91b5445daca1d02952",
+      "bytes": 3872
+    },
+    {
+      "path": "skills/mpw/references/image/production.md",
+      "sha256": "73ad23e891fbe02a93df78919194ba2df6468d46e7bdf845da3d618f7550538b",
+      "bytes": 16292
+    },
+    {
+      "path": "skills/mpw/references/image/prompt-conversion.md",
+      "sha256": "2deb7711af9cd752a78698858408ed42afe170128403ec3ff976cf6c46cf64bd",
+      "bytes": 8018
+    },
+    {
+      "path": "skills/mpw/references/image/prompt-interview.md",
+      "sha256": "25331c249cbc956901865686e6e7ab5475d7f795877564e8337ef215ee241812",
+      "bytes": 7333
+    },
+    {
+      "path": "skills/mpw/references/image/realism.md",
+      "sha256": "53b54edbb38a5cb49931521507be7b23c32cb02bfd94400b2f3e358952feac7d",
+      "bytes": 14016
+    },
+    {
+      "path": "skills/mpw/references/image/reference-authority-pitfalls.md",
+      "sha256": "47187a7c7c3850f326a5452140eaaf124240f39f3ff05aff17922b524d418381",
+      "bytes": 2693
+    },
+    {
+      "path": "skills/mpw/references/image/seedance-2-5.md",
+      "sha256": "52922165505fe19aabbf7c465653f00d582991fee52266728f614e0a84c30961",
+      "bytes": 11151
+    },
+    {
+      "path": "skills/mpw/references/image/seedance-2.md",
+      "sha256": "d2bd51bf17cae7957a014cef39e3d9c5b9b8d12c76d70be97e78a1b4f499a73e",
+      "bytes": 7879
+    },
+    {
+      "path": "skills/mpw/references/image/seedream-5-5.md",
+      "sha256": "a070ea362b345bfc100cfea9fb83e84996a1cb2ab01dd0c6be0d0a1f75a5790a",
+      "bytes": 2661
+    },
+    {
+      "path": "skills/mpw/references/image/seedream-5-pro.md",
+      "sha256": "e94c24739a47d0f6a258dc869829970508f0421fd2efdda3437dbd54d4357fed",
+      "bytes": 6335
+    },
+    {
+      "path": "skills/mpw/references/image/seedream-character-reference-sheets.md",
+      "sha256": "6328b39e40c9a08596c2efd366bb0aeb3bc248afe8403068051a492c96e49126",
+      "bytes": 3549
+    },
+    {
+      "path": "skills/mpw/references/image/soul-v2-director.md",
+      "sha256": "2bf4d2808c4a469b495bbde3f5a5afe7330b88a9922a1be2333f5fe6af3cced4",
+      "bytes": 24447
+    },
+    {
+      "path": "skills/mpw/references/image/surface-contracts.md",
+      "sha256": "1082e040bd010223e4190f050a904d41306525c6382f1aaa685ee51a62d2f471",
+      "bytes": 55504
+    },
+    {
+      "path": "skills/mpw/references/image/surface-evidence.md",
+      "sha256": "32d644ceb262380f6c71ee674f31cf51ab0803561a2b0f53a42417682a225148",
+      "bytes": 32221
+    },
+    {
+      "path": "skills/mpw/references/image/surfaces.md",
+      "sha256": "971d189376ece7445b43551fb054bac64f66fc3ab6a085d9cc5e8f0f470f0e23",
+      "bytes": 12276
+    },
+    {
+      "path": "skills/mpw/references/image/text-structure.md",
+      "sha256": "57794660334f6959f3c41780f2c0017d49808d718449afa22adcbc687611efd3",
+      "bytes": 11830
+    },
+    {
+      "path": "skills/mpw/references/image/video-prompt-workflow.md",
+      "sha256": "29e10e63c5192ccd23918fec191e89c2d491a87c98da5e9da55c5c690dd1f0fc",
+      "bytes": 29809
+    },
+    {
+      "path": "skills/mpw/references/licenses/promptwhat-soul2.txt",
+      "sha256": "f097c2559198c385c8241da36cf33d54bc40052eaa4b4f6a3b7046760fede0c4",
+      "bytes": 1805
+    },
+    {
+      "path": "skills/mpw/references/midjourney-character-sheets.md",
+      "sha256": "286444808595c0385e98c399886bcbb203d8d36df22aedfafd13604800ae6060",
+      "bytes": 2825
+    },
+    {
+      "path": "skills/mpw/references/midjourney-identity.md",
+      "sha256": "3b5618ec331cd6e507c9aa9ab8fdc362ebe142fb22ec4dd1bb76d6df6923d24b",
+      "bytes": 15420
+    },
+    {
+      "path": "skills/mpw/references/model-playbooks.md",
+      "sha256": "c293c66203602dc306a875999d2f11840825816319e513d6db2089153b50f236",
+      "bytes": 39138
+    },
+    {
+      "path": "skills/mpw/references/prompt-graph.md",
+      "sha256": "fb182af2c169232ed3b2def2cc06d49a0f1c1238847e5e17ae72dab985bf0f77",
+      "bytes": 12960
+    },
+    {
+      "path": "skills/mpw/references/reading-map.md",
+      "sha256": "8c64917aac27fc6d54e4b9399d9711b68602c9119870c2d324c28e18560cd709",
+      "bytes": 3336
+    },
+    {
+      "path": "skills/mpw/references/research.md",
+      "sha256": "125b7980090c0b7234c0089a6336b1162697d7bb208c22d5ed4e28edb67b7593",
+      "bytes": 5251
+    },
+    {
+      "path": "skills/mpw/references/slides.md",
+      "sha256": "084774e9f6a16fa830e2215776132e0fff798e2df3e31368432809a2b3292c9d",
+      "bytes": 5564
+    },
+    {
+      "path": "skills/mpw/references/templates.md",
+      "sha256": "1e7accb964f260344a6b8e21e01f2d6966325bf718fa3755e81f1de9b5324a4e",
+      "bytes": 1125
+    },
+    {
+      "path": "skills/mpw/references/templates/business.md",
+      "sha256": "b2d47f5cdbd145dd64b1d20d8127e1f9d93d261a48531e0e62a7e8214269e845",
+      "bytes": 4984
+    },
+    {
+      "path": "skills/mpw/references/templates/common.md",
+      "sha256": "41e8521eefc3da89f638a48c582ff7f4ca57dc98ff273efa87c2c82fbb0887d2",
+      "bytes": 21487
+    },
+    {
+      "path": "skills/mpw/references/templates/contract.md",
+      "sha256": "146130454faca7a4f1b174c637b8d720a7aa3bef0b8b174d55835b0ef6182ebe",
+      "bytes": 5630
+    },
+    {
+      "path": "skills/mpw/references/templates/delegation.md",
+      "sha256": "d907111b4f408621e425adc35bcd365ec5b0adc31a0f0ac81daa6069ac8ac6b9",
+      "bytes": 3547
+    },
+    {
+      "path": "skills/mpw/references/templates/design.md",
+      "sha256": "68d6f7c7d96cc714b07fedc2cc289674db928b7c43c7871b26b84d5aa7912ff7",
+      "bytes": 1598
+    },
+    {
+      "path": "skills/mpw/references/templates/goal.md",
+      "sha256": "7d27bbddfd3f0134277646536ed11bd8dd784f1fe823466f8145d4dc610e233d",
+      "bytes": 1410
+    },
+    {
+      "path": "skills/mpw/references/templates/model.md",
+      "sha256": "ffd35d8c4cc5a2c7b65d3d89a997d540451430a8784d6e5ccc92864d12896d97",
+      "bytes": 4708
+    },
+    {
+      "path": "skills/mpw/references/templates/team.md",
+      "sha256": "31a9e4a4067cd1d4cdf069ae38544bc230a8990c33ce51e9b6f5786ccd2462e8",
+      "bytes": 1875
+    }
+  ]
+}

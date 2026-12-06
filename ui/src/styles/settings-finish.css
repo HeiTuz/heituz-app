@@ -1,0 +1,7 @@
+.app.app--settings-open .settings-shell { height: 100%; }
+.settings-content > * { width: 100%; max-width: 720px; }
+.account-login__waiting { border-radius: var(--r-lg); background: var(--surface-2); }
+@media (max-width: 800px) {
+  .app.app--settings-open .settings-workspace { padding: 0; }
+  .settings-content { padding-bottom: calc(var(--mobile-nav-h) + var(--sp-4)); }
+}

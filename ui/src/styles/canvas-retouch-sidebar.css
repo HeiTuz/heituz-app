@@ -1,0 +1,28 @@
+.canvas-retouch { flex-direction: row; width: 380px; }
+.canvas-retouch__main { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.canvas-retouch__rail { display: flex; flex: 0 0 52px; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-1); border-inline-start: 1px solid var(--tint-12); background: var(--bg); }
+.canvas-retouch__rail-tab { display: grid; place-items: center; width: var(--touch-min); height: var(--touch-min); min-width: var(--touch-min); min-height: var(--touch-min); padding: var(--sp-2); border: 0; border-radius: var(--r-md); background: transparent; color: var(--text-muted); cursor: pointer; }
+.canvas-retouch__rail-tab:hover { background: var(--control-hover); color: var(--text); }
+.canvas-retouch__rail-tab[aria-selected="true"] { background: var(--surface-3); color: var(--text); }
+.canvas-retouch__rail-tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.canvas-retouch__rail-tab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.canvas-retouch__body > [role="tabpanel"][hidden] { display: none; }
+.canvas-retouch .canvas-retouch__group-toggle { min-height: var(--touch-min); }
+.canvas-retouch summary.canvas-retouch__group-toggle { list-style: none; cursor: pointer; }
+.canvas-retouch summary.canvas-retouch__group-toggle::-webkit-details-marker { display: none; }
+.canvas-retouch summary.canvas-retouch__group-toggle::before { flex: none; width: 0; height: 0; border-block: 4px solid transparent; border-inline-start: 5px solid currentColor; content: ""; }
+.canvas-retouch details[open] > summary.canvas-retouch__group-toggle::before { transform: rotate(90deg); }
+.canvas-retouch details > .canvas-retouch__hint { padding-block-end: var(--sp-3); line-height: var(--lh-body); overflow-wrap: anywhere; }
+.canvas--retouch-open .result-container { padding-right: 408px; }
+.canvas--mode-open.canvas--retouch-open .result-container.visible { grid-template-columns: minmax(0, 1fr) 380px; padding: var(--sp-2); }
+.photo-edit-editor { grid-template-columns: minmax(0, 1fr) clamp(340px, 36vw, 392px); }
+@media (max-width: 1179px) {
+  .canvas-retouch { width: auto; }
+}
+@media (max-width: 800px) {
+  .canvas--mode-open.canvas--retouch-open .result-container.visible { grid-template-columns: minmax(0, 1fr); }
+  .photo-edit-editor { grid-template-columns: minmax(0, 1fr); }
+  .photo-edit .photo-edit-editor[data-sheet="closed"] .canvas-retouch__rail { display: none; }
+  .canvas-retouch__rail { flex-basis: 48px; padding-inline: 2px; }
+  .canvas--retouch-open .result-container { padding-right: 0; }
+}

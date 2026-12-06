@@ -1,0 +1,34 @@
+{
+  "targetDirectMarginBps": 4000,
+  "usdKrw": 1500,
+  "vatBps": 1000,
+  "pgBps": 330,
+  "imageStorageKrw": 5,
+  "videoStorageKrw": 20,
+  "plans": [
+    {
+      "id": "starter",
+      "grossPriceKrw": 9900,
+      "baseCredits": 600,
+      "bonusCredits": 0
+    },
+    {
+      "id": "basic",
+      "grossPriceKrw": 24900,
+      "baseCredits": 1700,
+      "bonusCredits": 0
+    },
+    {
+      "id": "pro",
+      "grossPriceKrw": 54900,
+      "baseCredits": 4000,
+      "bonusCredits": 0
+    },
+    {
+      "id": "expert",
+      "grossPriceKrw": 99000,
+      "baseCredits": 8000,
+      "bonusCredits": 0
+    }
+  ]
+}

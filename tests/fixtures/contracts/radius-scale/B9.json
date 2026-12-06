@@ -1,0 +1,107 @@
+[
+  {
+    "file": "ui/src/styles/provider-controls.css",
+    "atRule": null,
+    "selector": ".provider-auth-chip",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/provider-controls.css",
+    "atRule": null,
+    "selector": ".provider-compat-details",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/provider-controls.css",
+    "atRule": null,
+    "selector": ".provider-compat-note",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/provider-controls.css",
+    "atRule": null,
+    "selector": ".status-dot",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/settings-controls.css",
+    "atRule": null,
+    "selector": ".provider-card",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/settings-controls.css",
+    "atRule": null,
+    "selector": ".provider-chip",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/settings-controls.css",
+    "atRule": null,
+    "selector": ".provider-chip::before",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/settings-controls.css",
+    "atRule": null,
+    "selector": ".settings-radio-option",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/settings-controls.css",
+    "atRule": null,
+    "selector": ".settings-radio-option input",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/settings-controls.css",
+    "atRule": null,
+    "selector": ".mpw-engines__engine",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/about-settings.css",
+    "atRule": null,
+    "selector": ".about-notices__item",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/desktop-settings.css",
+    "atRule": null,
+    "selector": ".desktop-settings__input",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/desktop-settings.css",
+    "atRule": null,
+    "selector": ".desktop-settings__value",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/desktop-settings.css",
+    "atRule": null,
+    "selector": ".desktop-settings__pending",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/settings-finish.css",
+    "atRule": null,
+    "selector": ".account-login__waiting",
+    "expected": "var(--r-lg)",
+    "important": false
+  }
+]

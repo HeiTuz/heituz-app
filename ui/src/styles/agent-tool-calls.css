@@ -1,0 +1,161 @@
+/* What stays of the old tools column: the conversation list's run indicator, and the tool-call rows a development build
+   shows inside a reply. */
+/* The conversation row's run state: an icon of its own shape (turning arrows, a clock, a warning) in the state's token, never a colour alone. */
+.agent-session-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 14px;
+  min-height: 14px;
+  color: var(--text-dim);
+}
+
+.agent-session-spinner--running { color: var(--state-success-text); }
+.agent-session-spinner--queued { color: var(--state-warning-text); }
+.agent-session-spinner--error { color: var(--state-error-text); }
+
+.agent-session-spinner--running > svg {
+  animation: agent-spin 0.8s linear infinite;
+}
+
+.agent-session-spinner em {
+  font-style: normal;
+  font-size: var(--fs-caption);
+}
+
+.agent-tool-call-list {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent-tool-call-row {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.agent-tool-call-row__toggle {
+  min-width: 0;
+  display: grid;
+  /* Every child is placed explicitly. Pinning only the badges to row 1 let grid
+     auto-place them into the first free cells, which pushed the status dot and
+     tool name to the right of the duration. */
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  grid-template-areas:
+    "status name count duration chevron"
+    ". preview preview preview preview";
+  align-items: center;
+  column-gap: 7px;
+  row-gap: 3px;
+  padding: 7px var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  cursor: pointer;
+  text-align: left;
+}
+
+/* The state is a status mark (components/ui StatusMark): its icon and its word. */
+.agent-tool-call-row__status {
+  grid-area: status;
+}
+
+.agent-tool-call-row__name,
+.agent-tool-call-row__preview,
+.agent-tool-call-row__meta {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-tool-call-row__name {
+  grid-area: name;
+  color: var(--text);
+}
+
+/* The argument preview is what makes a collapsed row auditable, so it gets its
+   own full-width line: sharing the name's line left it ~137px of a 395px row,
+   which truncated most prompts after a few words. */
+.agent-tool-call-row__preview {
+  grid-area: preview;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+}
+
+.agent-tool-call-row__meta {
+  grid-area: count;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-caption);
+}
+
+.agent-tool-call-row__meta--duration {
+  grid-area: duration;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.agent-tool-call-row__toggle > svg {
+  grid-area: chevron;
+}
+
+.agent-tool-call-details {
+  display: grid;
+  gap: 7px;
+  padding: 2px 0 var(--sp-1) var(--sp-4);
+}
+
+.agent-tool-call-details dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.agent-tool-call-details div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.agent-tool-call-details dt {
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.agent-tool-call-details dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-caption);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Payload text is technical: monospace keeps ids, paths, and JSON legible. */
+.agent-tool-call-details dd > span {
+  font-family: var(--mono);
+  line-height: var(--lh-body);
+}
+
+.agent-tool-call-details__artifacts {
+  display: inline-flex;
+  gap: 5px;
+}
+
+/* WCAG C39: an indefinite spin must stop under reduced motion. It animates only while a run is live, so it was missed by the existing sweep in
+   agent-workspace-panels.css. The icon's shape and the count still carry the state. */
+@media (prefers-reduced-motion: reduce) {
+  .agent-session-spinner--running > svg {
+    animation: none;
+  }
+}

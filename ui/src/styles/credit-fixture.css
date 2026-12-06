@@ -1,0 +1,13 @@
+.credit-fixture-banner {padding:10px var(--sp-5);background:var(--surface-2);color:var(--text);text-align:center;font-size:var(--fs-body)}
+.credit-fixture {height:calc(100dvh - 40px);grid-template-columns:340px minmax(0,1fr) 300px}
+.credit-fixture .sidebar {grid-column:1;padding:var(--sp-5);overflow:auto}
+.credit-fixture .sidebar__header {display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-6)}
+.credit-fixture h1,.credit-fixture h2 {font-size:var(--fs-heading)}
+.credit-fixture .canvas {grid-column:2}
+.credit-fixture-controls {grid-column:3;padding:var(--sp-6);overflow:auto;display:flex;flex-direction:column;gap:var(--sp-6)}
+.credit-fixture-controls p,.credit-fixture-wallet {font-size:var(--fs-body);line-height:var(--lh-body)}
+.credit-fixture-generate {display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-3);margin-top:var(--sp-6)}
+.credit-fixture-error {color:var(--state-error);font-size:var(--fs-body)}
+.credit-fixture-job {font-size:var(--fs-body);line-height:var(--lh-body)}
+.credit-fixture .result-actions {display:none}
+@media(max-width:900px){.credit-fixture{display:flex;flex-direction:column;overflow:auto}.credit-fixture .sidebar,.credit-fixture-controls{width:100%}.credit-fixture .canvas{min-height:360px}}

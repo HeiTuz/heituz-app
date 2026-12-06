@@ -1,0 +1,10 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@shopify/react-native-skia": ["./node_modules/@shopify/react-native-skia"],
+      "react-native-nitro-modules": ["./node_modules/react-native-nitro-modules"]
+    }
+  }
+}

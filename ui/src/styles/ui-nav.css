@@ -1,0 +1,20 @@
+/* The desktop rail (components/ui/SideNav). Class selectors only, app tokens only; the astryx-drawn parts keep astryx's own look. */
+
+/* The macOS window has no title bar of its own: the traffic lights sit over the rail's top 40px, and the strip drags the window. */
+.ui-sidenav__inset { height: 40px; -webkit-app-region: drag; }
+
+/* A count beside an item's label while the rail is open: a machine value, in the app's mono face. */
+.ui-sidenav__count { font-family: var(--mono); font-size: var(--fs-caption, 11px); color: var(--text-muted, var(--text)); }
+
+/* A collapsed item carries its count as a dot on the icon's corner, in the ink colour (no hue); the item's name says the count. */
+.ui-sidenav__icon { position: relative; display: inline-flex; }
+.ui-sidenav__dot {
+  position: absolute;
+  top: -2px;
+  inset-inline-end: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--bg);
+}

@@ -1,0 +1,427 @@
+.composer__dropzone {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-lg);
+  background: var(--control-bg);
+  border: 2px dashed var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-small);
+  color: var(--accent-bright);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Phase 040 — chaining overlay on gallery tiles.
+   Always in DOM for keyboard access; CSS controls visibility. */
+.gallery__chain-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 4px;
+  right: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--sp-1);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 0 0 var(--r-sm) var(--r-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 5;
+}
+
+/* Hide caption when overlay is visible to avoid stacking */
+.gallery__tile-wrap:hover .gallery__caption,
+.gallery__tile-wrap:focus-within .gallery__caption {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gallery__tile-wrap:hover .gallery__chain-overlay,
+.gallery__tile-wrap:focus-within .gallery__chain-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gallery__chain-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-h);
+  height: var(--control-h);
+  border-radius: var(--r-sm);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+
+.gallery__chain-btn:hover {
+  color: var(--text);
+  background: var(--control-hover);
+}
+
+.gallery__chain-btn:focus-visible {
+  color: var(--text);
+  background: var(--control-hover);
+}
+
+/* Mobile: always show overlay (no hover) */
+@media (max-width: 800px) {
+  .gallery__chain-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .gallery__chain-btn {
+    width: var(--touch-min);
+    height: var(--touch-min);
+  }
+  .gallery__caption {
+    display: none;
+  }
+}
+
+/* ── Library results tab (the former gallery modal): the list, its tiles and its storage notice ── */
+.gallery__search {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 7px 10px;
+  color: var(--text);
+  font-size: var(--fs-body);
+  outline: none;
+  transition: border-color 0.12s ease;
+}
+.gallery__search:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+.gallery__search:focus:not(:focus-visible) {
+  border-color: var(--accent);
+}
+.gallery__storage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 38px;
+  padding: var(--sp-2) 18px;
+  border-bottom: 1px solid var(--hairline-soft);
+  background: var(--surface);
+}
+.gallery__storage-bar--notice {
+  background: var(--surface);
+}
+.gallery__storage-copy {
+  min-width: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+}
+.gallery__storage-copy--quiet {
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+}
+.gallery__storage-title {
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.gallery__storage-text {
+  max-width: 860px;
+}
+.gallery__storage-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+.gallery__storage-button {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: var(--r-pill);
+  min-height: var(--control-h);
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+.gallery__storage-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.gallery__storage-button--ghost {
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.gallery__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp-2) 0 var(--sp-4);
+}
+.gallery__group {
+  padding: var(--sp-2) 18px var(--sp-1);
+}
+.gallery__group-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px; /* px-keep: GalleryDateGrid HEADER_ESTIMATE (the estimate is scaled by rootScale, the box is measured) */
+  padding: 10px 0 var(--sp-2);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.gallery__group-label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text);
+}
+.gallery__group-count {
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+  color: var(--text-dim);
+}
+.gallery__grid {
+  padding: 10px 0 var(--sp-1);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); /* px-keep: GalleryDateGrid TILE_MIN_WIDTH */
+  gap: 10px; /* px-keep: GalleryDateGrid TILE_GAP */
+  align-content: start;
+}
+.gallery__virtual {
+  position: relative;
+  width: 100%;
+}
+.gallery__virtual-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 0 18px; /* px-keep: GalleryDateGrid GROUP_SIDE_PADDING (2 x 18) */
+  will-change: transform;
+}
+.gallery__group-header--virtual {
+  margin: var(--sp-2) 0 0;
+}
+.gallery__grid--virtual {
+  padding-top: var(--sp-2);
+}
+.gallery__tile {
+  position: relative;
+  padding: 0;
+  /* A long press on a phone selects the tile: no image menu, no text selection; scrolling stays. */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  border: 2px solid transparent;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  cursor: pointer;
+  /* A square the width of its cell, whatever the thumbnail's own size: an item with an aspect ratio would otherwise be as wide as its picture. */
+  width: 100%;
+  aspect-ratio: 1;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.gallery__tile:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+.gallery__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gallery__tile-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gallery__tile-video-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.gallery__play-badge {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: var(--r-xs);
+  pointer-events: none;
+}
+.history-thumb__play-badge {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 8px;
+  padding: 1px var(--sp-1);
+  border-radius: var(--r-xs);
+  pointer-events: none;
+}
+.history-thumb--video {
+  position: relative;
+}
+.history-thumb--video img,
+.history-thumb--video video,
+.history-thumb--video .video-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Static stand-in for thumbnail-less videos — no live <video> element, so it
+   cannot consume a media-decoder slot or open an MP4 fetch (RCA 01 Defect E). */
+.video-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--surface-2);
+  border-radius: inherit;
+}
+.gallery__tile--active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.gallery__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px var(--sp-2) 6px;
+  background: linear-gradient(to top, var(--caption-scrim) 30%, transparent);
+  color: #fff;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-tight);
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+.gallery__caption small {
+  display: block;
+  margin-bottom: 2px;
+  color: rgba(255, 255, 255, .72);
+  font-size: var(--fs-caption);
+}
+.gallery__tile:hover .gallery__caption {
+  opacity: 1;
+}
+.gallery__caption-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gallery__empty {
+  text-align: center;
+  padding: 80px var(--sp-5);
+  color: var(--text-dim);
+  font-size: var(--fs-body-lg);
+}
+
+/* ── Gallery 0.09.3 additions: delete + group toggle + undo ── */
+.gallery__tile-wrap {
+  position: relative;
+}
+.gallery__delete {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: var(--chip-scrim);
+  color: #fff;
+  font-size: var(--fs-body);
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+  z-index: 2;
+}
+.gallery__tile-wrap:hover .gallery__delete,
+.gallery__tile-wrap:focus-within .gallery__delete,
+.gallery__delete:focus-visible {
+  opacity: 1;
+}
+.gallery__delete:hover {
+  background: var(--state-error);
+  color: var(--state-on-error);
+}
+.gallery__favorite-filter,
+.gallery__group-toggle,
+.gallery__scope {
+  width: 100%;
+}
+.gallery__undo {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--sp-2) 14px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-body);
+  box-shadow: 0 4px 16px var(--shadow-soft);
+  z-index: 10;
+}
+.gallery__undo button {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  border-radius: var(--r-xs);
+  padding: var(--sp-1) 10px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+.gallery__load-more {
+  display: flex;
+  justify-content: center;
+  padding: 14px 0 var(--sp-1);
+}
+.gallery__load-more--hint {
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  padding-inline: 18px;
+  text-align: center;
+}
+.gallery__load-more button {
+  min-height: var(--control-h-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 0 14px;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+.gallery__load-more button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}

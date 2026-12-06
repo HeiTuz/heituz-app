@@ -1,0 +1,36 @@
+/* The one stylesheet that may name an astryx class or data attribute (.astryx-*, [data-astryx-*]).
+   Everything else colours and sizes astryx through tokens: the app's tokens in index.css and the theme derived from them
+   (src/theme/imggen2Theme.ts). A rule belongs here only when a token cannot reach the spot, for example an element astryx
+   paints by structure or a clash with an app rule that stays on screen until its screen moves. Every rule says what it
+   corrects and when it can go.
+
+   It is imported by theme/AstryxProvider.tsx, so it ships in the lazy provider chunk and never in the sign-in entry.
+   Its rules are unlayered on purpose: astryx's own rules sit in @layer astryx-base and astryx-theme, and an unlayered
+   rule outranks every layer, so a correction here needs no !important.
+
+   P2 adds no rule: the theme already carries the status, border and busy variants. */
+
+/* ---- Phone touch targets (B0, shared controls) ----
+   Every control a person taps is a 44px target at 680px and below. These are the astryx-drawn ones; the controls the app still draws itself are in
+   control-shapes.css. astryx grows a switch's invisible hit area under a coarse pointer, but a narrow window with a mouse is not one, and a test
+   (ui-touch-target-contract) reads the rule, so the height is stated here.
+   Each rule can go when the theme's own size scale has a 44px step for the control (a `touch` size), or when the control is only ever used on a
+   coarse-pointer device. */
+@media (max-width: 680px) {
+  /* The switch's row: the box a tap on its label lands in. The 40x24 track keeps its size and astryx's hit area reaches 44 around it. */
+  .astryx-switch-field { min-height: var(--touch-min); }
+  /* The label cell of a switch; a tap on it flips the switch. */
+  .astryx-switch-label { min-height: var(--touch-min); display: inline-flex; align-items: center; }
+  .astryx-toggle-button { min-height: var(--touch-min); }
+  /* A segment of a segmented control. The track has no height of its own, so it grows with the segment. */
+  .astryx-segmented-control-item { min-height: var(--touch-min); }
+  /* The (i) button of an InfoTip (ui/overlay/InfoTip, the box `.ui-info-tip`): 24px drawn, 44px to press. The negative margin keeps the line as tall
+     as the 18px an (i) takes (controls info-tip.css), so a phone's heading does not grow either. The margin comes from the touch token, so it holds at any root size (-13px at 16px). */
+  .ui-info-tip > button { min-width: var(--touch-min); min-height: var(--touch-min); margin: calc((18px - var(--touch-min)) / 2); }
+}
+
+/* ---- Blocking Notice (ui/feedback/Notice, P2 result 9.14) ----
+   Banner draws its own 2px inline-start edge in the error hue on the inner `.astryx-banner`, which showed as a thin red arc inside the inverted band.
+   The band's own edge is the frame's (ui-feedback.css); the inner one goes clear. Only the blocking band is inverted; the plain error band keeps
+   astryx's edge (the states are grey now, so that edge is a grey line). */
+.ui-notice[data-blocking="true"] .astryx-banner { border-inline-start-color: transparent; }

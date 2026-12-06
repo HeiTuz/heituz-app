@@ -1,0 +1,200 @@
+/* Phase 020 control kit — Select / Toggle / Chip. Segmented reuses the
+   legacy .option-* classnames (restyled in form-controls.css). */
+
+/* ---- Select (solid listbox) ---- */
+.ctl-select {
+  position: relative;
+  min-width: 0;
+}
+/* The native select in the field's shape (plan v2 2.1): the same height, radius and edge as ui/form/Select (.ui-select__control, ui-form.css),
+   so a screen that still imports controls/Select and one on ui/Select read as one control. The height (--control-h, 32px) is the zero-specificity
+   default in control-shapes.css, so a screen's own height wins and the phone rule there raises it to 44px. */
+.ctl-select__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+  padding: 0 var(--control-pad-x);
+  background: var(--control-bg);
+  border: 1px solid var(--control-edge);
+  border-radius: var(--r-lg);
+  color: var(--text);
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.ctl-select__trigger:hover,
+.ctl-select__trigger.is-open {
+  background: var(--control-hover);
+}
+/* The double ring: the ink ring of the global grammar, with the page colour in the 2px between it and the edge. */
+.ctl-select__trigger:focus-visible {
+  outline: 2px solid var(--focus-ring-strong);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.ctl-select__trigger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ctl-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.ctl-select__value-sub {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
+/* ---- Select groups (020: grouped options + portal panel) ---- */
+
+/* ---- Duration slider (dynamic, contract-driven) ---- */
+.ctl-duration {
+  display: grid;
+  gap: var(--sp-1);
+  width: 100%;
+}
+.ctl-duration__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+.ctl-duration__value {
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+.ctl-duration.is-auto .ctl-duration__value {
+  color: var(--text-muted);
+}
+/* Beats the generic `.option-btn { flex: 1 }` stretch from form-controls. */
+.ctl-duration__head .option-btn.ctl-duration__auto {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: var(--control-h);
+  padding: var(--sp-1) var(--sp-3);
+}
+.ctl-duration__range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px; /* generous touch band; track drawn thin */
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ctl-duration__range:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+.ctl-duration__range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: var(--r-xs);
+  background: var(--border-strong);
+}
+.ctl-duration__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7.5px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--text);
+  transition: transform 0.12s ease;
+}
+.ctl-duration__range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+.ctl-duration__range::-moz-range-track {
+  height: 3px;
+  border-radius: var(--r-xs);
+  background: var(--border-strong);
+}
+.ctl-duration__range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--text);
+}
+.ctl-duration.is-auto .ctl-duration__range::-webkit-slider-thumb {
+  background: var(--text-muted);
+}
+.ctl-duration.is-auto .ctl-duration__range::-moz-range-thumb {
+  background: var(--text-muted);
+}
+.ctl-duration.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.ctl-duration__scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+  color: var(--text-dim);
+}
+@media (max-width: 720px) {
+  .ctl-duration__range {
+    height: var(--touch-min); /* full mobile touch target */
+  }
+  .ctl-duration__range::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    margin-top: -9.5px;
+  }
+  .ctl-duration__range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* ---- Toggle (switch) and Chip ----
+   Both are astryx now (ui/Switch, ui/ToggleButton): the track, thumb, pill and their states are the theme's, and this file draws nothing for
+   them. What stays is layout only. `.ctl-toggle` is the outer box of a switch: other stylesheets address it to size it on a phone
+   (agent-compact.css, create-workspace.css), so the name stays with no rule of its own. */
+.ctl-toggle--text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.ctl-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ctl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* ---- Generate-family hover ring (single accent tone) ---- */
+.foil-hover {
+  position: relative;
+  isolation: isolate;
+}
+.foil-hover::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.foil-hover:hover::after,
+.foil-hover:focus-visible::after {
+  opacity: 0.42;
+}

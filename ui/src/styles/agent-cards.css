@@ -1,0 +1,133 @@
+/* What the conversation shows besides messages: the reply being made, a failure, the results of a turn, and the note on a
+   request that waits or was stopped. */
+
+.agent-progress-card,
+.agent-failure-card {
+  max-width: min(720px, 92%);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* Stands where the reply will be: the status, a turning ring, how long it has run and the way to stop it on one row. */
+.agent-progress-card {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-right: var(--sp-3);
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  line-height: var(--lh-tight);
+}
+
+.agent-progress-card__status {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.agent-progress-card__elapsed {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The way to stop it keeps its whole word: on a phone the status gives up width before the button does. */
+.agent-progress-card__stop {
+  flex: 0 0 auto;
+  width: max-content;
+}
+
+/* The status inside the failure card draws the card's weight (the bar on its leading edge): the card only frames it. */
+.agent-failure-card .ui-status-note {
+  padding: var(--sp-3);
+  font-weight: 400;
+}
+
+.agent-failure-card .ui-status-note__title {
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-tight);
+}
+
+.agent-failure-card__body {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* The one thing to do about the failure: go to the account, or run it again. */
+.agent-failure-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+/* The server's own sentence and code: for a report of the failure, never the first thing read. */
+.agent-failure-card__details {
+  margin-top: var(--sp-2);
+}
+
+.agent-failure-card__details summary {
+  width: fit-content;
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+  cursor: pointer;
+}
+
+.agent-failure-card__details code {
+  display: block;
+  margin-top: var(--sp-1);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+}
+
+/* A request that has no reply yet for a reason the queue knows: it waits behind another, or it was stopped. */
+.agent-message p.agent-message__note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  line-height: var(--lh-tight);
+}
+
+.agent-message--user.is-waiting,
+.agent-message--user.is-stopped {
+  border-style: dashed;
+}
+
+/* The results of a turn: one is shown large and whole, several share a grid of squares. */
+.agent-result-card {
+  display: grid;
+  gap: var(--sp-2);
+  grid-template-columns: repeat(2, minmax(0, 180px));
+}
+
+.agent-result-card--single {
+  grid-template-columns: minmax(0, 360px);
+}
+
+.agent-result-card .agent-result-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+}
+
+.agent-result-card .agent-result-thumb--large {
+  aspect-ratio: auto;
+  min-height: 120px;
+}
+
+.agent-result-card .agent-result-thumb--large img,
+.agent-result-card .agent-result-thumb--large video {
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+}

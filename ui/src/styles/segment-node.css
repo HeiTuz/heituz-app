@@ -1,0 +1,11 @@
+/* The segment node (the cloud segmenter): its state. The list of its cut-outs is split-node.css's. */
+.segment-node { display: grid; gap: var(--sp-2); }
+.segment-node__result, .segment-node__invite { display: grid; gap: var(--sp-2); }
+/* The sign-in block is the settings' own (CloudLoginButton): inside the node it takes the node's text size, checkbox size and full-width button, so it reads as part of the card. */
+.segment-node__invite .credit-account__login, .segment-node__invite .beta-consent { display: grid; gap: var(--sp-2); min-width: 0; }
+.segment-node__invite :is(summary, label, p, li) { font-size: var(--fs-caption); line-height: var(--lh-tight); }
+.segment-node__invite label.beta-consent__agree { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--touch-min); color: var(--text); }
+.segment-node__invite .beta-consent__agree input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
+.segment-node__invite button[data-cloud-login-start] { width: 100%; min-height: var(--touch-min); }
+.segment-node__invite button:disabled { opacity: .6; cursor: not-allowed; }
+@media (min-width: 801px) { .segment-node__invite label.beta-consent__agree, .segment-node__invite button[data-cloud-login-start] { min-height: var(--control-h-sm); } }

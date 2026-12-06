@@ -1,0 +1,17 @@
+/*
+ * A port's type is told by its shape as well as its colour (no new colour): text is a circle, one image a square, and a collection
+ * of images a square with a ring around it. Every handle is 12px at rest, so a shape never reads as a size, and the image square
+ * has sharp corners because a 12px square with the smallest scale radius (4px) is nearly a circle. Every Handle in the canvas
+ * carries data-port (tests/graph-port-shapes-contract.test.ts).
+ */
+.react-flow__handle[data-port="text"] {
+  border-radius: var(--r-pill);
+  background: var(--text-dim);
+}
+.react-flow__handle[data-port="image"], .react-flow__handle[data-port="images"] {
+  border-radius: 0;
+}
+.react-flow__handle[data-port="images"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

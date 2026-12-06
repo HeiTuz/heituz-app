@@ -1,0 +1,10 @@
+.canvas-retouch__subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+.canvas-retouch__group .canvas-retouch__group {
+  border-bottom: 0;
+}
+
+.canvas-retouch__beta { margin: 0 0 var(--sp-2); }

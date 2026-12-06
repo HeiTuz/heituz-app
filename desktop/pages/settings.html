@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <title>HeiTuz Settings</title>
+  <link rel="stylesheet" href="desktop.css" />
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="drag"></div>
+  <main>
+    <h1 data-t="title"></h1>
+    <p class="sub" data-t="subtitle"></p>
+
+    <section>
+      <div class="row">
+        <label><span data-t="server"></span><small id="status-detail">—</small></label>
+        <div class="status"><span id="dot" class="dot" aria-hidden="true"></span><span id="status-label">…</span></div>
+      </div>
+      <div class="row">
+        <label><span data-t="port"></span><small data-t="portHint"></small></label>
+        <input id="port" type="number" min="1024" max="65535" step="1" />
+      </div>
+      <div class="row">
+        <label><span data-t="devLogging"></span><small data-t="devLoggingHint"></small></label>
+        <label class="switch"><input id="devLogging" type="checkbox" /><span></span></label>
+      </div>
+      <div class="row">
+        <label><span data-t="existing"></span><small data-t="existingHint"></small></label>
+        <select id="existingServer">
+          <option value="ask" data-t="existingAsk"></option>
+          <option value="attach" data-t="existingAttach"></option>
+          <option value="takeover" data-t="existingTakeover"></option>
+        </select>
+      </div>
+    </section>
+
+    <section id="phone" aria-labelledby="phone-title">
+      <div class="row">
+        <label for="phoneAccess"><span id="phone-title" class="phone-title"></span><small id="phone-hint"></small></label>
+        <label class="switch"><input id="phoneAccess" type="checkbox" /><span></span></label>
+      </div>
+      <p class="hint phone-note" id="phone-unavailable" hidden></p>
+      <div id="phone-details" hidden>
+        <div class="row phone-row">
+          <label><span id="phone-address-label"></span></label>
+          <div class="phone-value-box">
+            <code class="phone-value" id="phone-address"></code>
+            <button id="phone-copy-address" type="button"></button>
+          </div>
+        </div>
+        <div class="row phone-row">
+          <label><span id="phone-token-label"></span></label>
+          <div class="phone-value-box">
+            <code class="phone-value" id="phone-token"></code>
+            <button id="phone-copy-token" type="button"></button>
+          </div>
+        </div>
+        <div class="row phone-row">
+          <label><small id="phone-reissue-hint"></small></label>
+          <button id="phone-reissue" type="button"></button>
+        </div>
+        <p class="hint phone-note" id="phone-firewall"></p>
+      </div>
+    </section>
+
+
+    <section>
+      <div class="row">
+        <label><span data-t="openAtLogin"></span><small data-t="openAtLoginHint"></small></label>
+        <label class="switch"><input id="openAtLogin" type="checkbox" /><span></span></label>
+      </div>
+      <div class="row">
+        <label><span data-t="startHidden"></span><small data-t="startHiddenHint"></small></label>
+        <label class="switch"><input id="startHidden" type="checkbox" /><span></span></label>
+      </div>
+      <div class="row" data-mac-only>
+        <label><span data-t="menubarOnly"></span><small data-t="menubarOnlyHint"></small></label>
+        <label class="switch"><input id="menubarOnly" type="checkbox" /><span></span></label>
+      </div>
+      <div class="row">
+        <label><span data-t="keepRunning"></span><small data-t="keepRunningHint"></small></label>
+        <label class="switch"><input id="keepRunningOnClose" type="checkbox" /><span></span></label>
+      </div>
+    </section>
+
+    <section>
+      <div class="row">
+        <label><span data-t="autoUpdate"></span><small data-t="autoUpdateHint"></small></label>
+        <label class="switch"><input id="autoUpdate" type="checkbox" /><span></span></label>
+      </div>
+      <div class="row">
+        <label><span data-t="updates"></span><small data-t="updatesHint"></small></label>
+        <button id="check-updates" data-t="checkUpdates"></button>
+      </div>
+    </section>
+
+    <section>
+      <div class="row">
+        <label><span data-t="configDir"></span><small data-t="configDirHint"></small></label>
+        <input id="configDir" type="text" class="wide" />
+      </div>
+      <div class="row">
+        <label><span data-t="nodeBinary"></span><small data-t="nodeBinaryHint"></small></label>
+        <input id="nodeBinary" type="text" class="wide" data-t-placeholder="nodeBinaryPlaceholder" />
+      </div>
+    </section>
+
+    <div class="pending" id="pending" hidden>
+      <span data-t="pendingNotice"></span>
+      <button id="restart-now" class="primary" data-t="restartNow"></button>
+    </div>
+    <div class="actions">
+      <button id="restart"></button>
+      <button id="use-bundled" data-t="useBundled" hidden></button>
+      <button id="logs" data-t="logs"></button>
+      <button id="config" data-t="config"></button>
+    </div>
+    <p class="hint mono" id="info"></p>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>

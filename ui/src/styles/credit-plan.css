@@ -1,0 +1,174 @@
+/* Settings > Account & credits > credit plan: the plan list, the action row and the per-run ceiling. */
+.credit-plan__list {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0;
+  padding: 0;
+  list-style: none;
+}
+.credit-plan__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-size: var(--fs-body);
+}
+.credit-plan__list .settings-btn,
+.credit-plan__actions .settings-btn,
+.credit-plan__cap .settings-btn {
+  width: auto;
+}
+.credit-plan__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0;
+}
+.credit-plan__cap {
+  display: grid;
+  gap: var(--sp-1);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-body);
+}
+/* The per-run limit setting: the field, its unit and the reset button on one line. */
+.credit-plan__cap-field {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.credit-plan__cap small {
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+}
+.credit-plan__cap .credit-plan__error,
+.credit-plan__error {
+  color: var(--state-error);
+}
+p.credit-plan__error {
+  padding-left: var(--sp-2);
+  border-left: 2px solid var(--state-error);
+  font-weight: 600;
+}
+.credit-plan__open-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: var(--sp-2) 0;
+  font-size: var(--fs-body);
+}
+.credit-plan__open-notice p {
+  margin: 0;
+}
+.credit-plan__address {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-small);
+  user-select: all;
+}
+.credit-plan__open-notice .settings-btn {
+  width: auto;
+  align-self: flex-start;
+}
+/* The HeiTuz session and the credit states in the settings block and the plan dialog. Tokens: DESIGN.md. */
+.credit-account {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0;
+  font-size: var(--fs-body);
+}
+.credit-account__label {
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+}
+.credit-account__id {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  user-select: all;
+}
+.credit-account__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.credit-account small {
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+}
+.credit-account small.credit-plan__error {
+  color: var(--state-error);
+}
+.credit-account__actions .settings-btn,
+.credit-account__login .settings-btn,
+.credit-plan__state .settings-btn,
+.credit-plan__exit .settings-btn {
+  width: auto;
+}
+.credit-account__login {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0;
+}
+.credit-account__login p {
+  margin: 0;
+}
+.credit-plan__balance {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+.credit-plan__exit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0;
+  padding-left: var(--sp-2);
+  border-left: 2px dotted var(--state-warning);
+}
+.credit-plan__exit[data-credit-exit="zero"] {
+  border-left-style: solid;
+  border-left-color: var(--state-error);
+}
+.credit-plan__exit p {
+  margin: 0;
+}
+.run-plan .run-plan__blocked .credit-account__login p {
+  font-weight: 400;
+}
+@media (pointer: coarse), (max-width: 680px) {
+  #settings-account-plan .settings-btn,
+  #settings-account-plan input,
+  .run-plan__exits button,
+  .credit-account__login button {
+    min-height: var(--touch-min);
+  }
+}
+
+.beta-consent { display: grid; gap: var(--sp-1); margin-bottom: var(--sp-2); font-size: var(--fs-caption); }
+.beta-consent__item summary { min-height: 24px; display: flex; align-items: center; cursor: pointer; color: var(--text-dim); }
+.beta-consent__item summary::before { content: "▸"; margin-right: var(--sp-1); }
+.beta-consent__item[open] summary::before { content: "▾"; }
+.beta-consent__item ul { margin: var(--sp-1) 0; padding-left: 18px; color: var(--text-dim); }
+.beta-consent__agree { min-height: 24px; color: var(--text); }
+@media (max-width: 680px) { .beta-consent__item summary, .beta-consent__agree { min-height: var(--touch-min); } }
+
+/* Under the form's cost line: the one sign-in a signed-out credit model needs, and what the run that just ended used. */
+.cost-line__login { margin-top: var(--sp-1); }
+/* The three terms sit on one row (each opens in place) and the check and the button under them: the sign-in stays a short block above the generate button. */
+.cost-line__login .beta-consent { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); margin-bottom: var(--sp-1); }
+.cost-line__login .beta-consent__item { flex: 0 1 auto; }
+.cost-line__login .beta-consent__item[open] { flex: 1 1 100%; }
+.cost-line__login .beta-consent__agree { flex: 1 1 100%; }
+.cost-line__after {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.credit-plan__sample { display: block; color: var(--text-dim); font-size: var(--fs-small); }
+.credit-plan__cancel-note { margin: var(--sp-1) 0 0; color: var(--text-dim); font-size: var(--fs-small); }

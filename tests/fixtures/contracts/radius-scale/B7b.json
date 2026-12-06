@@ -1,0 +1,380 @@
+[
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".element-reference-node",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".element-reference-node__thumbnail",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".node-command-palette",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".node-command-palette__list button",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".node-empty-state__choice",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".node-template-picker header button, .node-template-picker footer button, .node-template-picker__card-actions button",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".node-template-picker__card",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".node-template-picker__preview-node",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".node-template-picker__search input, .node-command-palette__search",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".node-template-picker__tags span",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-polish.css",
+    "atRule": null,
+    "selector": ".error-card",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-polish.css",
+    "atRule": null,
+    "selector": ".error-card__details pre",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-polish.css",
+    "atRule": null,
+    "selector": ".image-node__handle::before",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-polish.css",
+    "atRule": null,
+    "selector": ".node-canvas__hint",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-polish.css",
+    "atRule": null,
+    "selector": ".react-flow__controls",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-polish.css",
+    "atRule": null,
+    "selector": ".session-btn",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-polish.css",
+    "atRule": null,
+    "selector": ".session-current",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-polish.css",
+    "atRule": null,
+    "selector": ".session-list",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-polish.css",
+    "atRule": null,
+    "selector": ".session-list li",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".image-node",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".image-node__attach",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".image-node__composer",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".image-node__preview",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".image-node__prompt",
+    "expected": "0",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".image-node__ref-chip",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".image-node__ref-remove",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".image-node__hold .image-node__retry",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".image-node__skeleton",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".image-node--pending::before,\n.image-node--reconciling::before",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".in-flight-cancel",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".in-flight-item",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".in-flight-spinner",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".node-batch-bar",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".node-batch-bar button",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".node-canvas__add-root",
+    "expected": "50%",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".node-canvas__plus",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".node-mode-ref-warning",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-workspace.css",
+    "atRule": null,
+    "selector": ".node-mode-ref-warning button",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".form-graph-banner p",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".form-graph-banner button",
+    "expected": "var(--r-md)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".node-template-picker__badge",
+    "expected": "var(--r-xs)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/port-shapes.css",
+    "atRule": null,
+    "selector": ".react-flow__handle[data-port=\"text\"]",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/port-shapes.css",
+    "atRule": null,
+    "selector": ".react-flow__handle[data-port=\"image\"], .react-flow__handle[data-port=\"images\"]",
+    "expected": "0",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-image-preview.css",
+    "atRule": null,
+    "selector": ".image-node__preview > .result-meta",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/workflow-node.css",
+    "atRule": null,
+    "selector": ".workflow-node",
+    "expected": "var(--r-xl)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/workflow-node.css",
+    "atRule": null,
+    "selector": ".workflow-node textarea, .workflow-node input:not([type=checkbox]), .workflow-node select, .workflow-node button, .image-node__model input",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/workflow-node.css",
+    "atRule": null,
+    "selector": ".workflow-node__output",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/workflow-node.css",
+    "atRule": null,
+    "selector": ".node-image-options select",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-inspector.css",
+    "atRule": null,
+    "selector": ".node-inspector .layers-node__options :is(textarea, select, input[type=\"number\"])",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/split-node.css",
+    "atRule": null,
+    "selector": ".split-node__check",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/split-node.css",
+    "atRule": null,
+    "selector": ".split-node__spinner",
+    "expected": "var(--r-pill)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/node-canvas-extras.css",
+    "atRule": null,
+    "selector": ".node-branch-dialog select",
+    "expected": "var(--r-lg)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/styling-node.css",
+    "atRule": null,
+    "selector": ".styling-slot-panel",
+    "expected": "var(--r-sm)",
+    "important": false
+  },
+  {
+    "file": "ui/src/styles/styling-node.css",
+    "atRule": null,
+    "selector": ".styling-panel__problems",
+    "expected": "var(--r-sm)",
+    "important": false
+  }
+]

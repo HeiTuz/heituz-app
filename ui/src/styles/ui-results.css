@@ -1,0 +1,101 @@
+/* The result and library screens on the kit (plan v2 B4): the action row every result has, the offer under it, the small icon row over a tile,
+   the library's tabs, the selection bar, the two-result comparison, the edited-versions chip and the empty states. App tokens only: no
+   colour literal, no gradient. The kit draws the buttons and the menu; these rules lay them out. */
+
+/* ── The result's action block: the row, then the one quiet offer under it ── */
+.result-actions-block {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.library-info .result-actions-block { justify-items: start; }
+
+.result-actions__offer { display: flex; justify-content: center; }
+/* Why a button of the row is off, in words under the row (`useReasonNote`); a hint on the button is nothing on a phone. */
+.result-actions__why { flex: 1 0 100%; margin: 0; text-align: center; color: var(--text-muted); font-size: var(--fs-caption); line-height: var(--lh-tight); }
+.library-info .result-actions__why { text-align: start; }
+.library-info .result-actions__offer { justify-content: flex-start; }
+
+/* The only control that stops a running request: a full touch target, not the row's compact button. */
+.result-actions__pending button { min-height: var(--touch-min); }
+
+/* On a phone every button of the row (and of a sequence cell's) is a 44px target; the kit's buttons have no touch size of their own. */
+@media (max-width: 800px) {
+  .result-actions button,
+  .sequence-cell__actions button,
+  .result-actions__offer button,
+  .library-compare header button { min-height: var(--touch-min); }
+  /* The offer sits beside the row, not in it (a descendant rule of the row would miss it); the compare dialog's close is a square target, too. */
+  .library-compare header button { min-width: var(--touch-min); }
+  .result-row__more { min-width: var(--touch-min); }
+}
+
+/* ── The small row over a tile, a recent-result card and the strip: the kit's icon buttons keep the tile's 32px size ── */
+.gallery__chain-overlay .gallery__chain-btn { flex: 0 0 auto; }
+.gallery__chain-overlay .gallery__chain-btn:hover { color: var(--text); background: var(--control-hover); }
+
+/* ── Library tabs: the kit's tab row fills the navigation column ── */
+.library-tabs { width: 100%; min-width: 0; }
+@media (max-width: 800px) {
+  .library-tabs [role="tab"] { min-height: var(--touch-min); }
+}
+
+/* ── Selection bar: the bulk actions wrap instead of shrinking ── */
+.library-selectbar__count { margin-inline-end: var(--sp-1); }
+.library-selectbar__why { flex: 1 0 100%; margin: 0; color: var(--text-muted); font-size: var(--fs-caption); line-height: var(--lh-tight); }
+
+/* ── Edited versions: a small count on an original that has some ── */
+.gallery__edited-chip {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  z-index: 4;
+  max-width: calc(100% - 12px);
+  padding: 2px var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: var(--fs-caption);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.gallery__tile-wrap:hover .gallery__edited-chip,
+.gallery__tile-wrap:focus-within .gallery__edited-chip { opacity: 0; }
+.gallery__tile-wrap--selecting .gallery__edited-chip { display: none; }
+
+/* ── The two-result comparison ── */
+.library-compare { gap: var(--sp-3); }
+.library-compare__sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  min-height: 0;
+  overflow: auto;
+}
+.library-compare__side { display: grid; gap: var(--sp-2); margin: 0; min-width: 0; align-content: start; }
+.library-compare__media {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.library-compare__media img,
+.library-compare__media video { display: block; width: 100%; max-height: min(60dvh, 560px); object-fit: contain; }
+.library-compare figcaption { display: grid; gap: var(--sp-1); font-size: var(--fs-small); color: var(--text-dim); }
+.library-compare figcaption strong { color: var(--text); }
+.library-compare__prompt { overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 680px) {
+  .library-compare__sides { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── Empty and wait states of the list, and the request log's failed read: the kit's empty state and button, laid out and left their own look ── */
+.library-empty { display: grid; place-items: center; padding: var(--sp-6) var(--sp-4); text-align: center; color: var(--text-dim); }
+.generation-request-log__failed { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-6) var(--sp-4); text-align: center; color: var(--text-muted); font-size: var(--fs-body); }

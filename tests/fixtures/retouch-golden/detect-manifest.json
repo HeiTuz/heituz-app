@@ -1,0 +1,535 @@
+{
+ "format": "imggen2.retouchGolden.detect.v1",
+ "header": {
+  "generator": "scripts/retouch-golden/packDetect.mjs",
+  "binFormat": "see the comment at the top of the generator",
+  "models": [
+   {
+    "path": "models/face_landmarker.task",
+    "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+   },
+   {
+    "path": "models/pose_landmarker_full.task",
+    "sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad"
+   },
+   {
+    "path": "models/selfie_multiclass_256x256.tflite",
+    "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+   }
+  ]
+ },
+ "samples": [
+  {
+   "id": "juri-frontal",
+   "source": "references/retouch-reference/originals/juri-frontal.png",
+   "sourceSha256": "8d8d43afba215d44a0aab18b7f4f7022909d24f5b1e37d809f6de0a36588b782",
+   "sourceBytes": 4793929,
+   "fileSize": {
+    "width": 1536,
+    "height": 2048
+   },
+   "original": {
+    "width": 1536,
+    "height": 2048
+   },
+   "input": {
+    "width": 1536,
+    "height": 2048,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.4929
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "juri-frontal.detect.bin",
+    "bytes": 3154248,
+    "sha256": "0c2f441c04f7987f0b8f7545374767ff23e14c051c2639b9d4daffed412a3819"
+   }
+  },
+  {
+   "id": "xiaolan-frontal",
+   "source": "references/retouch-reference/originals/xiaolan-frontal.png",
+   "sourceSha256": "0cdfd15ee7702908b966b9833e955828ce2958070fd7e2be3ba706bb168de47b",
+   "sourceBytes": 4801622,
+   "fileSize": {
+    "width": 1536,
+    "height": 2048
+   },
+   "original": {
+    "width": 1536,
+    "height": 2048
+   },
+   "input": {
+    "width": 1536,
+    "height": 2048,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.4989
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "xiaolan-frontal.detect.bin",
+    "bytes": 3154248,
+    "sha256": "f86aadec9c0e85af8ed9b916351d7525fc4f76877c9a3f8a4d5959dee47e77c4"
+   }
+  },
+  {
+   "id": "juri-fullbody-standing",
+   "source": "references/retouch-reference/originals/juri-fullbody-standing.png",
+   "sourceSha256": "d46512a9c2d1df2fddf0e450b29a3606737fbb2ebd80b7df945b1c8beacfcaf0",
+   "sourceBytes": 2971392,
+   "fileSize": {
+    "width": 1216,
+    "height": 1824
+   },
+   "original": {
+    "width": 1216,
+    "height": 1824
+   },
+   "input": {
+    "width": 1216,
+    "height": 1824,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.501
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "juri-fullbody-standing.detect.bin",
+    "bytes": 3154248,
+    "sha256": "92e6221c3fc1cc05d9af6338aa79e8247f19c54daf872468881aa754fd62d30a"
+   }
+  },
+  {
+   "id": "juri-fullbody-seated",
+   "source": "references/retouch-reference/originals/juri-fullbody-seated.jpg",
+   "sourceSha256": "33df8a20d09bdc263cd3ccd0cb5c28752d8e2d3d043044f2f45035c78988cfbb",
+   "sourceBytes": 338632,
+   "fileSize": {
+    "width": 864,
+    "height": 1152
+   },
+   "original": {
+    "width": 864,
+    "height": 1152
+   },
+   "input": {
+    "width": 864,
+    "height": 1152,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.4642
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "juri-fullbody-seated.detect.bin",
+    "bytes": 3154248,
+    "sha256": "d55eaa3a2a88e49afa39c323c3d607d6f02f8153c56c58ab5cbf4441e81f9868"
+   }
+  },
+  {
+   "id": "A1",
+   "source": "~/exports/imggen2-mobile-spec-probe-20261125/generated/A1.png",
+   "sourceSha256": "1547665378218b014b31b91afc6aea8b25157fb4cff6d48a48742c791ae94506",
+   "sourceBytes": 3436560,
+   "fileSize": {
+    "width": 1344,
+    "height": 1792
+   },
+   "original": {
+    "width": 1344,
+    "height": 1792
+   },
+   "input": {
+    "width": 1344,
+    "height": 1792,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.4985
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "A1.detect.bin",
+    "bytes": 3154248,
+    "sha256": "8961e01e0ae5a87616f514fdb1c78b57422f5f6bbbeede7b8e4cc04162033fc7"
+   }
+  },
+  {
+   "id": "A2",
+   "source": "~/exports/imggen2-mobile-spec-probe-20261125/generated/A2.png",
+   "sourceSha256": "42a11323630977b96bc463c901571d2081c93d18419d52a2f67546cd1949b89b",
+   "sourceBytes": 3474779,
+   "fileSize": {
+    "width": 1344,
+    "height": 1792
+   },
+   "original": {
+    "width": 1344,
+    "height": 1792
+   },
+   "input": {
+    "width": 1344,
+    "height": 1792,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.3815
+   ],
+   "cropCount": 0,
+   "bin": {
+    "path": "A2.detect.bin",
+    "bytes": 1581352,
+    "sha256": "91d2f00e3ea42d572cca63228f2aa107c2768674cf3ac99ae8120c879cf27e3d"
+   }
+  },
+  {
+   "id": "A3",
+   "source": "~/exports/imggen2-mobile-spec-probe-20261125/generated/A3.png",
+   "sourceSha256": "178748da2549adfd205f658b58370d17f7c3af9a0bab76de649d54b74c062acf",
+   "sourceBytes": 3307556,
+   "fileSize": {
+    "width": 1344,
+    "height": 1792
+   },
+   "original": {
+    "width": 1344,
+    "height": 1792
+   },
+   "input": {
+    "width": 1344,
+    "height": 1792,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.4835
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "A3.detect.bin",
+    "bytes": 3154248,
+    "sha256": "c1dc5e7c96ff53b34fec5e9de2d4f9fcb5bdb5201cd257338b7e4f44519e8043"
+   }
+  },
+  {
+   "id": "A4",
+   "source": "~/exports/imggen2-mobile-spec-probe-20261125/generated/A4.png",
+   "sourceSha256": "20cac7fc20c338454df3ea41cd094a12f09f32aecf51af1ba4021c398eccd8a7",
+   "sourceBytes": 2604513,
+   "fileSize": {
+    "width": 1344,
+    "height": 1792
+   },
+   "original": {
+    "width": 1344,
+    "height": 1792
+   },
+   "input": {
+    "width": 1344,
+    "height": 1792,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.4863
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "A4.detect.bin",
+    "bytes": 3154248,
+    "sha256": "2fc6d3ea28044bf2d7c2baeecbadb23d7a865657d69d8b594ab0678d180b535e"
+   }
+  },
+  {
+   "id": "A5",
+   "source": "~/exports/imggen2-mobile-spec-probe-20261125/generated/A5.png",
+   "sourceSha256": "38a956df1ea2673e54aa49b1d5139b02281e29be0a8a8a20c15acf09539e40c1",
+   "sourceBytes": 2763567,
+   "fileSize": {
+    "width": 1344,
+    "height": 1792
+   },
+   "original": {
+    "width": 1344,
+    "height": 1792
+   },
+   "input": {
+    "width": 1344,
+    "height": 1792,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.6001
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "A5.detect.bin",
+    "bytes": 3154248,
+    "sha256": "5f3d685c45418b161c091c388e2ea6427e440f312abbc254aee91823a181777f"
+   }
+  },
+  {
+   "id": "A6",
+   "source": "~/exports/imggen2-mobile-spec-probe-20261125/generated/A6.png",
+   "sourceSha256": "da45232dde17248a494174dc6a3300bccd2c5f6018373c6a7f64c39ba4a4fc20",
+   "sourceBytes": 3489546,
+   "fileSize": {
+    "width": 1344,
+    "height": 1792
+   },
+   "original": {
+    "width": 1344,
+    "height": 1792
+   },
+   "input": {
+    "width": 1344,
+    "height": 1792,
+    "scale": 1
+   },
+   "faceCount": 2,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.3153,
+    0.6724
+   ],
+   "cropCount": 2,
+   "bin": {
+    "path": "A6.detect.bin",
+    "bytes": 4734792,
+    "sha256": "38c9b6b2ba4baf6535c7bce65caf652a793ab5008971049d032bf725cd36efe0"
+   }
+  },
+  {
+   "id": "B1",
+   "source": "~/exports/imggen2-mobile-spec-probe-20261125/generated/B1.png",
+   "sourceSha256": "b835fd6fa0a0621728c21ac6ddc63ec267a2bed7eada672aae8fd8fd4753600a",
+   "sourceBytes": 3506263,
+   "fileSize": {
+    "width": 1344,
+    "height": 1792
+   },
+   "original": {
+    "width": 1344,
+    "height": 1792
+   },
+   "input": {
+    "width": 1344,
+    "height": 1792,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.5003
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "B1.detect.bin",
+    "bytes": 3154248,
+    "sha256": "c4573ba27ba2375f20b495e8ae20c7f969f8e1975362e49f6c0cc8f2207a3909"
+   }
+  },
+  {
+   "id": "B2",
+   "source": "~/exports/imggen2-mobile-spec-probe-20261125/generated/B2.png",
+   "sourceSha256": "25561ee0953dd522dbf8ea11ab561868bef46ddb58e2629e6e65a8fc8f04c940",
+   "sourceBytes": 3403258,
+   "fileSize": {
+    "width": 1344,
+    "height": 1792
+   },
+   "original": {
+    "width": 1344,
+    "height": 1792
+   },
+   "input": {
+    "width": 1344,
+    "height": 1792,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 0,
+   "faceCentersX": [
+    0.3411
+   ],
+   "cropCount": 0,
+   "bin": {
+    "path": "B2.detect.bin",
+    "bytes": 1580560,
+    "sha256": "bca12c271a9870f2f2a01bb52bfd8e245175d474e98ffdab1af3d7878ed7d69a"
+   }
+  },
+  {
+   "id": "B3",
+   "source": "~/exports/imggen2-mobile-spec-probe-20261125/generated/B3.png",
+   "sourceSha256": "afe0dfe420ef5f671a156f2bd299e3ebffccf7fa15c5b66d188337b9607fe494",
+   "sourceBytes": 3515294,
+   "fileSize": {
+    "width": 1344,
+    "height": 1792
+   },
+   "original": {
+    "width": 1344,
+    "height": 1792
+   },
+   "input": {
+    "width": 1344,
+    "height": 1792,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.4931
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "B3.detect.bin",
+    "bytes": 3154248,
+    "sha256": "907f12ef550a7f8b7d424a4d2c783bae59badfa490044d66ef7581bfdcdc92f4"
+   }
+  },
+  {
+   "id": "B4",
+   "source": "~/exports/imggen2-mobile-spec-probe-20261125/generated/B4.png",
+   "sourceSha256": "e9c72470def84333c9f4ad84a73c270ea6617ccb3ebecff668a04a82e15ffb0d",
+   "sourceBytes": 3340367,
+   "fileSize": {
+    "width": 1344,
+    "height": 1792
+   },
+   "original": {
+    "width": 1344,
+    "height": 1792
+   },
+   "input": {
+    "width": 1344,
+    "height": 1792,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.497
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "B4.detect.bin",
+    "bytes": 3154248,
+    "sha256": "0a8cf90512a26152eefef68ed51a82e340102d1855630669e3028f8e238a417f"
+   }
+  },
+  {
+   "id": "B5",
+   "source": "~/exports/imggen2-mobile-spec-probe-20261125/generated/B5.png",
+   "sourceSha256": "983037f26f96f87d76db686732f668367ada2d9f308379b0af28875fe26bf91a",
+   "sourceBytes": 3247124,
+   "fileSize": {
+    "width": 1344,
+    "height": 1792
+   },
+   "original": {
+    "width": 1344,
+    "height": 1792
+   },
+   "input": {
+    "width": 1344,
+    "height": 1792,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.4228
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "B5.detect.bin",
+    "bytes": 3154248,
+    "sha256": "8034c60efe479cc5a8e584dfdbf71a19737bb9259700712054e221e294bc0178"
+   }
+  },
+  {
+   "id": "B6",
+   "source": "~/exports/imggen2-mobile-spec-probe-20261125/generated/B6.png",
+   "sourceSha256": "f35a833203ff7d2f9cb945b9a24166df6a0eb6c7320f32b8d2314bb994143b4c",
+   "sourceBytes": 3469132,
+   "fileSize": {
+    "width": 1344,
+    "height": 1792
+   },
+   "original": {
+    "width": 1344,
+    "height": 1792
+   },
+   "input": {
+    "width": 1344,
+    "height": 1792,
+    "scale": 1
+   },
+   "faceCount": 2,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.3518,
+    0.6296
+   ],
+   "cropCount": 2,
+   "bin": {
+    "path": "B6.detect.bin",
+    "bytes": 4734792,
+    "sha256": "39e2e399ccd8b717734f7629e39bc9dad9c932a1e1013b4dddc47e4d26853491"
+   }
+  },
+  {
+   "id": "juri-fullbody-seated-orient6",
+   "source": "derived from juri-fullbody-seated.jpg (EXIF orientation 6 added)",
+   "sourceSha256": "dc0b5e8c2d6dede66169b2eb64a7c503efaf05570ee6b6e79e84e3b4cb03e907",
+   "sourceBytes": 338668,
+   "fileSize": {
+    "width": 864,
+    "height": 1152
+   },
+   "original": {
+    "width": 1152,
+    "height": 864
+   },
+   "input": {
+    "width": 1152,
+    "height": 864,
+    "scale": 1
+   },
+   "faceCount": 1,
+   "poseCount": 1,
+   "faceCentersX": [
+    0.7879
+   ],
+   "cropCount": 1,
+   "bin": {
+    "path": "juri-fullbody-seated-orient6.detect.bin",
+    "bytes": 3154248,
+    "sha256": "ee5a7cd11c0a10288437b18acb7017c552213f342376147c968d3359de737183"
+   }
+  }
+ ]
+}

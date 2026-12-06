@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' file: http://127.0.0.1:* http://localhost:*; media-src http://127.0.0.1:* http://localhost:*; script-src 'self'" />
+  <title>HeiTuz</title>
+  <link rel="stylesheet" href="desktop.css" />
+  <link rel="stylesheet" href="tray.css" />
+</head>
+<body class="tray">
+  <header class="tray__head">
+    <img class="tray__mark" src="brand-mark.svg" alt="" />
+    <div class="tray__title">
+      <strong>HeiTuz</strong>
+      <span id="status" class="tray__status" data-state="stopped" role="status" aria-live="polite"></span>
+    </div>
+    <button id="settings" class="tray__icon">⚙</button>
+  </header>
+  <section id="update" class="tray__update" hidden>
+    <span id="update-text" role="status" aria-live="polite"></span>
+    <button id="update-action" class="primary"></button>
+  </section>
+  <section class="tray__section">
+    <h2><span id="t-generating"></span> <span id="job-count" class="tray__count">0</span></h2>
+    <ul id="jobs" class="tray__jobs"></ul>
+    <p id="jobs-empty" class="tray__empty"></p>
+  </section>
+  <section class="tray__section tray__section--grow">
+    <h2 id="t-recent"></h2>
+    <div id="recent" class="tray__grid"></div>
+    <p id="recent-empty" class="tray__empty"></p>
+  </section>
+  <footer class="tray__foot">
+    <button id="open" class="primary"></button>
+    <button id="browser"></button>
+    <button id="folder"></button>
+    <button id="quit" class="tray__quit"></button>
+  </footer>
+  <script src="tray.js"></script>
+</body>
+</html>

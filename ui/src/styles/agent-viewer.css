@@ -1,0 +1,110 @@
+/* What stands in for the result area where the screen has no room for it beside the conversation (a phone, a window under
+   1100px): the buttons under a result card, and the viewer a pressed result opens in. */
+
+/* Under a card of one result: the same row (edit, new workflow, save, more) and the conversation's control under it. The row is as wide as the
+   card, so "more" is at its right edge and its menu opens inwards. */
+.agent-result-bar--compact {
+  max-width: 360px;
+  padding: 0;
+}
+
+/* The viewer is a dialog (components/ui Modal, no padding of its own): the preview takes a height of its own, since nothing around it gives it one. */
+.agent-result-viewer {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* The dialog is as tall as the window allows: the preview gives up height first (down to a strip), the caption, the actions and the results keep theirs. */
+.agent-result-viewer .agent-stage {
+  max-height: calc(100dvh - 64px);
+}
+
+.agent-result-viewer .agent-stage > .agent-stage__viewport {
+  flex: 1 1 auto;
+  height: min(60dvh, 560px);
+  min-height: 120px;
+}
+
+/* The header says where the result stands among the conversation's results; the close button keeps the right edge. */
+.agent-stage__header > button:last-child {
+  margin-left: auto;
+}
+
+.agent-stage__position {
+  padding-left: var(--sp-1);
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A sideways drag over the picture leafs through the results, so the browser keeps only the vertical pan and the pinch. */
+.agent-stage--paged .agent-stage__viewport {
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Previous and next, over the sides of the preview. */
+.agent-stage__page {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  display: grid;
+  place-items: center;
+  translate: 0 -50%;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.agent-stage__page--previous {
+  left: var(--sp-2);
+}
+
+.agent-stage__page--next {
+  right: var(--sp-2);
+}
+
+.agent-stage__page:hover {
+  border-color: var(--border-strong);
+}
+
+.agent-stage__page:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* At an end of the row the button stays (it may hold the keyboard's focus) and shows there is nothing further that way. */
+.agent-stage__page[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.agent-stage__page[aria-disabled="true"]:hover {
+  border-color: var(--border);
+}
+
+/* A phone held sideways: the header, caption, actions and filmstrip together would leave the picture a strip thinner than
+   its own thumbnail. The viewer is opened to see the picture, so the caption and the filmstrip give way; the results are
+   still leafed through with the buttons, the keys and a swipe. */
+@media (max-height: 480px) {
+  .agent-result-viewer .agent-stage__caption,
+  .agent-result-viewer .agent-stage__filmstrip {
+    display: none;
+  }
+
+  /* The dialog takes all the height there is, so the preview keeps what the header and the row leave. */
+  .agent-result-modal {
+    max-height: calc(100dvh - 16px);
+  }
+
+  .agent-result-viewer .agent-stage {
+    max-height: calc(100dvh - 16px);
+  }
+}

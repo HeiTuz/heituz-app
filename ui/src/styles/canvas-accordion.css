@@ -1,0 +1,378 @@
+/* Accordion */
+.settings-accordion {
+  flex-direction: column;
+  align-items: stretch;
+}
+.settings-accordion__trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: var(--sp-3) 0;
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+.settings-accordion__trigger h4 {
+  margin: 0;
+}
+.settings-accordion__arrow {
+  font-size: 0.75em;
+  transition: transform 0.2s ease;
+}
+.settings-accordion__arrow.is-open {
+  transform: rotate(180deg);
+}
+.settings-accordion__body {
+  padding-top: var(--sp-1);
+}
+.settings-accordion__body .settings-row {
+  border: none;
+  padding: var(--sp-2) 0;
+}
+
+/* Gemini auth mode section */
+.gemini-key-section__header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0 var(--sp-1);
+}
+.gemini-key-section__header h5 {
+  margin: 0;
+  font-size: var(--fs-heading-sm);
+  color: var(--text);
+}
+
+/* Vertex JSON textarea */
+.vertex-json-textarea {
+  font-family: var(--mono);
+  font-size: var(--fs-body-lg);
+  letter-spacing: 0.02em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: var(--sp-2) var(--sp-3);
+  width: 100%;
+  min-height: 120px;
+  max-height: 300px;
+  resize: vertical;
+  color: var(--text);
+  box-sizing: border-box;
+}
+.vertex-json-textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--tint-08);
+}
+.vertex-json-textarea.is-invalid {
+  border-color: var(--state-error);
+}
+.vertex-json-textarea[readonly] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.vertex-json-textarea.is-masked {
+  color: var(--text-muted);
+  cursor: pointer;
+  min-height: 48px;
+}
+.vertex-project-id {
+  font-family: var(--mono);
+  font-size: var(--fs-body-lg);
+  color: var(--text-muted);
+  margin: var(--sp-1) 0;
+}
+
+.settings-row h4,
+.settings-row__copy h4,
+.settings-note h4 {
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 680;
+  letter-spacing: 0;
+}
+
+.settings-row p,
+.settings-note p {
+  max-width: none;
+  margin-top: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+}
+
+.settings-row .settings-eyebrow {
+  margin-bottom: -2px;
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+}
+
+.settings-note {
+  padding: 14px 2px;
+}
+
+.image-model-select--sidebar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-small);
+}
+
+.image-model-select__trigger {
+  min-width: 34px;
+  height: var(--control-h-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 3px;
+  border: 0;
+  color: var(--text-dim);
+  background: transparent;
+  font: inherit;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.image-model-select__trigger:hover,
+.image-model-select__trigger:focus-visible {
+  color: var(--accent-bright);
+}
+
+.image-model-select__trigger--pill {
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: var(--sp-1) 9px;
+  border: 1.5px solid var(--state-info);
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  min-width: 0;
+  height: auto;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.image-model-select__trigger--pill:hover,
+.image-model-select__trigger--pill:focus-visible {
+  border-color: var(--accent-bright);
+  background: var(--accent-soft);
+}
+
+.image-model-select__trigger--pill[aria-expanded="true"] {
+  border-color: var(--accent-bright);
+  background: var(--accent-soft);
+}
+
+.image-model-select__trigger-effort {
+  font-size: var(--fs-caption);
+  color: var(--state-success-text);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.image-model-select__retry {
+  font: inherit;
+  font-size: var(--fs-caption);
+  color: var(--state-warning-text);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  letter-spacing: 0.02em;
+}
+
+/* 020 — sidebar provider|model custom dropdowns (ctl-select skin) */
+.gen-provider-model {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+  max-width: 178px;
+  flex-wrap: wrap;
+}
+.gen-provider-model.is-compact {
+  max-width: 92px;
+}
+.gen-provider-model__select--provider {
+  width: 82px;
+}
+.gen-provider-model__select--model {
+  width: 92px;
+}
+.gen-provider-model.is-compact .gen-provider-model__select--provider {
+  width: 42px;
+}
+.gen-provider-model.is-compact .gen-provider-model__select--model {
+  width: 46px;
+}
+.gen-provider-model .ctl-select__trigger {
+  gap: 3px;
+  min-height: var(--control-h);
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: var(--fs-small);
+  line-height: 1.2;
+  transition: border-color 0.15s, background 0.15s;
+}
+.gen-provider-model .ctl-select__trigger:hover,
+.gen-provider-model .ctl-select__trigger:focus-visible,
+.gen-provider-model .ctl-select__trigger.is-open {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+.gen-provider-model .ctl-select__trigger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.gen-provider-model .ctl-select__value {
+  font-size: var(--fs-small);
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+.gen-provider-model .ctl-select__value-sub {
+  font-size: var(--fs-caption);
+}
+
+.comfy-generation-controls .option-btn { min-height: var(--touch-min); }
+/* The one status line under the selects (why a selection cannot run, a catalog that failed): plain muted text, not the effort
+   marker's green. */
+.gen-provider-model__catalog-state {
+  flex: 0 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  min-width: 0;
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.gen-provider-model__catalog-state button {
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  font: inherit;
+}
+
+/* The way to connect the account of a "Connect needed" row: its own line under the selects, a real button, not a hover hint. */
+.gen-provider-model__connect {
+  flex: 0 0 100%;
+  min-height: 24px;
+  text-align: left;
+  font-size: var(--fs-small);
+}
+
+.image-model-select--settings select {
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.image-model-select__menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  gap: 6px;
+  min-width: 218px;
+  max-width: min(280px, calc(100vw - 24px));
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: 0 14px 38px var(--shadow-strong);
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.image-model-select__item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-2) 9px;
+  border: 0;
+  border-radius: var(--r-lg);
+  color: var(--text-dim);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.image-model-select__item:hover,
+.image-model-select__item.is-active {
+  color: var(--text);
+  background: var(--control-hover);
+}
+
+.image-model-select__item small {
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: var(--fs-caption);
+  line-height: 1.25;
+  text-align: right;
+  flex-shrink: 0;
+  margin-left: var(--sp-2);
+}
+
+.image-model-select--settings select {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.settings-row__microcopy {
+  margin-top: -2px;
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+/* With a mouse the summary is still a 24px target (WCAG 2.5.8; macOS asks for at least 20pt). */
+details.settings-row__microcopy > summary {
+  min-height: 24px;
+  padding-block: 2px;
+  box-sizing: border-box;
+}
+/* A folded note (details) is opened by tapping its summary, so the summary keeps a 44pt row on touch. */
+@media (pointer: coarse), (max-width: 680px) {
+  details.settings-row__microcopy > summary {
+    padding-block: var(--sp-3);
+    min-height: var(--touch-min);
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+}
+
+.settings-field {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+}
+
+
+.settings-field__description {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  line-height: var(--lh-tight);
+}
